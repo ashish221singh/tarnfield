@@ -232,6 +232,10 @@ function reviewReason(reason) {
     return "A quoted passage didn’t match the submitted text. Compare the original documents with the broker’s request.";
   if (reason === "row_fact_mismatch")
     return "The extracted building details didn’t match the original schedule. Compare the location and amounts with the original row.";
+  if (reason === "claim_scope_mismatch")
+    return "I couldn’t match a claim reference to the correct coverage. Check property and liability separately in the carrier report.";
+  if (reason === "claim_amount_mismatch")
+    return "The extracted amounts didn’t match the carrier report. Compare paid, outstanding and incurred amounts for each claim.";
   if (
     [
       "unknown_claim",
@@ -239,8 +243,6 @@ function reviewReason(reason) {
       "unsupported_loss_conclusion",
       "missing_claim",
       "claim_status_mismatch",
-      "claim_scope_mismatch",
-      "claim_amount_mismatch",
       "ambiguous_claim",
     ].includes(reason)
   )

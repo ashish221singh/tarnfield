@@ -127,7 +127,7 @@ function eventMessage(e, ctx) {
         " document.";
       break;
     case "broker_answer":
-      title = person + " sent " + r.contact + " the " + line + " response.";
+      title = person + " replied to " + r.contact + " about " + line + ".";
       text =
         r.deliveries.find((x) => x.operation_id === d.operation)?.payload
           .text || label(d.outcome);

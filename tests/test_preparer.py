@@ -133,6 +133,54 @@ class Recommendations(TestCase):
         task["reason"] = "The loss runs will be sent later. The policy is bound."
         self.assertEqual(preparer.replay(gate, draft)["reason"], "unsafe_advice")
 
+        receipt = {
+            "source_id": "delivery-1",
+            "kind": "simulated_delivery",
+            "details": {
+                "operation_id": "test",
+                "sent": "2026-12-14T10:00:00-05:00",
+                "channel": "broker",
+                "payload": {
+                    "kind": "clarify",
+                    "topics": ["history"],
+                    "text": "Please supply a claims report.",
+                },
+            },
+        }
+        brief["evidence"]["sources"].append(receipt)
+        task["reason"] = "The request for claims history was already sent."
+        task["source_ids"].append("delivery-1")
+        task["next_step"] = (
+            "Compare the broker correspondence with the application to confirm who hires the installer and track the loss runs."
+        )
+
+        def validate():
+            return preparer.replay(gate | {"brief_input": json.dumps(brief)}, draft)
+
+        accepted = validate()
+        self.assertTrue(accepted["ready"], accepted["reason"])
+        self.assertEqual(
+            json.loads(accepted["handoff"])["findings"][0]["reason"], task["reason"]
+        )
+        task["source_ids"].pop()
+        self.assertEqual(validate()["reason"], "delivery_record")
+        task["source_ids"].append("delivery-1")
+        details = receipt["details"]
+        for change in [
+            {"sent": ""},
+            {"channel": "internal"},
+            {"operation_id": ""},
+            {"payload": details["payload"] | {"topics": ["limits"]}},
+            {"payload": details["payload"] | {"kind": "draft"}},
+        ]:
+            receipt["details"] = details | change
+            self.assertEqual(validate()["reason"], "delivery_record")
+        receipt["details"] = details
+        task["reason"] += " We sent the broker a reply."
+        self.assertEqual(validate()["reason"], "delivery_record")
+        task["reason"] = "The broker confirms installation services are available."
+        self.assertEqual(validate()["reason"], "installation_origin")
+
     def test_keeps_all_grounds_and_amounts(self):
         Draft202012Validator.check_schema(preparer.SCHEMA)
         Draft202012Validator(preparer.SCHEMA).validate(self.advice)

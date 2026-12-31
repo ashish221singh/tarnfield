@@ -148,6 +148,28 @@ function reviewAdvice(gate, output, schema) {
         /\b(?:building|construction|premises|sprinkler\w*|activities|operations|occupancy|protection|use)\b/i,
       limits: /\b(?:limits?|aggregate|occurrence)\b/i,
     };
+    // Only an actual, cited clarification receipt can support a past request.
+    // A reply, attachment, or planned message cannot prove an outbound event.
+    function checkRequest(text, finding) {
+      if (!["review_response", "track_reply"].includes(finding.suggestion)) return text;
+      const request = /^(?:a|the) (?:broker )?request for (?:carrier )?(loss history|claims history|loss runs|installation details|coverage limits|building details|location schedule|claim status) (?:was|has been) (?:already )?sent(?=[.,]|$)/i;
+      const match = request.exec(text);
+      if (!match) return text;
+      const topic = {
+        "loss history": "history", "claims history": "history", "loss runs": "history",
+        "installation details": "installer", "coverage limits": "limits",
+        "building details": "building", "location schedule": "schedule", "claim status": "claim_update",
+      }[match[1].toLowerCase()];
+      const receipt = finding.source_ids.some(id => {
+        const source = sources.get(id);
+        const d = source.details;
+        return source.kind === "simulated_delivery" && d.channel === "broker" &&
+          d.operation_id && d.sent && d.payload.kind === "clarify" &&
+          Array.isArray(d.payload.topics) && d.payload.topics.includes(topic) &&
+          d.payload.text && topicPatterns[topic].test(d.payload.text);
+      });
+      return receipt ? text.replace(request, match[0].replace(/sent$/i, "recorded")) : text;
+    }
     const requested = new Set();
     const unreadable = evidence.sources.some((s) => s.kind === "unreadable");
     for (const f of draft.findings) {
@@ -202,10 +224,9 @@ function reviewAdvice(gate, output, schema) {
             return stop("unsupported_claim_status");
           checked = text.replace(label, "claim");
         }
-        // Match the pending-delivery distinction in grounded(). Only mask
-        // future passives for this word check. Keep the original finding for
-        // grounding and independent review, and leave broker drafts unchanged.
-        const screened = checked.replace(
+        // Screen future passives and separately proven requests. Keep the
+        // original wording for independent review and leave drafts unchanged.
+        const screened = checkRequest(checked, f).replace(
           /\b(?:will|may|might|would|shall|should|could) (?:soon )?be sent\b/gi, "",
         );
         if (/\bsent\b/i.test(screened)) return stop("delivery_record");
@@ -305,7 +326,12 @@ function reviewAdvice(gate, output, schema) {
         const src=sources.get(id);
         return {id,text:src.text || JSON.stringify(src.values || src.details || {})};
       });
-      for (const text of [f.reason, f.next_step]) {
+      for (const field of ["reason", "next_step"]) {
+        let text = checkRequest(f[field], f);
+        // A comparison task asks the reviewer to check a question. It does
+        // not say the broker confirmed the answer. Keep assertions intact.
+        if (field === "next_step" && /^compare\b/i.test(text))
+          text = text.replace(/\bto confirm (?=(?:who|whether|which)\b)/i, "to check ");
         const mismatch = grounded(text, citations);
         if (mismatch) return stop(mismatch);
       }
