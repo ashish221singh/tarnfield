@@ -31,7 +31,7 @@ function intakeBanner() {
         : "Live analysis complete. Sarah can now check the evidence."
     : all
       ? "Upload another submission or start fresh to repeat a sample."
-      : "Choose a sample broker email or upload your own submission for review.";
+      : "Choose a sample or upload synthetic documents. Tarnfield Agent will review them live.";
   return `<section class="intakeBanner" aria-label="Submission simulator">
     <span class="intakeSeal">${icon(status?.manual ? "ClipboardList" : status ? "Check" : "Mail")}</span>
     <div role="status"><strong>${esc(title)}</strong><p>${esc(text)}</p></div>
@@ -43,7 +43,7 @@ function emptyInbox() {
   return `<section class="emptyInbox">
     <div class="inboxArt" aria-hidden="true"><span>${icon("FileText")}</span><span>${icon("Sheet")}</span><span>${icon("Mail")}</span></div>
     <h2>No submissions yet</h2>
-    <p>${data.uploadOnly ? "Upload a test submission to begin." : "Choose a sample or upload a test email with up to three documents."} Sarah reviews the findings first.</p>
+    <p>${data.uploadOnly ? "Upload a test submission to begin." : "Start with a broker email and up to three documents. Only use test data."} Sarah reviews the findings first.</p>
     <div class="intakeStory"><span>${icon("Mail")}Broker email</span>${icon("ChevronRight")}<span>${brandStamp}Agent analysis</span>${icon("ChevronRight")}<span>${icon("ClipboardList")}Human review</span></div>
   </section>`;
 }

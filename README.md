@@ -6,7 +6,9 @@ An underwriting assessment for a fictional US commercial insurer. Twelve synthet
 
 [Deployment guide](DEPLOYMENT.md) · [Reviewer walkthrough](ASSESSMENT.md) · [Assumptions](#client-requirements-and-assumptions)
 
-The free Render template runs the offline rehearsal with PostgreSQL and no Studio key. The container build also supports a separate worker for live execution. Local Compose starts in offline rehearsal. Hosted live mode uses a private invitation, a fresh workspace and server-side limits on Studio workflow executions. All mail and policy activity is simulated. Use synthetic test material only.
+[Open the public underwriting desk](https://tarnfield-desk-nqwi.onrender.com/). Each browser starts with its own empty workspace. Select **Start a submission** to choose a sample or upload synthetic test documents. The demo runs Studio workflows with a shared daily allowance of 20 dispatch attempts. One submission or question may use multiple attempts. Mail, reviewers and policy records are simulated. Do not submit confidential information.
+
+The checked-in Render template and local Compose setup default to offline rehearsal. The public deployment uses the live configuration described in the deployment guide.
 
 ## Run locally
 
@@ -74,7 +76,7 @@ The guide explains when to bring in a simulated reply or switch to the next revi
 
 ### What the demo uses
 
-Flask and Waitress serve an HTML, CSS and JavaScript client and reuse the Python evidence and authority checks directly. PostgreSQL stores original attachments, revisions, decisions and simulated deliveries. Node runs the same validation scripts used inside SuperFlow. All browser assets are local. The five switchable staff profiles illustrate different powers in a controlled demo. Profile selection is not authentication. Keep this development server on loopback. The hosted build adds a separate invitation check and TLS proxy.
+Flask and Waitress serve an HTML, CSS and JavaScript client and reuse the Python evidence and authority checks directly. PostgreSQL stores original attachments, revisions, decisions and simulated deliveries. Node runs the same validation scripts used inside SuperFlow. All browser assets are local. The five switchable staff profiles illustrate different powers in a controlled demo. Profile selection is not authentication. Keep this development server on loopback. The hosted build uses a TLS proxy and defaults to invitation-only access unless explicitly set to public.
 
 The sample inbox reads 12 fictional submissions in `samples-v5/` and supports 11 scripted replies across eight files. Some questions intentionally stay open. Run `python -m scripts.portfolio` to rebuild the exhibits. Only the simulator uses the scenario descriptions and reply catalog. The app derives initial suggestions from the messages and supported PDF and schedule layouts. The older CLI exercise and offline replay use the original v4 evidence. Existing cases keep the evidence they were opened with. The broker and policy adapters record local deliveries only. There is no external mailbox, arbitrary upload, policy issuance or automatic follow-up. The user reviews every attestation and message. A decision requires a human reason.
 

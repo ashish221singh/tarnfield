@@ -13,7 +13,7 @@ _workers = ThreadPoolExecutor(max_workers=3, thread_name_prefix="intake")
 
 
 _current = ContextVar("work", default=None)
-LIMIT = "The demo execution limit has been reached. Existing cases remain available."
+LIMIT = "Today's demo limit has been reached. It resets at midnight UTC. Existing cases remain available."
 
 
 def reserve():
@@ -70,9 +70,20 @@ def enqueue(
     client_id=None,
     require_worker=False,
 ):
-    with connect() as db:
+    with connect() as db, db.transaction():
         if require_worker and not healthy(db):
             raise ValueError("Analysis is temporarily unavailable. Try again later.")
+        if require_worker and os.getenv("TARNFIELD_PUBLIC") == "1":
+            db.execute("SELECT pg_advisory_xact_lock(7401,3)")
+            if db.execute(
+                "SELECT count(*) AS n FROM intake_jobs WHERE status IN ('queued','running')"
+            ).fetchone()["n"] >= 6:
+                raise ValueError("The demo is busy. Try again in a few minutes.")
+            if db.execute(
+                """SELECT count(*) AS n FROM execution_usage WHERE started >=
+                date_trunc('day',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'"""
+            ).fetchone()["n"] >= int(os.getenv("DAILY_RUNS", "0")):
+                raise LimitReached(LIMIT)
         row = db.execute(
             """INSERT INTO intake_jobs(workspace,ref,status,message,exhibits,progress,kind,actor,client_id)
         VALUES(%s,%s,'queued',%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id""",

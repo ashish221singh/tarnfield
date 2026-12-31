@@ -15,4 +15,4 @@ COPY samples-v5/ samples-v5/
 USER desk
 ENV TARNFIELD_HOSTED=1
 EXPOSE 10000
-CMD ["python","-m","src.app"]
+CMD ["python","-m","src.host"]

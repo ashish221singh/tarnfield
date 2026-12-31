@@ -182,3 +182,50 @@ class HostedTests(TestCase):
                     self.assertFalse(self.post("/api/start", {})["items"])
         with self.assertRaises(RuntimeError):
             jobs.reserve()
+
+    def test_public_entry_isolated_and_still_capped(self):
+        with patch.object(desk, "PUBLIC", True):
+            first, second = desk.app.test_client(), desk.app.test_client()
+            self.post("/api/intake", {"sample": REF}, 401, first)
+            for c in (first, second):
+                data = self.post("/api/start", {}, c=c)
+                self.assertFalse(data["items"])
+                self.assertTrue(data["interpretation"] and data["liveReplies"])
+                self.assertEqual(len(data["library"]), 12)
+            task = self.post("/api/intake", {"sample": REF}, 202, first)["task"]
+            with patch.object(studio, "trial", side_effect=self.trial):
+                jobs._execute(task, worker.dispatch)
+            self.get(FILE, 200, first)
+            self.get(FILE, 404, second)
+            self.get(f"/api/tasks/{task}", 404, second)
+            with patch.dict(os.environ, TARNFIELD_PUBLIC="1", DAILY_RUNS="0"):
+                self.assertEqual(
+                    self.post("/api/intake", {"sample": REF}, 409, second)["error"],
+                    jobs.LIMIT,
+                )
+
+    def test_combined_service_separates_credentials(self):
+        from src.host import environments
+
+        env = {
+            "TARNFIELD_HOSTED": "1",
+            "TARNFIELD_COMBINED": "1",
+            "TARNFIELD_RUNS": "1",
+            "TARNFIELD_SECRET": "session",
+            "LYZR_API_KEY": "worker",
+            "TARNFIELD_INVITE": "link",
+            "DAILY_RUNS": "20",
+            "WORKSPACE_RUNS": "20",
+        }
+        web, consumer = environments(env)
+        self.assertNotIn("LYZR_API_KEY", web)
+        self.assertEqual(consumer["LYZR_API_KEY"], "worker")
+        for key in ("TARNFIELD_SECRET", "TARNFIELD_INVITE"):
+            self.assertNotIn(key, consumer)
+        for change in (
+            {"TARNFIELD_COMBINED": "0"},
+            {"LYZR_API_KEY": ""},
+            {"DAILY_RUNS": "0"},
+        ):
+            with self.assertRaises(RuntimeError):
+                environments(env | change)

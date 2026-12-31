@@ -241,6 +241,7 @@ def prepare(store, case, revision, *, review=None, as_of=None, run_ref=None):
 
 def run_check(filename, function, schema, trigger, output):
     """Run the local, version-controlled JS on data only. Never execute returned code."""
+    import os
     import subprocess
 
     from .studio import validator
@@ -257,6 +258,7 @@ process.stdout.write(JSON.stringify({function}(...args)));
         input=json.dumps([trigger, output, schema]),
         text=True,
         capture_output=True,
+        env={"PATH": os.environ["PATH"]},
         timeout=10,
         check=True,
     )

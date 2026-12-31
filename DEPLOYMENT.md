@@ -17,7 +17,15 @@ Open the link printed by the second command before stopping the stack. The local
 
 Rehearsal uses a separate cookie, sample inbox, recorded evidence for one exact input and local search. It disables Studio traffic. Never present this mode as live analysis.
 
-## Hosted assessment
+## Public assessment on one instance
+
+The public demo uses the Docker default command with a runtime override to the rehearsal settings. Set TARNFIELD_PUBLIC, TARNFIELD_COMBINED and TARNFIELD_RUNS to 1. Set TARNFIELD_REHEARSAL and TARNFIELD_OFFLINE to 0. Supply the private database URL, a random TARNFIELD_SECRET, and LYZR_API_KEY through the hosting environment. Set DAILY_RUNS and WORKSPACE_RUNS to 20 for a shared ceiling of 20 Studio dispatch attempts per UTC day. Use /readyz to check the database and worker. Never include credentials in the image, browser, or repository.
+
+The supervisor starts two processes in the same container and exits if either stops. It removes the Studio credential from the web process and the session secret from the worker. They share a host and resource limits. Use separate services for stronger isolation. Free hosting can sleep during inactivity. No requests are replayed on wake after an interrupted dispatch. Public visitors share the budget and can exhaust it. Sessions use separate signed cookies for public, invited and rehearsal desks. A browser profile is a simulated workspace, not an authenticated identity. Use synthetic material only.
+
+To disable new live work, drain active jobs, set TARNFIELD_COMBINED and TARNFIELD_RUNS to 0, remove the Studio credential, restore invitation settings and redeploy. The checked-in template is for rehearsal only. Do not sync it over a live configuration.
+
+## Invitation-only assessment
 
 The [free Render template](render.yaml) runs one Docker web service and a private PostgreSQL database in Oregon. The web service can sleep after 15 minutes without inbound traffic. The free database expires 30 days after creation. Check the expiry date before sharing. No Studio credentials or separate worker are needed for this rehearsal. Automatic deploys are off.
 

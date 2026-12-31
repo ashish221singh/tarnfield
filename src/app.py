@@ -43,6 +43,7 @@ app.config.update(
     TRUSTED_HOSTS=["localhost", "127.0.0.1"],
 )
 HOSTED = os.getenv("TARNFIELD_HOSTED") == "1"
+PUBLIC = HOSTED and os.getenv("TARNFIELD_PUBLIC") == "1"
 WORKER = os.getenv("TARNFIELD_WORKER") == "1"
 RUNS = os.getenv("TARNFIELD_RUNS") == "1"
 if HOSTED:
@@ -52,9 +53,9 @@ if HOSTED:
         if os.getenv("LYZR_API_KEY"):
             raise RuntimeError("Only the worker may receive a Studio key")
         host = os.getenv("RENDER_EXTERNAL_HOSTNAME") or os.environ["PUBLIC_HOST"]
-        invite = os.environ["TARNFIELD_INVITE"]
+        invite = os.getenv("TARNFIELD_INVITE", "")
         if (
-            len(invite) < 32
+            (not PUBLIC and len(invite) < 32)
             or len(os.getenv("TARNFIELD_SECRET", "")) < 32
             or not invite.isascii()
             or invite == os.environ.get("TARNFIELD_SECRET")
@@ -66,7 +67,9 @@ if HOSTED:
         app.config.update(
             TRUSTED_HOSTS=[host],
             SESSION_COOKIE_SECURE=True,
-            SESSION_COOKIE_NAME="__Host-tarnfield",
+            SESSION_COOKIE_NAME="__Host-tarnfield_public"
+            if PUBLIC
+            else "__Host-tarnfield",
             SESSION_COOKIE_SAMESITE="Lax",
         )
     if not RUNS:
@@ -107,6 +110,7 @@ def session_secret():
 
 app.secret_key = session_secret()
 live_lock = BoundedSemaphore(3)
+upload_lock = BoundedSemaphore(1)
 
 
 @app.before_request
@@ -119,6 +123,7 @@ def local_only():
         if (
             request.path.startswith("/api/")
             and request.path != "/api/access"
+            and not PUBLIC
             and session.get("access") != access
         ):
             return jsonify(
@@ -201,6 +206,8 @@ def enabled(feature):
 def enter():
     if not HOSTED:
         abort(404)
+    if PUBLIC:
+        return jsonify(ok=True)
     supplied = request.get_json().get("invite")
     if not isinstance(supplied, str) or not secrets.compare_digest(
         supplied.encode(), invite.encode()
@@ -350,7 +357,14 @@ def intake():
     )
     indexed = None
     if uploading:
-        ref, raw, indexed = uploads.unpack(request.form, request.files)
+        require(
+            upload_lock.acquire(False),
+            "Another upload is being read. Try again shortly.",
+        )
+        try:
+            ref, raw, indexed = uploads.unpack(request.form, request.files)
+        finally:
+            upload_lock.release()
     else:
         raw = original(ref)
     status = {"id": ref, "stage": "receive"}
