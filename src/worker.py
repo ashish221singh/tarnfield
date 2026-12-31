@@ -43,6 +43,10 @@ def run(number):
 
 def log_recent_usage(db):
     """Aggregate local cost drivers and gate outcomes. Never log case content."""
+    counts, limit = jobs.daily_usage(db)
+    log.info(
+        "studio_day utc=%s used=%s limit=%s", counts["utc_day"], counts["total"], limit
+    )
     # Count inspection backlogs separately from underwriting completion.
     # A split file can have multiple decisions and only one sign-off.
     for row in db.execute(

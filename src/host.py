@@ -36,6 +36,7 @@ def environments(env):
             "TARNFIELD_PUBLIC",
             "DATABASE_URL",
             "DAILY_RUNS",
+            "DAILY_RUNS_OVERRIDE",
             "WORKSPACE_RUNS",
         )
         if k in web

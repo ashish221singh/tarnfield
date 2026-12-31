@@ -16,6 +16,31 @@ _current = ContextVar("work", default=None)
 LIMIT = "Today's demo limit has been reached. It resets at midnight UTC. Existing cases remain available."
 
 
+def daily_limit(utc_day):
+    """A dated ceiling expires at the same UTC boundary as the usage query."""
+    base = int(os.getenv("DAILY_RUNS", "0"))
+    day, _, limit = os.getenv("DAILY_RUNS_OVERRIDE", "").partition(":")
+    if (
+        base > 0
+        and day == utc_day.isoformat()
+        and limit.isascii()
+        and limit.isdecimal()
+        and len(limit) <= 9
+    ):
+        return int(limit)
+    return base
+
+
+def daily_usage(db, workspace=None):
+    counts = db.execute(
+        """SELECT (now() AT TIME ZONE 'UTC')::date AS utc_day, count(*) AS total,
+        count(*) FILTER (WHERE workspace=%s) AS personal
+        FROM execution_usage WHERE started >= date_trunc('day',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'""",
+        (workspace,),
+    ).fetchone()
+    return counts, daily_limit(counts["utc_day"])
+
+
 def reserve():
     """Charge one dispatch attempt before network I/O. Never refund ambiguous failures."""
     work = _current.get()
@@ -24,14 +49,10 @@ def reserve():
     _job, workspace = work
     with connect() as db, db.transaction():
         db.execute("SELECT pg_advisory_xact_lock(7401,2)")
-        counts = db.execute(
-            """SELECT count(*) AS total, count(*) FILTER (WHERE workspace=%s) AS personal
-            FROM execution_usage WHERE started >= date_trunc('day',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'""",
-            (workspace,),
-        ).fetchone()
-        if counts["total"] >= int(os.getenv("DAILY_RUNS", "0")) or counts[
-            "personal"
-        ] >= int(os.getenv("WORKSPACE_RUNS", "0")):
+        counts, limit = daily_usage(db, workspace)
+        if counts["total"] >= limit or counts["personal"] >= int(
+            os.getenv("WORKSPACE_RUNS", "0")
+        ):
             raise LimitReached(LIMIT)
         db.execute("INSERT INTO execution_usage(job,workspace) VALUES(%s,%s)", work)
 
@@ -75,14 +96,15 @@ def enqueue(
             raise ValueError("Analysis is temporarily unavailable. Try again later.")
         if require_worker and os.getenv("TARNFIELD_PUBLIC") == "1":
             db.execute("SELECT pg_advisory_xact_lock(7401,3)")
-            if db.execute(
-                "SELECT count(*) AS n FROM intake_jobs WHERE status IN ('queued','running')"
-            ).fetchone()["n"] >= 6:
+            if (
+                db.execute(
+                    "SELECT count(*) AS n FROM intake_jobs WHERE status IN ('queued','running')"
+                ).fetchone()["n"]
+                >= 6
+            ):
                 raise ValueError("The demo is busy. Try again in a few minutes.")
-            if db.execute(
-                """SELECT count(*) AS n FROM execution_usage WHERE started >=
-                date_trunc('day',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'"""
-            ).fetchone()["n"] >= int(os.getenv("DAILY_RUNS", "0")):
+            counts, limit = daily_usage(db)
+            if counts["total"] >= limit:
                 raise LimitReached(LIMIT)
         row = db.execute(
             """INSERT INTO intake_jobs(workspace,ref,status,message,exhibits,progress,kind,actor,client_id)

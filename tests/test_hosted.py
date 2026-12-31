@@ -1,6 +1,7 @@
 """Exercise the hosted HTTP contract and actual PostgreSQL queue without inference."""
 
 import os
+from datetime import date, timedelta
 from unittest import TestCase
 from unittest.mock import patch
 from uuid import uuid4
@@ -204,6 +205,17 @@ class HostedTests(TestCase):
                     jobs.LIMIT,
                 )
 
+    def test_temporary_cap_expires_without_restart(self):
+        day = date(2026, 12, 31)
+        with patch.dict(os.environ, DAILY_RUNS="20", DAILY_RUNS_OVERRIDE=f"{day}:30"):
+            self.assertEqual(jobs.daily_limit(day), 30)
+            self.assertEqual(jobs.daily_limit(day - timedelta(days=1)), 20)
+            self.assertEqual(jobs.daily_limit(day + timedelta(days=1)), 20)
+            with patch.dict(os.environ, DAILY_RUNS="0"):
+                self.assertEqual(jobs.daily_limit(day), 0)
+            with patch.dict(os.environ, DAILY_RUNS_OVERRIDE=f"{day}:invalid"):
+                self.assertEqual(jobs.daily_limit(day), 20)
+
     def test_combined_service_separates_credentials(self):
         from src.host import environments
 
@@ -215,9 +227,11 @@ class HostedTests(TestCase):
             "LYZR_API_KEY": "worker",
             "TARNFIELD_INVITE": "link",
             "DAILY_RUNS": "20",
+            "DAILY_RUNS_OVERRIDE": "2026-12-31:30",
             "WORKSPACE_RUNS": "20",
         }
         web, consumer = environments(env)
+        self.assertEqual(web["DAILY_RUNS_OVERRIDE"], consumer["DAILY_RUNS_OVERRIDE"])
         self.assertNotIn("LYZR_API_KEY", web)
         self.assertEqual(consumer["LYZR_API_KEY"], "worker")
         for key in ("TARNFIELD_SECRET", "TARNFIELD_INVITE"):
