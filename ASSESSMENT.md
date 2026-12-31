@@ -2,7 +2,9 @@
 
 Can an assistant turn a broker email into a reviewable file, can the right person make a supported decision, and can compliance reconstruct it later?
 
-[Open the public assessment](https://tarnfield-desk-nqwi.onrender.com/). Start a submission to run a live assessment. Use synthetic data only.
+[Open the public assessment](https://tarnfield-desk-nqwi.onrender.com/) · [Read the product rationale](README.md) · [View the architecture](docs/architecture.md) · [See verification results](docs/testing.md)
+
+Use synthetic data only. Live analysis, replies and chat consume shared Studio credits. For a walkthrough without credits, follow the [offline setup](docs/development.md#start-offline).
 
 ## Local alternatives
 
@@ -20,9 +22,16 @@ Can an assistant turn a broker email into a reviewable file, can the right perso
 | [Cedar](https://tarnfield-desk-nqwi.onrender.com/?file=NCP-215) · routine quote | As Sarah, check the building use, values and loss history. Hand off to Morgan. Review authority and record the decision. If quoting, inspect the outgoing notice and the resulting task. | Unknown use blocks verification of values. A quote notice leaves priced terms due when requested. The reviewer can see who still owes work. |
 | Unfamiliar upload · live desk | Submit an unseen test business and one to three supported documents with a different layout. Ask which evidence supports the next action. Repeat with one material fact changed. | The answer cites the correct file and version or clearly identifies what cannot be verified. Unrecognized layouts remain in source review with pricing and decisions unavailable. A provider failure must be distinguishable from an unreadable document. |
 
+<details>
+<summary>Elmstead after the first reply in offline rehearsal</summary>
+
+![The revised schedule adds Canton. The installer question still needs a separate answer.](docs/assets/elmstead-reply.png)
+
+</details>
+
 ## Test and release criteria
 
 1. **Offline regression** — With the local database running, run `TARNFIELD_OFFLINE=1 .venv/bin/python -m unittest discover`. Check supported and contradictory claims, uncertain protections, promises versus actual delivery, correction order and role restrictions. Verify no sample name or ID is needed to decide a case.
 2. **Browser walkthrough** — Check desktop and phone layouts, evidence links, outstanding questions after each reply, role changes, prior decision records and the final owner. Exercise local search separately from model-backed chat.
-3. **Live verification pending** — Run the current Studio workflows on new submissions, corrections and follow-ups. Have a reviewer compare each material fact and recommendation to its cited source. Record unsupported statements, withheld valid answers, latency and costs separately. Recheck the earlier decision after changing a source. Stop release for unsupported material advice, an unauthorized decision or a broken audit trail.
+3. **Remaining live check** — With a separately approved budget, run a fresh submission, broker reply and follow-up through the final release. See the [current verification record](docs/testing.md) for the hosted case and separate Studio runs. Have a reviewer compare each material fact and recommendation to its cited source. Record unsupported statements, withheld valid answers, latency and costs separately. Recheck the earlier decision after changing a source. Stop release for unsupported material advice, an unauthorized decision or a broken audit trail.
 4. **Pilot validation** — Agree the current guide and staff authority with underwriting. Validate identity and access, data isolation, recovery and reconciliation with the real policy system before operational use. Measure time to first meaningful reply, broker waiting time and rework separately. The exercise establishes no turnaround improvement.

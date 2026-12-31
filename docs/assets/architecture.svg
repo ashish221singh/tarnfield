@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 854" width="960" height="854" role="img" aria-labelledby="title desc">
+  <title id="title">Tarnfield and Lyzr Agent Studio</title>
+  <desc id="desc">A file revision starts submission preparation. A reviewer question starts Copilot. Tarnfield checks the outputs before a separate Evidence Reviewer examines eligible statements. Only rejected submission findings can return once for correction. People review the evidence, make decisions and inspect the record.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#545e59" d="M0 0L7 3.5 0 7Z"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#222823}
+      .title{font:600 22px Arial,Helvetica,sans-serif;letter-spacing:-.55px}
+      .body{font-size:18px;fill:#424e49}
+      .label{font-size:15px;font-weight:700;letter-spacing:1.3px}
+      .app{fill:#236451}
+      .agent{fill:#a93807}
+      .card{fill:#fff;stroke:#c8d3ce;stroke-width:1.4}
+      .flow{fill:#fff3eb;stroke:#f2b596;stroke-width:1.4}
+      .wire{stroke:#545e59;stroke-width:1.9;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="960" height="854" rx="22" fill="#f6f7f5"/>
+  <g transform="translate(30 36)">
+    <text class="label app">TARNFIELD  /  SYSTEM ARCHITECTURE</text>
+    <rect x="490" y="-14" width="15" height="15" rx="4" class="card"/>
+    <text x="515" class="body">Application</text>
+    <rect x="642" y="-14" width="15" height="15" rx="4" class="flow"/>
+    <text x="667" class="body">Lyzr SuperFlow</text>
+    <rect x="821" y="-14" width="15" height="15" rx="4" fill="#164a3d"/>
+    <text x="846" class="body">Staff</text>
+  </g>
+  <!-- Two entry points. Neither branch can write to the case. -->
+  <g transform="translate(30 62)">
+    <rect width="436" height="95" rx="13" class="card"/>
+    <text x="20" y="36" class="title">New submission or broker reply</text>
+    <text x="20" y="68" class="body">Index sources, pin the guide and run checks.</text>
+  </g>
+  <g transform="translate(494 62)">
+    <rect width="436" height="95" rx="13" class="card"/>
+    <text x="20" y="36" class="title">A reviewer asks a question</text>
+    <text x="20" y="68" class="body">Load the case, role, task and relevant history.</text>
+  </g>
+  <path class="wire" d="M248 157V187"/><path class="wire" d="M712 157V187"/>
+  <g transform="translate(30 191)">
+    <rect width="436" height="141" rx="13" class="flow"/>
+    <text x="20" y="31" class="label agent">01  /  PREPARE ONE SUBMISSION</text>
+    <text x="20" y="66" class="title">Reader → Underwriting Preparer</text>
+    <text x="20" y="98" class="body">Check the Reader’s facts before drafting.</text>
+    <text x="20" y="122" class="body">Validate proposed tasks and source links.</text>
+  </g>
+  <g transform="translate(494 191)">
+    <rect width="436" height="141" rx="13" class="flow"/>
+    <text x="20" y="31" class="label agent">02  /  ASK ABOUT ONE SUBMISSION</text>
+    <text x="20" y="66" class="title">Underwriting Copilot</text>
+    <text x="20" y="98" class="body">Answer from this case and cite passages.</text>
+    <text x="20" y="122" class="body">Check numbers, references and wording.</text>
+  </g>
+  <path class="wire" d="M248 332V362"/><path class="wire" d="M712 332V362"/>
+  <g transform="translate(30 366)">
+    <rect width="900" height="92" rx="13" class="card"/>
+    <text x="20" y="35" class="title">Tarnfield replays the checks</text>
+    <text x="20" y="66" class="body">Match the exact inputs and execution path. Hold back invalid results and reject stale work.</text>
+  </g>
+  <path d="M198 458V502" class="wire"/>
+  <text x="217" y="487" class="body">Eligible statements</text>
+  <g transform="translate(30 506)">
+    <rect width="356" height="154" rx="13" class="flow"/>
+    <text x="19" y="30" class="label agent">03  /  VERIFY CITED STATEMENTS</text>
+    <text x="19" y="66" class="title">Evidence Reviewer</text>
+    <text x="19" y="99" class="body">Does the evidence support each</text>
+    <text x="19" y="124" class="body">finding, question or chat answer?</text>
+  </g>
+  <g transform="translate(574 506)">
+    <rect width="356" height="154" rx="13" class="flow"/>
+    <text x="19" y="30" class="label agent">04  /  CORRECT REJECTED FINDINGS</text>
+    <text x="19" y="66" class="title">Preparer · one correction</text>
+    <text x="19" y="99" class="body">Revise only disputed advice.</text>
+    <text x="19" y="124" class="body">Tarnfield checks the merged draft.</text>
+  </g>
+  <path class="wire" d="M386 562H570"/><path class="wire" d="M574 606H390"/>
+  <g text-anchor="middle" class="body">
+    <text x="480" y="548" class="body">Rejected advice</text>
+    <text x="480" y="634" class="body">Recheck once</text>
+  </g>
+  <path class="wire" d="M198 660V704"/>
+  <text x="217" y="689" class="body">Tarnfield rechecks the current case before saving the verdict.</text>
+  <rect x="30" y="708" width="900" height="120" rx="13" fill="#164a3d"/>
+  <text x="51" y="743" class="title" style="fill:#fff">People own the decision</text>
+  <text x="51" y="777" class="body" style="fill:#f0f8f3">Staff verify sources and resolve gaps. Only an authorized person can quote, decline or refer.</text>
+  <text x="51" y="803" class="body" style="fill:#f0f8f3">Tarnfield records the evidence, advice or manual rationale, actor and decision for inspection.</text>
+</svg>
