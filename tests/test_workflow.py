@@ -373,6 +373,46 @@ class Actions(TestCase):
         self.act("quote", line="gl")
         self.assertEqual(self.view()["owners"]["property"], "riley")
 
+    def test_split_inspection_queue_tracks_each_record_across_refreshes(self):
+        from src import desk
+
+        self.load("NCP-207")
+        self.reply("refresh")
+        self.review(
+            report="r2-a1",
+            scope="independent",
+            requests={"property": "terms", "gl": "interest"},
+        )
+        self.w.approve_split(
+            self.t(),
+            "morgan",
+            "r1-email",
+            "Your team may handle each line separately.",
+            "Checked the updated evidence",
+        )
+        prop = self.act("refer", recipient="riley", line="property")
+
+        def refresh():
+            return desk.describe(self.s, desk.roster(self.s)[0], "alex")
+
+        self.w.finish_inspection("alex", prop)
+        self.assertTrue(refresh()["inspectionStatus"]["done"])
+        gl = self.act("quote", line="gl")
+        snapshot = self.t()
+        for _ in range(2):
+            row = refresh()
+            self.assertEqual(row["todo"]["alex"], "Inspect general liability quote")
+            self.assertEqual(row["inspectionStatus"]["finished"], 1)
+            self.assertEqual(row["inspectionStatus"]["pending"], [gl])
+        for _ in range(2):
+            self.w.finish_inspection("alex", gl)
+            row = refresh()
+            self.assertNotIn("alex", row["todo"])
+            self.assertEqual(row["action"], "Inspection complete")
+            self.assertEqual(row["inspectionStatus"]["finished"], 2)
+            self.assertFalse(row["complete"])
+            self.assertEqual(self.t(), snapshot)
+
     def test_different_question_allowed_while_pending(self):
         self.load("RWB-906")
         self.w.ask(self.t(), "sarah", ["history"], "a")

@@ -20,6 +20,18 @@ function queueGuide() {
           ? "Open a file and choose History in Case details to trace its decisions."
           : "See who owns each action. Open a file to read the broker’s request and the team’s work.",
     };
+  if (actor === "alex") {
+    if (!row) return {
+      title: tab ? "No completed inspections" : "You’re caught up",
+      text: tab ? "Open To inspect to check outstanding decisions." : "You’ll find inspected records under Completed.",
+    };
+    const item = data.items.find(r => r.id === row.dataset.file);
+    return {
+      title: item.action,
+      text: tab ? "You can reopen this record to read the evidence. New decisions will appear under To inspect."
+        : "Open the submission and inspect each outstanding decision. Saved records stay available in Completed.",
+    };
+  }
   if (!row)
     return {
       title: tab ? "Nothing on hold" : "No tasks right now",
@@ -143,8 +155,8 @@ function guideStep(r) {
     };
   if (actor === "alex")
     return {
-      title: "Inspect the record",
-      text: "Check who decided, why and which evidence they used. This is a read-only review.",
+      title: r.action,
+      text: `${r.inspectionStatus.finished} of ${r.inspectionStatus.total} inspected. Check the evidence and rationale for each decision separately.`,
     };
   if (
     r.complete ||

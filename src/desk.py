@@ -194,8 +194,27 @@ def describe(store, row, actor, full=False):
     todo, waiting = tasks(v, hints, rev, history, sources, status)
     inspections = w.inspections(actor) if actor == "alex" else []
     audit = inspection_status(history, inspections) if actor == "alex" else None
-    if audit and not audit["pending"]:
-        todo.pop(actor, None)
+    if audit:
+        audit["finished"] = audit["total"] - len(audit["pending"])
+        audit["last"] = inspections[-1]["completed"] if inspections else None
+        if audit["pending"]:
+            # Every referral and final disposition has its own evidence.
+            # Prefer the most recent outstanding decision, as in the case view.
+            latest = next(
+                h for h in reversed(history) if h["sequence"] == audit["pending"][-1]
+            )
+            details = latest["details"]
+            line = {
+                "gl": "general liability",
+                "property": "property",
+                "package": "package",
+            }[details["line"]]
+            kind = {"refer": "referral", "quote": "quote", "decline": "decline"}[
+                details["action"]
+            ]
+            todo[actor] = f"Inspect {line} {kind}"
+        else:
+            todo.pop(actor, None)
     complete = (
         bool(v["requests"])
         and not v["questions"]

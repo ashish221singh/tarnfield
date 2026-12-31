@@ -63,8 +63,9 @@ async function audit(sequence) {
   const footer=document.createElement("footer");
   footer.className="auditEnd";
   const done=target.inspections?.some(i=>String(i.decision)===String(sequence));
+  const left=target.inspectionStatus?.pending.length || 0;
   footer.innerHTML=`<a class="source" href="/api/${path}" download="decision-${sequence}.json">${icon("FileText")}Download record</a>
-    ${reviewer==="alex"&&!done ? btn("finishInspection","Finish inspection","primary") : btn("close","Close","soft")}`;
+    ${reviewer==="alex"&&!done ? btn("finishInspection",left>1 ? "Mark this record inspected" : "Finish inspection","primary") : btn("close","Close","soft")}`;
   dialog.querySelector("form").append(footer);
   const button=footer.querySelector('[data-do="finishInspection"]');
   if(button)button.onclick=async()=>{
@@ -75,12 +76,15 @@ async function audit(sequence) {
       if(target!==record || reviewer!==actor)return;
       setup(saved.queue);
       record=saved.file;
+      if (scope === "My work" && !query.value.trim()) tab=record.inspectionStatus.done ? 1 : 0;
       dialog.close();
       render();
       const message=document.querySelector(".inspectionDone");
       message?.focus({preventScroll:true});
       message?.scrollIntoView({block:"center",behavior:still.matches?"instant":"smooth"});
-      $(".announce").textContent="Inspection complete. The underwriting decision is unchanged.";
+      $(".announce").textContent=record.inspectionStatus.done
+        ? "Inspection complete. The underwriting decision is unchanged."
+        : "Record inspected. Next, " + record.action.toLowerCase() + ".";
     }catch(e){problem(e);$("#notice")?.scrollIntoView({block:"nearest"});}
     finally{busy=false;button.disabled=false;}
   };

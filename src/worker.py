@@ -43,6 +43,27 @@ def run(number):
 
 def log_recent_usage(db):
     """Aggregate local cost drivers and gate outcomes. Never log case content."""
+    # Count inspection backlogs separately from underwriting completion.
+    # A split file can have multiple decisions and only one sign-off.
+    for row in db.execute(
+        """WITH recent AS (
+            SELECT DISTINCT workspace,case_id FROM decision_inspections
+            WHERE completed >= now() - interval '1 hour'
+        ), progress AS (
+            SELECT count(*) AS decisions, count(i.decision) AS inspected
+            FROM recent JOIN events e USING(workspace,case_id)
+            LEFT JOIN decision_inspections i ON i.workspace=e.workspace
+              AND i.case_id=e.case_id AND i.decision=e.sequence
+            WHERE e.kind='decision' GROUP BY e.workspace,e.case_id
+        ) SELECT decisions, inspected, count(*) AS files
+          FROM progress GROUP BY decisions, inspected"""
+    ):
+        log.info(
+            "inspection_hour inspected=%s decisions=%s files=%s",
+            row["inspected"],
+            row["decisions"],
+            row["files"],
+        )
     for row in db.execute(
         """SELECT kind, count(DISTINCT job) AS jobs, count(*) AS attempts
         FROM execution_usage JOIN intake_jobs ON job=id

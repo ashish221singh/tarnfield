@@ -61,15 +61,17 @@ function caseAdvice(ctx) {
     const pending = logged.filter(h => r.inspectionStatus.pending.includes(h.sequence));
     const last = inspected.at(-1);
     const finished = last && logged.find(h => h.sequence === last.decision);
+    const status = r.inspectionStatus;
+    const count = `${status.finished} of ${status.total} inspected`;
     const done = finished ? `<section class="inspectionDone" tabindex="-1">
-      <h3>${icon("Check")}Inspection complete</h3>
+      <h3>${icon("Check")}${status.done ? "Inspection complete" : count}</h3>
       <p>${inspectionMessage(finished)} The decision is unchanged.</p>
-      <p>${pending.length ? pending.length === 1 ? "One decision remains to inspect." : pending.length + " decisions remain to inspect." : "You’ve inspected every decision on this submission."}</p>
+      <p>${status.done ? "All recorded decisions are inspected. You can find this submission in My work under Completed." : "Next step · " + esc(r.action)}</p>
       ${!pending.length ? call(back) : ""}
     </section>` : "";
-    return (done || intro(logged.length ? "Inspect the underwriting decision" : "No underwriting decision has been recorded yet.",
+    return (done || intro(logged.length ? (logged.length === 1 ? "Inspect the underwriting decision" : "Inspect " + logged.length + " decision records") : "No underwriting decision has been recorded yet.",
       logged.length ? "Check the rationale, broker replies and evidence available when the decision was made." : "History shows the submission and all reviews so far.")) +
-      each(logged,h=>row(label(h.details.line) + " · " + label(h.details.action) +
+      each([...pending, ...logged.filter(h=>!pending.includes(h))],h=>row(label(h.details.line) + " · " + label(h.details.action) +
         (h.details.recipient ? " to " + first(h.details.recipient) : ""),
         who(h.actor) + " — " + h.details.reason,
         btn("audit:" + h.sequence,pending.includes(h) ? "Inspect decision" : "View inspected decision",

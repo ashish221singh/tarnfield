@@ -316,9 +316,9 @@ async function start(b = {}, keep = false) {
     chatSessions.clear();
     setRecent([]);
   }
-  scope = actor === "alex" ? "Shared submissions" : "My work";
+  scope = actor === "alex" && !x.items.some(r => r.inspectionStatus?.total) ? "Shared submissions" : "My work";
   query.value = "";
-  tab = 0;
+  tab = firstWorkTab(scope);
   offset = 0;
   if (firstLoad && !x.intake && !x.pending && x.items.some((item) => item.id === linkedFile))
     return openFile(linkedFile);
@@ -464,10 +464,18 @@ function assignmentsFor(r) {
   const active = entries(r.todo).filter(([id]) => id !== "alex");
   return active.length ? active : entries(r.waiting);
 }
+function firstWorkTab(view) {
+  return actor === "alex" && view === "My work" &&
+    data.items.some(r => r.inspectionStatus?.done) &&
+    !data.items.some(r => r.todo[actor]) ? 1 : 0;
+}
 function queueItem(r, mine, single) {
+  const audit = actor === "alex" ? r.inspectionStatus : null;
+  const progress = audit?.total
+    ? `<small class="auditProgress${audit.done ? " finished" : ""}">${audit.done ? icon("Check") : ""}${audit.finished} of ${audit.total} inspected</small>` : "";
   const waiting = mine && tab === 1;
   const assignments = mine
-    ? [[actor, waiting ? r.waiting[actor] : r.todo[actor]]]
+    ? [[actor, audit ? r.action : waiting ? r.waiting[actor] : r.todo[actor]]]
     : assignmentsFor(r);
   const due = r.answered ? "Replied" : r.due || (single ? "No deadline" : "—");
   const displayTask = (action) =>
@@ -489,11 +497,11 @@ function queueItem(r, mine, single) {
       <small>${esc(r.agency)}${single ? " · " + esc(r.id) : ""}</small></div>
     </div>
     <div class="workTasks" id="task-${r.id}">
-      ${r.manual ? "<small>Manual review required</small>" : single ? "<small>Next action</small>" : ""}${tasks}
-      ${mine && r.rev > 1 ? "<small>Updated " + date(r.last, true) + "</small>" : ""}
+      ${r.manual && !audit ? "<small>Manual review required</small>" : single ? "<small>Next action</small>" : ""}${tasks}${progress}
+      ${mine && !audit && r.rev > 1 ? "<small>Updated " + date(r.last, true) + "</small>" : ""}
     </div>
     <div class="workDue ${due === "Today" ? "dueNow" : ""}"><small>${r.answered ? "Broker reply" : "Reply due"}</small>${esc(due)}</div>
-    <div class="workTime"><small>Received</small>${date(r.received)}</div>
+    <div class="workTime"><small>${mine && audit?.done ? "Inspected" : "Received"}</small>${mine && audit?.done ? date(eventDate(audit.last).toISOString(), true) : date(r.received)}</div>
     <span class="workArrow" aria-hidden="true">${single ? "Open submission" : ""}${icon("ChevronRight")}</span>
   </div>`;
 }
@@ -519,10 +527,12 @@ function draw(restore = false, transition = "enter") {
     groups = mine
       ? [
           [
-            actor === "alex" ? "Decision records" : "Needs action",
+            actor === "alex" ? "To inspect" : "Needs action",
             list.filter((r) => r.todo[actor]),
           ],
-          ["Waiting", list.filter((r) => r.waiting[actor] && !r.todo[actor])],
+          actor === "alex"
+            ? ["Completed", list.filter(r => r.inspectionStatus?.done)]
+            : ["Waiting", list.filter((r) => r.waiting[actor] && !r.todo[actor])],
         ]
       : [
           ["All", list],
@@ -537,7 +547,7 @@ function draw(restore = false, transition = "enter") {
       ? "No matching submissions"
       : mine
         ? tab
-          ? "Nothing waiting"
+          ? actor === "alex" ? "No completed inspections yet" : "Nothing waiting"
           : "You’re caught up"
         : tab === 2
           ? "No completed submissions yet"
@@ -559,7 +569,7 @@ function draw(restore = false, transition = "enter") {
         ? ""
         : rows.length
           ? `<div class="workPaper">
-      ${single ? "" : `<div class="workRow workHead" aria-hidden="true"><span>Insured &amp; broker</span><div class="workPair"><span>${heading}</span>${mine ? "" : '<span class="workOwner">Assigned to</span>'}</div><span>Reply due</span><span>Received</span></div>`}
+      ${single ? "" : `<div class="workRow workHead" aria-hidden="true"><span>Insured &amp; broker</span><div class="workPair"><span>${heading}</span>${mine ? "" : '<span class="workOwner">Assigned to</span>'}</div><span>${mine && actor === "alex" ? "Broker reply" : "Reply due"}</span><span>${mine && actor === "alex" && tab ? "Inspected" : "Received"}</span></div>`}
       <div role="list" aria-label="Submissions">${each(rows, (r) => queueItem(r, mine, single))}</div>
     </div>`
           : `<div class="empty" role="status"><h2>${empty}</h2>${term && !list.length ? "Try the insured, broker or submission number." : mine ? '<button data-scope="Shared submissions">View shared submissions</button>' : '<button data-tab="0">Show all</button>'}</div>`
@@ -1204,9 +1214,9 @@ document.addEventListener("click", async (e) => {
   try {
     if (d.scope) {
       menu(false);
-      if (d.scope === scope && !record && !query.value && tab === 0) return;
+      if (d.scope === scope && !record && !query.value && tab === firstWorkTab(scope)) return;
       scope = d.scope;
-      tab = 0;
+      tab = firstWorkTab(scope);
       query.value = "";
       draw();
       (phone.matches ? $("#panel") : $("nav .active")).focus();

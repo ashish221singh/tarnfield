@@ -431,3 +431,13 @@
     transform: translateX(2px);
   }
 }
+
+.workTasks .auditProgress {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.workTasks .auditProgress.finished { color: #20624a; }
+.auditProgress svg { width: 14px; height: 14px; }
