@@ -6,6 +6,10 @@ Can an assistant turn a broker email into a reviewable file, can the right perso
 
 Use synthetic data only. Live analysis, replies and chat consume shared Studio credits. For a walkthrough without credits, follow the [offline setup](docs/development.md#start-offline).
 
+## See a completed online case
+
+[Follow Meridian from intake through inspection](README.md#online-test-from-intake-to-inspection). The case study connects the original synthetic documents, Copilot’s next step and the [saved completion screen](docs/assets/meridian-inspected.png). Reading it uses no Studio credits.
+
 ## Local alternatives
 
 - Run `./scripts/rehearse` for the [offline rehearsal](http://127.0.0.1:8742/). It starts with twelve original sample files, local search and simulated messages. Only exact matches qualify for recorded results. A recorded run demonstrates an earlier output. It cannot establish current model performance.
