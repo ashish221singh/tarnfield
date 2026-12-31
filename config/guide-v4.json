@@ -1,0 +1,41 @@
+{
+  "version": "v4",
+  "status": "Fictional demonstration, Q4 2026",
+  "currency": "USD",
+  "effective": ["2026-10-01", "2026-12-31"],
+  "confirmed": ["A1","A2","C1"],
+  "property_limit": {"underwriter":10000000,"senior":50000000},
+  "loss_history": {"years":5, "max_issue_days":90, "max_gap_to_receipt_days":90},
+  "states": ["OH","IN"],
+  "industries": ["office_furniture_distribution","restaurant_equipment_distribution"],
+  "uses": ["warehouse","depot","distribution_center","finished_storage"],
+  "construction": ["Masonry","Joisted masonry","Noncombustible"],
+  "sprinklered": "Yes",
+  "gl_limit": {"occurrence":1000000,"general_aggregate":2000000,"products_completed":2000000},
+  "grants": {
+    "assistant":["read","clarify","correct"],
+    "underwriter":["read","indicate","quote","decline","refer"],
+    "senior":["read","indicate","quote","decline","refer"],
+    "cuo":["read","review"],
+    "specialist":["read","gl_opinion"],
+    "audit":["read"]
+  },
+  "rules": {
+    "A1":"Underwriters may quote through $10M TIV and senior underwriters through $50M inclusive. Above $50M goes to the Chief Underwriting Officer.",
+    "A2":"Refer every confirmed appetite exception and every listed mandatory trigger, regardless of total insured value.",
+    "C1":"Request five years of claims history issued within the last 90 days.",
+    "V1":"Use the approved guide effective at review. Preserve prior findings with their original versions. Recheck pending work if the guide or evidence changes.",
+    "H1":"Only an assigned person may decide. Record their identity, time, scope, evidence, guide, recommendation and independent reason. Record a qualified named recipient for a referral.",
+    "R1":"Refer to a senior underwriter or the Chief Underwriting Officer (CUO). Above $50M and escalations from a senior go to the CUO. Verify any exception waiver, decline grant or CUO quote authority separately.",
+    "D1":"For each coverage check continuous history through the report end date, inclusive. Use the report receipt date for issue age. Seek review if the period ends over 90 days before receipt. Keep valuation separate.",
+    "D2":"Use the confirmed schedule. Sum buildings and contents in USD once per building, including stock once. Reconcile every requested site. A trusted subtotal can exceed a limit but cannot establish clearance.",
+    "F1":"Check unreadable pages and damaged attachments by coverage. Preserve original files and review any replacement. Unknown losses remain unknown. A person reviews open claims.",
+    "B1":"Keep packages together. Separate actions need both a broker request and carrier permission. Track clarification and the response to the original broker request separately.",
+    "S1":"Accept Ohio and Indiana risk locations. Flag any confirmed site in another state. The broker address is irrelevant.",
+    "S2":"Accept distributors of office furniture or restaurant equipment. Refer other confirmed primary businesses. Check mixed activities by building.",
+    "P1":"Accept warehouses, depots, distribution centers and finished goods storage. Refer other confirmed uses, including upholstered furniture manufacturing. Keep all requested sites in scope.",
+    "P2":"Accept sprinklered masonry, joisted masonry or noncombustible buildings. Refer confirmed other construction or confirmed absence of sprinklers. Seek missing details.",
+    "G1":"Refer installation performed or subcontracted by the applicant. Direct customer contracts clear this trigger. Clarify who hires an outside installer if sources disagree or are vague.",
+    "G2":"Refer limits over $1M per occurrence, $2M general aggregate or $2M products and completed operations aggregate. Check each limit independently."
+  }
+}

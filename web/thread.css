@@ -1,0 +1,472 @@
+.chatDesk .currentMoment,
+.recordedStep small,
+.pastTurns small,
+.agentTurn > time,
+.threadDay {
+  font-size: 12px;
+  color: #656762;
+  line-height: 1.55;
+  font-weight: 420;
+}
+.chatDesk .chatOrigin:focus {
+  outline: none;
+}
+.chatDesk .reading .startBrief .chatOrigin {
+  margin: 25px 0 12px;
+}
+.chatDesk .reading .startBrief > .briefTitle {
+  font-size: 20px;
+  line-height: 1.36;
+  font-weight: 580;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+  margin: 0 0 10px;
+}
+.threadDay {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 26px 0 20px;
+}
+.threadDay:before,
+.threadDay:after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #20201c19;
+}
+.threadHistory {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #20201c20;
+}
+.recordedStep {
+  padding-left: 18px;
+  border-left: 2px solid #e1e2de;
+  margin-block: 22px;
+  overflow-wrap: anywhere;
+}
+.recordedStep > strong,
+.recordedStep li small {
+  display: block;
+  margin-top: 4px;
+  font-weight: 570;
+}
+.recordedStep p,
+.recordedStep li,
+.threadHistory .pastTurns p {
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 5px 0;
+  color: #41443e;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.recordedStep li {
+  margin-block: 12px;
+}
+.recordedStep li small {
+  font-weight: 430;
+}
+.recordedStep ul {
+  padding-left: 17px;
+}
+.threadHistory .pastTurns {
+  margin: 26px 0;
+}
+.threadHistory .pastTurns .myQuestion {
+  padding: 10px 16px;
+  margin: 0 0 14px auto;
+  border: 0;
+  font-size: 14px;
+  width: fit-content;
+  overflow-wrap: anywhere;
+}
+.agentTurn > .voice {
+  display: inline-flex;
+}
+.agentTurn > time {
+  margin-left: 12px;
+}
+.chatDesk .answerProse p:first-child {
+  font-weight: 520;
+  color: #292a27;
+}
+.chatDesk .answerProse p + p {
+  margin-top: 6px;
+  color: #464943;
+}
+.chatDesk .reading .currentMoment.savedAction {
+  margin: 0;
+  display: inline;
+  color: #28644e;
+  font-size: 12.5px;
+}
+
+.pastBrief {
+  border-left-color: #ffb392;
+}
+.pastBrief p + p {
+  margin-top: 9px;
+}
+/* Reviews and replies share one text column, with evidence directly below the statement. */
+.chatDesk .reading :is(.startBrief, .waitingRecord) {
+  --response-line: 1px solid #2229231a;
+  --response-pad: clamp(14px, 2vw, 21px);
+  --response-surface: rgb(255 255 255 / 82%);
+}
+.chatDesk .reading .startBrief .manualLabel {
+  color: #77501b;
+}
+.chatDesk .reading .startBrief .noAdvice {
+  max-width: none;
+  margin: 0 0 20px;
+  padding: 0 0 14px;
+  border-bottom: var(--response-line);
+  color: #565953;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.brokerOpening {
+  margin: 0 0 18px;
+  color: #545852;
+}
+.brokerOpening summary,
+.recordedStep details > summary {
+  cursor: pointer;
+  width: fit-content;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+  line-height: 1.55;
+  font-size: 13px;
+}
+.recordedStep details {
+  margin-top: 6px;
+}
+.brokerOpening summary::-webkit-details-marker,
+.recordedStep summary::-webkit-details-marker {
+  display: none;
+}
+.brokerOpening summary span:first-of-type {
+  font-weight: 550;
+  color: #30332f;
+}
+.brokerOpening summary svg,
+.recordedStep details > summary svg {
+  width: 15px;
+  height: 15px;
+}
+.brokerOpening[open] summary svg:last-child,
+.recordedStep details[open] summary svg {
+  transform: rotate(180deg);
+}
+.brokerOpening blockquote,
+.chatDesk .agentTurn blockquote {
+  margin: 14px 0 8px;
+  padding: 0 0 0 14px;
+  border-left: 2px solid #d6d9d3;
+  white-space: pre-line;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.brokerOpening summary:hover,
+.recordedStep details summary:hover,
+.findingDetail summary:hover {
+  color: var(--rust);
+}
+.chatDesk
+  .reading
+  .startBrief
+  :is(.brokerQuestions, .pendingGroup, .decisionRow) {
+  background: var(--response-surface);
+  border: var(--response-line);
+  border-radius: 16px;
+  padding: 0 var(--response-pad);
+  box-shadow: 0 2px 5px #181e1704;
+  margin: 16px 0 0;
+}
+.chatDesk .reading .startBrief .chatChecks {
+  margin-bottom: 0;
+  counter-reset: concern;
+}
+.chatDesk .reading .startBrief .chatChecks:empty {
+  display: none;
+}
+.chatDesk .reading .startBrief .chatChecks .finding {
+  margin: 0;
+  padding: 16px 0;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+.chatDesk .reading .startBrief .chatChecks .finding + .finding {
+  margin-top: 0;
+  border-top: var(--response-line);
+}
+.chatDesk .reading .startBrief .brokerQuestions .finding {
+  padding-left: 34px;
+  counter-increment: concern;
+}
+.chatDesk .reading .brokerQuestions .finding:before {
+  content: counter(concern);
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 8px;
+  position: absolute;
+  left: 0;
+  top: 16px;
+  color: #a73208;
+  background: #fff0e9;
+  font-size: 12.5px;
+  font-weight: 610;
+}
+.chatDesk
+  .reading
+  .startBrief
+  :is(.chatChecks .finding, .decisionRow, .responseLabel, .agentFinding)
+  h3 {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.5;
+  letter-spacing: -0.014em;
+  font-weight: 610;
+  color: #252823;
+}
+.chatDesk
+  .reading
+  .startBrief
+  :is(.chatChecks .finding, .decisionRow, .agentFinding)
+  p,
+.chatDesk .reading .answerProse p {
+  margin: 5px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #464a44;
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+.chatDesk .reading .answerProse p:first-child {
+  font-size: 15.5px;
+  color: #252823;
+  font-weight: 500;
+}
+.chatDesk .reading .answerProse p + p {
+  margin-top: 12px;
+}
+.chatDesk .reading .startBrief .briefSources,
+.chatDesk .reading .agentTurn .briefSources {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.chatDesk .reading .startBrief .briefSources:empty {
+  display: none;
+}
+.chatDesk
+  .reading
+  .startBrief
+  :is(.briefSources, .responseLabel, .confirmedFact)
+  .source,
+.chatDesk .reading .agentTurn .briefSources .source {
+  border: 1px solid #25272213;
+  background: #f6f7f5;
+  border-radius: 7px;
+  font-size: 12px;
+  padding: 5px 8px;
+  color: #484e48;
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.35;
+}
+.chatDesk
+  .reading
+  .startBrief
+  :is(.briefSources, .responseLabel, .confirmedFact)
+  .source:hover,
+.chatDesk .reading .agentTurn .briefSources .source:hover {
+  color: var(--rust);
+  background: #fff1e9;
+}
+.chatDesk .reading .startBrief .quickWork {
+  margin: 18px 0 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.nextMove .agentFinding,
+.nextMove .findingDetail {
+  margin: 14px 0;
+}
+.chatDesk .reading .startBrief .findingDetail[open] {
+  padding: 14px 16px;
+  background: var(--response-surface);
+  border-radius: 12px;
+  border: var(--response-line);
+}
+.chatDesk .reading .startBrief .findingDetail strong {
+  font-size: 14px;
+  font-weight: 580;
+}
+.chatDesk .reading .startBrief .reviewAside,
+.chatDesk .reading .startBrief .documentSummary {
+  margin-top: 26px;
+}
+.chatDesk .reading .startBrief :is(.documentSummary, .reviewAside) > h3 {
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  color: #5a5f58;
+  margin: 0;
+  line-height: 1.5;
+  font-weight: 550;
+}
+.chatDesk .reading .startBrief .reviewAside > .chatChecks {
+  margin-top: 8px;
+  border-top: var(--response-line);
+}
+.chatDesk .reading .startBrief .briefFacts {
+  margin: 8px 0 0;
+  gap: 12px;
+  border-block: var(--response-line);
+}
+.chatDesk .reading .startBrief .briefFacts strong {
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+}
+.confirmedFact,
+.pendingGroup li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #40443e;
+}
+.confirmedFact {
+  padding: 14px 0 0;
+  flex-wrap: wrap;
+}
+.confirmedFact > svg,
+.pendingGroup li svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  color: #26684d;
+}
+.chatDesk .reading .startBrief :is(.pendingGroup, .decisionRow) {
+  padding-block: 18px;
+}
+.responseLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pendingGroup ul {
+  list-style: none;
+  padding: 0;
+  margin: 13px 0 0;
+  display: grid;
+  gap: 10px;
+}
+.pendingGroup li svg {
+  color: #976743;
+}
+.chatDesk .reading .startBrief .pendingGroup li {
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 600px) {
+  .chatDesk .currentMoment {
+    font-size: 11.5px;
+  }
+  .agentTurn > time {
+    font-size: 11px;
+  }
+  .recordedStep {
+    padding-left: 12px;
+  }
+  .chatDesk .reading .startBrief .briefFacts {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-block: 8px;
+  }
+  .chatDesk .reading .startBrief .briefFacts button {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 5px 0;
+  }
+  .chatDesk .reading .startBrief .briefFacts strong {
+    font-size: 14px;
+    text-align: right;
+  }
+  .chatDesk .reading .startBrief .briefFacts small {
+    font-size: 12px;
+  }
+  .chatDesk .reading .startBrief .brokerQuestions .finding {
+    padding-left: 0;
+  }
+  .chatDesk .reading .startBrief .brokerQuestions .finding h3 {
+    padding-left: 32px;
+  }
+  .chatDesk .reading .startBrief .chatChecks .finding p {
+    margin-top: 8px;
+  }
+  .brokerOpening summary {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1px 8px;
+  }
+  .brokerOpening summary span + span {
+    grid-column: 2;
+    font-size: 12px;
+  }
+  .brokerOpening summary svg:last-child {
+    grid-area: 1/3;
+  }
+}
+
+.chatDesk .waitingRecord .pendingGroup {
+  margin-top: 12px;
+  border: var(--response-line);
+  border-radius: 16px;
+  background: var(--response-surface);
+  padding: 16px var(--response-pad);
+}
+.chatDesk .waitingRecord .responseLabel h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 590;
+}
+.startBrief .requestContext {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #494d47;
+  margin: 4px 0 9px;
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+}
+.startBrief :is(.finding, .byline, .chatHeading, .briefTitle, .chatLead) {
+  overflow-wrap: anywhere;
+}
+.sourceTranscript {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}

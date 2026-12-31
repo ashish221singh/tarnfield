@@ -1,0 +1,8 @@
+[
+  {"id":"sarah","name":"Sarah Mitchell","role":"assistant","team":"New business"},
+  {"id":"morgan","name":"Morgan Ellis","role":"underwriter","team":"Commercial"},
+  {"id":"riley","name":"Riley Cooper","role":"senior","team":"Commercial"},
+  {"id":"jamie","name":"Jamie Brooks","role":"cuo","team":"Underwriting leadership"},
+  {"id":"devon","name":"Devon Bell","role":"specialist","team":"General liability"},
+  {"id":"alex","name":"Alex Grant","role":"audit","team":"Compliance"}
+]

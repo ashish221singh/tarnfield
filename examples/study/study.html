@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>My work · Tarnfield</title>
+    <link rel="stylesheet" href="../../web/workspace.css" />
+    <script defer src="../../web/assets/icons.js"></script>
+    <script defer src="samples.js"></script>
+    <script defer src="workspace.js"></script>
+  </head>
+  <body>
+    <div id="shell">
+      <button
+        class="veil"
+        aria-label="Dismiss navigation"
+        data-do="panel"
+        tabindex="-1"
+      ></button>
+      <aside id="sidebar" aria-label="Workspace">
+        <div class="brand">
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            aria-hidden="true"
+            fill="currentColor"
+          >
+            <path d="M1 3h26v4H1zM1 9h12v17H9V13H1zm14 0h12v4h-8v13h-4z" /></svg
+          ><span>Tarnfield</span
+          ><button
+            id="railToggle"
+            class="icon"
+            data-do="panel"
+            aria-controls="sidebar"
+            aria-label="Collapse sidebar"
+            data-icon="PanelLeft"
+          ></button
+          ><button
+            class="mobile icon"
+            data-do="panel"
+            aria-label="Close navigation"
+            data-icon="X"
+          ></button>
+        </div>
+        <button
+          class="railSearch icon"
+          data-do="search"
+          data-icon="Search"
+          aria-label="Search submissions"
+          title="Search submissions"
+        ></button>
+        <label class="search"
+          ><span data-icon="Search"></span
+          ><input
+            type="search"
+            id="query"
+            autocomplete="off"
+            aria-label="Search submissions"
+            placeholder="Search"
+          /><kbd>⌘ K</kbd></label
+        >
+        <nav aria-label="Submissions"></nav>
+        <div class="profile">
+          <div class="avatar">SM</div>
+          <div>
+            <strong>Sarah Mitchell</strong><small>Underwriting assistant</small>
+          </div>
+        </div>
+      </aside>
+      <main>
+        <header>
+          <button
+            class="mobile icon"
+            id="panel"
+            aria-controls="sidebar"
+            data-do="panel"
+            aria-label="Open navigation"
+            data-icon="PanelLeft"
+          ></button>
+          <div class="trail"></div>
+          <span class="date"
+            ><span data-icon="CalendarDays"></span> Mon, Dec 14, 2026</span
+          >
+        </header>
+        <div class="scroll" tabindex="-1"></div>
+      </main>
+    </div>
+  </body>
+</html>

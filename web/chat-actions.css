@@ -1,0 +1,62 @@
+.chatAnswer .chatLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.chatAnswer .caseLine {
+  white-space: pre-line;
+}
+.chatAnswer .chatTimeline {
+  padding: 0 0 0 16px;
+  margin: 12px 0 18px;
+  list-style: none;
+  border-inline-start: 1px solid var(--line, #ddd);
+}
+.chatTimeline li {
+  position: relative;
+  margin: 0 0 18px;
+}
+.chatTimeline li::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -20px;
+  background: #969691;
+  box-shadow: 0 0 0 3px var(--canvas, #f5f5f5);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.chatTimeline li:first-child::before {
+  background: var(--brand, #ff5500);
+}
+.chatTimeline small,
+.chatTimeline strong {
+  display: block;
+}
+.chatTimeline small {
+  font-size: 12px;
+  color: var(--muted, #61615f);
+  padding-bottom: 3px;
+}
+.chatAnswer .chatTimeline p {
+  margin: 3px 0 0;
+}
+.chatAnswer .chatLinks :is(button, a) {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.chatAnswer .answerEvidence .excerpt {
+  margin-block: 14px;
+  overflow-wrap: anywhere;
+}
+.chatAnswer .answerEvidence blockquote + blockquote {
+  margin-top: 4px;
+}
+.chatAnswer .answerEvidence summary {
+  width: fit-content;
+  cursor: pointer;
+}

@@ -1,0 +1,21 @@
+#!/bin/sh
+# Local development only. Never attach to the system cluster.
+set -eu
+cd "$(dirname "$0")/.."
+umask 077
+base="$PWD/.local"
+dir="$base/postgres"
+mkdir -p "$base"
+export PGHOST="$base" PGPORT=55482 PGUSER=tarnfield PGDATABASE=postgres
+case "${1:-start}" in
+  start)
+    if [ ! -f "$dir/PG_VERSION" ]; then
+      initdb -D "$dir" -U "$PGUSER" -E UTF8 --locale=C --auth-local=trust --auth-host=reject >/dev/null
+      printf "listen_addresses = ''\nunix_socket_directories = '%s'\nport = %s\n" "$base" "$PGPORT" >> "$dir/postgresql.conf"
+    fi
+    if ! pg_ctl -D "$dir" status >/dev/null; then pg_ctl -D "$dir" -l "$base/pg.log" -w start; fi
+    ;;
+  stop) pg_ctl -D "$dir" -w stop ;;
+  sql) shift; exec psql -X -v ON_ERROR_STOP=1 "$@" ;;
+  *) echo 'Use scripts/db start | stop | sql' >&2; exit 1 ;;
+esac

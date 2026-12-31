@@ -1,0 +1,433 @@
+/* The queue uses the entire canvas between the rail and the window edge. */
+#shell:not(.inFile) main {
+  container-type: inline-size;
+}
+@media (min-width: 901px) {
+  #shell:not(.inFile) main > header {
+    display: none;
+  }
+}
+.queue.wrap {
+  max-width: none;
+  padding: clamp(32px, 5.4vh, 64px) clamp(24px, 3.1cqw, 60px) 36px;
+  --queue-gap: clamp(12px, 1.6cqw, 26px);
+  --queue-inset: clamp(16px, 1.65cqw, 28px);
+  --columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(100px, 0.44fr)
+    minmax(78px, 0.31fr) 16px;
+}
+.queue.shared {
+  --columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(100px, 0.36fr)
+    minmax(78px, 0.25fr) 16px;
+}
+.workTitle,
+.workDate,
+.workCompany,
+.workArrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.workTitle {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.workDate {
+  color: var(--secondary);
+  font-size: 13px;
+  gap: 8px;
+}
+.workDate svg,
+.workArrow svg {
+  width: 16px;
+  height: 16px;
+}
+.workTitle .chip {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+}
+.queue .tabs .count {
+  display: inline-block;
+}
+.queue .tabs {
+  gap: 26px;
+  margin: 18px 0 20px;
+}
+.queue .tabs button {
+  font-size: 14px;
+  font-weight: 510;
+}
+.queue .tabs button.active .count {
+  background: #ffe8dc;
+  color: #973500;
+}
+.workPaper {
+  background: #ffffffdb;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow:
+    0 2px 4px #181a1803,
+    0 8px 26px #181a1803;
+}
+.workRow,
+.workPair {
+  display: grid;
+  align-items: center;
+  grid-template-columns: var(--columns);
+  gap: var(--queue-gap);
+}
+.workPair {
+  grid-template-columns: 1fr;
+}
+.shared .workPair {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+.workRow {
+  position: relative;
+  min-height: 74px;
+  padding: 13px var(--queue-inset);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--body);
+  overflow-wrap: anywhere;
+}
+.workRow + .workRow {
+  border-top: 1px solid var(--rule);
+}
+.workHead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  min-height: 43px;
+  padding-block: 10px;
+  background: #fafafa;
+  color: var(--secondary);
+  font-size: 12.5px;
+  font-weight: 530;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 15px 15px 0 0;
+}
+.workRow:last-child {
+  border-radius: 0 0 15px 15px;
+}
+.workCompany .tile {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  flex: none;
+}
+.workCompany .open {
+  font-size: 14.5px;
+  line-height: 1.4;
+  font-weight: 590;
+  text-align: left;
+}
+.workCompany .open:after {
+  border-radius: inherit;
+  z-index: 1;
+}
+.workRow small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--secondary);
+  line-height: 1.45;
+}
+.workCompany small,
+.workTasks small {
+  margin-top: 3px;
+}
+.workTasks .workPair + .workPair {
+  padding-top: 7px;
+  margin-top: 7px;
+  border-top: 1px solid var(--rule);
+}
+.workRow[role] .workOwner,
+.workDue,
+.workTime {
+  font-size: 13px;
+}
+.workDue,
+.workTime {
+  font-variant-numeric: tabular-nums;
+}
+.workDue small,
+.workTime small {
+  display: none;
+}
+.dueNow {
+  color: var(--rust);
+  font-weight: 600;
+}
+.workTime,
+.workArrow {
+  color: var(--secondary);
+}
+.workRow[role]:is(:hover, :focus-within) {
+  background: #fff9f5;
+}
+.workRow:is(:hover, :focus-within) .workArrow {
+  color: var(--rust);
+}
+.queue .empty {
+  padding: clamp(42px, 10vh, 120px) 12px;
+  color: var(--secondary);
+  text-align: center;
+}
+.queue .empty h2 {
+  font: 470 26px/1.3 var(--editorial);
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+.queue .empty button {
+  color: var(--rust);
+  font-weight: 550;
+}
+.queue .empty button:hover {
+  text-decoration: underline;
+}
+/* A single assignment can carry its labels inline. */
+.workRow.solo {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(
+      0,
+      0.72fr
+    ) minmax(0, 0.72fr);
+  border-radius: 15px;
+  padding: clamp(20px, 2.3cqw, 38px);
+  row-gap: 22px;
+}
+.solo .workCompany {
+  grid-column: 1/-1;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--rule);
+  gap: 15px;
+}
+.solo .tile {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+}
+.solo .tile svg {
+  width: 22px;
+  height: 22px;
+}
+.solo .open {
+  font: 500 clamp(22px, 2.2cqw, 30px) / 1.2 var(--editorial);
+  letter-spacing: -0.02em;
+}
+.solo .workArrow {
+  justify-self: end;
+  gap: 6px;
+  color: var(--rust);
+  font-size: 14px;
+  font-weight: 580;
+  white-space: nowrap;
+}
+.solo :is(.workTasks, .workTime, .workDue) {
+  align-self: start;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 530;
+}
+.solo small:first-child {
+  display: block;
+  font-weight: 440;
+  margin: 0 0 5px;
+}
+@container (max-width:980px) {
+  .queue.shared {
+    --columns: minmax(0, 1.3fr) minmax(0, 1fr) 96px 74px 16px;
+  }
+  .shared .workPair {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .workHead .workOwner {
+    display: none;
+  }
+  .workRow[role] .workOwner {
+    color: var(--secondary);
+    font-size: 12.5px;
+  }
+  .workRow[role] .workOwner:not(.unowned):before {
+    content: "Assigned to ";
+  }
+  .workOwner.unowned {
+    display: none;
+  }
+}
+@container (max-width:760px) {
+  .queue.wrap {
+    padding-inline: 20px;
+  }
+  .workRow.solo {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  .solo .workArrow {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+  .workCompany {
+    gap: 9px;
+  }
+}
+@media (max-width: 900px) {
+  #shell:not(.inFile) main > header {
+    height: 48px;
+    padding: 0 12px;
+  }
+  .queue.wrap {
+    padding-block-start: 6px;
+  }
+}
+@container (max-width:680px) {
+  .workHead {
+    display: none;
+  }
+  .workRow[role]:first-child {
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+  }
+  .workRow[role]:not(.solo) {
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    padding: 17px 16px;
+  }
+  .workRow:not(.solo) .workArrow {
+    grid-area: 1/2;
+  }
+  .workRow:not(.solo) .workCompany {
+    grid-column: 1;
+  }
+  .workRow:not(.solo) .workTime {
+    display: none;
+  }
+  .workRow:not(.solo) .workTasks {
+    padding-left: 45px;
+    font-size: 13px;
+  }
+  .workRow:not(.solo) .workDue {
+    font-size: 12px;
+    align-self: start;
+  }
+  .workDate {
+    font-size: 12px;
+  }
+  .queue .tabs {
+    margin: 10px 0 16px;
+    gap: 20px;
+  }
+  .queue .tabs button {
+    font-size: 13px;
+    gap: 5px;
+  }
+}
+@container (max-width:500px) {
+  .queue.wrap {
+    padding-inline: 16px;
+  }
+  .workTitle {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .workDate svg {
+    display: none;
+  }
+  .workRow.solo {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .solo .workTasks {
+    grid-column: 1/-1;
+  }
+  .solo .workCompany {
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 16px;
+  }
+  .solo .tile {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+  }
+  .workRow:not(.solo) .workTasks {
+    grid-column: 1/-1;
+  }
+  .workRow:not(.solo) .workDue {
+    grid-column: 1/-1;
+    padding-left: 45px;
+    color: var(--secondary);
+  }
+  .workRow:not(.solo) .workDue small {
+    display: inline;
+    margin-right: 5px;
+  }
+  .queue.shared .tabs {
+    gap: 14px;
+  }
+  .queue.shared .tabs button {
+    gap: 4px;
+  }
+}
+@container (max-width:375px) {
+  .queue .tabs {
+    gap: 15px;
+  }
+  .queue .tabs button {
+    font-size: 12.5px;
+    gap: 4px;
+  }
+  .queue .tabs .count {
+    padding: 0 4px;
+    font-size: 11.5px;
+  }
+  .queue.shared .tabs .count {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .queue.enter :is(.workTitle, .tabs),
+  .queue:is(.enter, .switchList) :is(.workPaper, .empty, .workRow[role]) {
+    animation: stepIn 0.55s var(--ease-out) backwards;
+  }
+  .queue.enter .tabs {
+    animation-delay: 45ms;
+  }
+  .queue.enter .workPaper {
+    animation-delay: 80ms;
+  }
+  .workRow[role]:nth-child(1) {
+    --row-index: 0;
+  }
+  .workRow[role]:nth-child(2) {
+    --row-index: 1;
+  }
+  .workRow[role]:nth-child(3) {
+    --row-index: 2;
+  }
+  .workRow[role]:nth-child(4) {
+    --row-index: 3;
+  }
+  .workRow[role]:nth-child(5) {
+    --row-index: 4;
+  }
+  .workRow[role]:nth-child(6) {
+    --row-index: 5;
+  }
+  .queue:is(.enter, .switchList) .workRow[role] {
+    animation-delay: calc(85ms + 24ms * var(--row-index, 6));
+  }
+  .workRow[role] {
+    transition: background-color 0.2s;
+  }
+  .workArrow svg {
+    transition: transform 0.25s var(--glide);
+  }
+  .workRow:hover .workArrow svg {
+    transform: translateX(2px);
+  }
+}

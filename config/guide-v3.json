@@ -1,0 +1,64 @@
+{
+  "version": "v3",
+  "status": "Fictional exercise only. Requires client validation.",
+  "currency": "USD",
+  "rules": {
+    "E2": "Confirm applicant, term, scope and replacement instructions. Retain originals. Invalidate pending sign-off when a new revision is accepted.",
+    "A2": "Ohio office furniture distribution is eligible for review. Verified on-site manufacture of upholstered furniture at a requested location is a property-only exclusion. Storage alone does not trigger it. Seek guidance for unlisted activities.",
+    "P2": "Reconcile all requested sites and buildings before quoting property. Add verified nonnegative building and contents values once per building, including stock once. A trusted subtotal can prove an amount limit exceeded. It cannot prove clearance.",
+    "I2": "If the applicant installs or subcontracts, require specialist liability review. Direct customer contracting clears this trigger only. Third party alone is ambiguous.",
+    "L2": "Check requested lines from the specified start through a recent valuation at receipt. Unknown history stays unknown. Require human review of open claims for a quote on that line. An open loss never forces an outcome.",
+    "U2": "Quote thresholds are inclusive. Verify current authority, assignment, guide and supporting evidence. Quote records imply no premium, issuance or binding.",
+    "D2": "A reasoned property decline requires a verified applicable A2 exclusion. Verify any other decline grant separately.",
+    "R2": "The assigned underwriter may refer within scope to a named person with suitable authority. A specialist opinion is separate from a formal decision.",
+    "G2": "Independent decisions require explicit permission. A package requires one decision with all relevant grants. Verify unclear scope internally.",
+    "C2": "Assistant verifies facts, attributes corrections and approves clarifications to verified recipients. Underwriter owns the broker answer. A qualified nonbinding indication requires human approval. Asking a question does not answer the original request.",
+    "H2": "Only assigned authorised people can confirm an action. Retain actor, role, time, scope, revision, guide, advice, independent reason and referral recipient when applicable. No agent action rights.",
+    "E3": "A newer schedule is a candidate until a person confirms its scope and use. Retain prior versions. An unanswered question stays open.",
+    "F3": "Keep unreadable evidence unresolved. Before quoting, account for every unreadable document or page on the relevant line by manual inspection, verified replacement or a confirmed finding of irrelevance.",
+    "A3": "Apply A2 at each requested site only within the fictional Ohio furniture programme. A mixture of excluded and other sites needs scope review. No automatic removal or blanket property decline. Unlisted activities require internal guidance.",
+    "G3": "Verify broker instructions separately from carrier permission. Separate decisions require both independent scope and explicit internal permission. A package request stays together.",
+    "U3": "No amount clearance on an unconfirmed schedule. Check all three requested liability limits. Obtain internal guidance on other limits or a recipient outside the known matrix."
+  },
+  "loss_history": {
+    "start": "2022-02-01",
+    "max_age_days": 90
+  },
+  "property_limit": {
+    "underwriter": 20000000,
+    "senior": 30000000
+  },
+  "gl_limit": {
+    "occurrence": 1000000,
+    "general_aggregate": 2000000,
+    "products_completed": 2000000
+  },
+  "grants": {
+    "assistant": [
+      "read",
+      "verify",
+      "correct",
+      "clarify"
+    ],
+    "underwriter": [
+      "read",
+      "indicate",
+      "quote",
+      "decline",
+      "refer"
+    ],
+    "senior": [
+      "read",
+      "indicate",
+      "quote",
+      "decline"
+    ],
+    "specialist": [
+      "read",
+      "gl_opinion"
+    ],
+    "audit": [
+      "read"
+    ]
+  }
+}

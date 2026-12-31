@@ -1,0 +1,778 @@
+{
+  "reader": {
+    "sources": [
+      {
+        "issue": "",
+        "state": "read",
+        "source_id": "r1-email"
+      },
+      {
+        "issue": "",
+        "state": "read",
+        "source_id": "r1-a1-p1"
+      },
+      {
+        "issue": "",
+        "state": "read",
+        "source_id": "r1-a2"
+      },
+      {
+        "issue": "",
+        "state": "read",
+        "source_id": "r1-a2-Locations!A3:G3"
+      },
+      {
+        "issue": "",
+        "state": "read",
+        "source_id": "r1-a2-Locations!A4:G4"
+      },
+      {
+        "issue": "",
+        "state": "read",
+        "source_id": "r1-a2-Locations!A5:G5"
+      },
+      {
+        "issue": "",
+        "state": "read",
+        "source_id": "r1-a2-Locations!A6:G6"
+      },
+      {
+        "issue": "",
+        "state": "read",
+        "source_id": "r1-a2-Locations!A7:G7"
+      },
+      {
+        "issue": "",
+        "state": "read",
+        "source_id": "r1-a3-p1"
+      }
+    ],
+    "questions": [
+      {
+        "topic": "response deadline and timezone",
+        "observation_ids": [
+          "obs1"
+        ],
+        "prior_question_id": "",
+        "evidence_of_answer": "complete"
+      },
+      {
+        "topic": "line selection / both lines",
+        "observation_ids": [
+          "obs1",
+          "obs3"
+        ],
+        "prior_question_id": "",
+        "evidence_of_answer": "complete"
+      },
+      {
+        "topic": "installation responsibility",
+        "observation_ids": [
+          "obs4"
+        ],
+        "prior_question_id": "",
+        "evidence_of_answer": "complete"
+      },
+      {
+        "topic": "property site count vs requested five warehouses",
+        "observation_ids": [
+          "obs5",
+          "obs1"
+        ],
+        "prior_question_id": "",
+        "evidence_of_answer": "unclear"
+      }
+    ],
+    "observations": [
+      {
+        "id": "obs1",
+        "unit": "",
+        "as_of": "",
+        "field": "broker request",
+        "scope": "request",
+        "state": "stated",
+        "value": "Could you let me know by Wednesday noon Eastern if you can consider both lines? All five warehouses should be included. Installation is available on request for office customers. The application, location schedule and loss history are attached.",
+        "subject": "r1-email",
+        "source_refs": [
+          "r1-email"
+        ]
+      },
+      {
+        "id": "obs2",
+        "unit": "",
+        "as_of": "",
+        "field": "term",
+        "scope": "request",
+        "state": "stated",
+        "value": "Requested term 01 Feb 2027 to 01 Feb 2028",
+        "subject": "r1-a1-p1",
+        "source_refs": [
+          "r1-a1-p1"
+        ]
+      },
+      {
+        "id": "obs3",
+        "unit": "",
+        "as_of": "",
+        "field": "coverage request",
+        "scope": "request",
+        "state": "stated",
+        "value": "Commercial property buildings and contents including stock, per schedule; commercial general liability occurrence basis with limits $1M each occurrence / $2M general aggregate / $2M products & completed work aggregate requested",
+        "subject": "r1-a1-p1",
+        "source_refs": [
+          "r1-a1-p1"
+        ]
+      },
+      {
+        "id": "obs4",
+        "unit": "",
+        "as_of": "",
+        "field": "installation responsibility",
+        "scope": "request",
+        "state": "stated",
+        "value": "Installation or service: No",
+        "subject": "r1-a1-p1",
+        "source_refs": [
+          "r1-a1-p1"
+        ]
+      },
+      {
+        "id": "obs5",
+        "unit": "",
+        "as_of": "",
+        "field": "inventory",
+        "scope": "request",
+        "state": "stated",
+        "value": "Distinct sites 4; buildings 5",
+        "subject": "r1-a2",
+        "source_refs": [
+          "r1-a2"
+        ]
+      },
+      {
+        "id": "obs6",
+        "unit": "USD",
+        "as_of": "",
+        "field": "building",
+        "scope": "property",
+        "state": "stated",
+        "value": "Site 01 / Building A / 10 Alder Way, Dayton OH / Joisted masonry / sprinklered Yes / building USD 3000000 / contents USD 1000000",
+        "subject": "r1-a2-Locations!A3:G3",
+        "source_refs": [
+          "r1-a2-Locations!A3:G3"
+        ]
+      },
+      {
+        "id": "obs7",
+        "unit": "USD",
+        "as_of": "",
+        "field": "building",
+        "scope": "property",
+        "state": "stated",
+        "value": "Site 01 / Building B / 10 Alder Way, Dayton OH / Noncombustible / sprinklered Yes / building USD 1500000 / contents USD 500000",
+        "subject": "r1-a2-Locations!A4:G4",
+        "source_refs": [
+          "r1-a2-Locations!A4:G4"
+        ]
+      },
+      {
+        "id": "obs8",
+        "unit": "USD",
+        "as_of": "",
+        "field": "building",
+        "scope": "property",
+        "state": "stated",
+        "value": "Site 02 / Building A / 22 Moss St, Lima OH / Noncombustible / sprinklered Yes / building USD 2500000 / contents USD 1000000",
+        "subject": "r1-a2-Locations!A5:G5",
+        "source_refs": [
+          "r1-a2-Locations!A5:G5"
+        ]
+      },
+      {
+        "id": "obs9",
+        "unit": "USD",
+        "as_of": "",
+        "field": "building",
+        "scope": "property",
+        "state": "stated",
+        "value": "Site 03 / Building A / 8 Bay Way, Toledo OH / Noncombustible / sprinklered Yes / building USD 4000000 / contents USD 1000000",
+        "subject": "r1-a2-Locations!A6:G6",
+        "source_refs": [
+          "r1-a2-Locations!A6:G6"
+        ]
+      },
+      {
+        "id": "obs10",
+        "unit": "USD",
+        "as_of": "",
+        "field": "building",
+        "scope": "property",
+        "state": "stated",
+        "value": "Site 04 / Building A / 14 Summit Ln, Akron OH / Noncombustible / sprinklered Yes / building USD 3000000 / contents USD 1000000",
+        "subject": "r1-a2-Locations!A7:G7",
+        "source_refs": [
+          "r1-a2-Locations!A7:G7"
+        ]
+      },
+      {
+        "id": "obs11",
+        "unit": "",
+        "as_of": "",
+        "field": "report scope",
+        "scope": "both",
+        "state": "stated",
+        "value": "Issue date 07 Dec 2026; valuation date 01 Dec 2026; coverage period 01 Dec 2021 through 01 Dec 2026",
+        "subject": "r1-a3-p1",
+        "source_refs": [
+          "r1-a3-p1"
+        ]
+      },
+      {
+        "id": "obs12",
+        "unit": "USD",
+        "as_of": "",
+        "field": "claim",
+        "scope": "both",
+        "state": "stated",
+        "value": "Property claim P-0038 / closed / paid 42000 / outstanding 0 / incurred 42000",
+        "subject": "r1-a3-p1",
+        "source_refs": [
+          "r1-a3-p1"
+        ]
+      },
+      {
+        "id": "obs13",
+        "unit": "USD",
+        "as_of": "",
+        "field": "claim",
+        "scope": "both",
+        "state": "stated",
+        "value": "General liability claim G-0097 / open / paid 8000 / outstanding 32000 / incurred 40000",
+        "subject": "r1-a3-p1",
+        "source_refs": [
+          "r1-a3-p1"
+        ]
+      }
+    ]
+  },
+  "preparer": {
+    "broker_question": "Please confirm the full active schedule for all requested warehouses, including the missing Canton location and any omitted buildings, and clarify whether any installation is performed or subcontracted by the applicant or arranged separately by the customer?",
+    "findings": [
+      {
+        "issue_ids": [
+          "issue-9",
+          "issue-10",
+          "issue-1",
+          "issue-7"
+        ],
+        "next_step": "Ask the broker to confirm the missing warehouse location and whether the active schedule is complete for all requested sites, and to clarify whether any installation is performed or subcontracted by the applicant or hired by customers separately",
+        "owner_role": "assistant",
+        "reason": "The broker asks to include five warehouses, but the attached schedule shows four sites and five buildings. The application says installation or service is not offered, while the email says installation is available on request, so package scope and liability operations remain unresolved",
+        "scope": "package",
+        "source_ids": [
+          "r1-email",
+          "r1-a1-p1",
+          "r1-a2"
+        ],
+        "suggestion": "clarify"
+      },
+      {
+        "issue_ids": [
+          "issue-7",
+          "issue-13",
+          "issue-14"
+        ],
+        "next_step": "Review the liability operations and loss evidence to confirm who contracts for any installation and complete human review of the open liability claim before any underwriting view on the package",
+        "owner_role": "underwriter",
+        "reason": "The application says no installation or service, but the broker email says installation is available on request for office customers. The loss history also shows an open liability claim, which needs human review and leaves liability uncertainty unresolved",
+        "scope": "gl",
+        "source_ids": [
+          "r1-email",
+          "r1-a1-p1",
+          "r1-a3-p1"
+        ],
+        "suggestion": "verify_evidence"
+      },
+      {
+        "issue_ids": [
+          "issue-9",
+          "issue-10",
+          "issue-11"
+        ],
+        "next_step": "Track the broker reply on the missing location and hold the current property schedule as unresolved until all requested sites and buildings are confirmed against the active source rows",
+        "owner_role": "assistant",
+        "reason": "The request and application both indicate five warehouses including Canton, while the schedule inventory supports only four sites and omits Canton. The current subtotal can support magnitude checks, but it does not resolve the missing requested location or confirm a complete schedule",
+        "scope": "property",
+        "source_ids": [
+          "r1-email",
+          "r1-a2",
+          "r1-a2-Locations!A3:G3",
+          "r1-a2-Locations!A4:G4",
+          "r1-a2-Locations!A5:G5",
+          "r1-a2-Locations!A6:G6",
+          "r1-a2-Locations!A7:G7"
+        ],
+        "suggestion": "track_reply"
+      },
+      {
+        "issue_ids": [
+          "issue-2",
+          "issue-3",
+          "issue-4",
+          "issue-5",
+          "issue-6",
+          "issue-12"
+        ],
+        "next_step": "Hold property review until the full site schedule and building uses are confirmed, then review the reported property loss in that final context",
+        "owner_role": "underwriter",
+        "reason": "The application describes office furniture distribution and storage, but each scheduled building use still needs confirmation. Property review also remains incomplete because one requested warehouse is missing from the schedule, even though the reported property claim appears closed",
+        "scope": "property",
+        "source_ids": [
+          "r1-a1-p1",
+          "r1-a2-Locations!A3:G3",
+          "r1-a2-Locations!A4:G4",
+          "r1-a2-Locations!A5:G5",
+          "r1-a2-Locations!A6:G6",
+          "r1-a2-Locations!A7:G7",
+          "r1-a3-p1"
+        ],
+        "suggestion": "withhold"
+      }
+    ],
+    "request_excerpt": "Could you let me know by Wednesday noon Eastern if you can consider both lines? All five warehouses should be included. Installation is available on request for office customers.",
+    "request_source": "r1-email"
+  },
+  "models": [
+    "gpt-5.4-mini",
+    "gpt-5.4"
+  ],
+  "packet": {
+    "subject": "RWB-841 | Elmstead Office Furnishings LLC | Property + GL",
+    "revision": 1,
+    "sources": [
+      {
+        "source_id": "r1-email",
+        "kind": "email",
+        "sender": "lee@ridgeway.example",
+        "received": "2026-12-14T08:30:00-05:00",
+        "text": "Could you let me know by Wednesday noon Eastern if you can consider both lines? All five warehouses should be included. Installation is available on request for office customers. The application, location schedule and loss history are attached.\r\n\r\nLee Chen\r\nRidgeway Brokerage | Synthetic exercise"
+      },
+      {
+        "source_id": "r1-a1-p1",
+        "kind": "page",
+        "filename": "application.pdf",
+        "text": "Ridgeway Brokerage SYNTHETIC EXHIBIT\nCommercial application\nElmstead Office Furnishings LLC   /   RWB-841\n01     ACCOUNT\nRequested term 01 Feb 2027 to 01 Feb 2028\nOperations Distribution of finished office furniture to US businesses\nProjected annual sales $36,000,000 USD\n02     COMMERCIAL PROPERTY\nCoverage requested Buildings and contents including stock, per schedule\nOwned warehouse sites 5 in Ohio / Dayton, Lima, Toledo, Akron, Canton\nStorage Cartoned office furniture on racks\nValuation requested Replacement cost on buildings, subject to terms\n03     COMMERCIAL GENERAL LIABILITY\nBasis Occurrence\nLimits $1M each occurrence / $2M general aggregate\nProducts & completed work $2M aggregate requested\nInstallation or service No\nPrior losses See attached report for both lines\nFictional businesses and records    /    USD    /    No coverage bound 1 of 1"
+      },
+      {
+        "source_id": "r1-a2",
+        "kind": "sheet",
+        "filename": "values.xlsx",
+        "sheet": "Locations",
+        "checked_sheet_inventory": {
+          "distinct_sites_on_this_sheet": 4,
+          "buildings_on_this_sheet": 5,
+          "site_addresses": [
+            "10 Alder Way, Dayton OH",
+            "14 Summit Ln, Akron OH",
+            "22 Moss St, Lima OH",
+            "8 Bay Way, Toledo OH"
+          ],
+          "scope": "This attachment only. Requested scope and replacement status require separate evidence."
+        },
+        "cells": {
+          "A1": "Elmstead Office Furnishings LLC    /    Statement of values    /    USD    /    01 Feb 2027    /    Rev 1    /    Synthetic",
+          "A2": "Site ID",
+          "A3": "01",
+          "A4": "01",
+          "A5": "02",
+          "A6": "03",
+          "A7": "04",
+          "B2": "Building ID",
+          "B3": "A",
+          "B4": "B",
+          "B5": "A",
+          "B6": "A",
+          "B7": "A",
+          "C2": "Address",
+          "C3": "10 Alder Way, Dayton OH",
+          "C4": "10 Alder Way, Dayton OH",
+          "C5": "22 Moss St, Lima OH",
+          "C6": "8 Bay Way, Toledo OH",
+          "C7": "14 Summit Ln, Akron OH",
+          "D2": "Building USD",
+          "D3": 3000000,
+          "D4": 1500000,
+          "D5": 2500000,
+          "D6": 4000000,
+          "D7": 3000000,
+          "E2": "Contents incl. stock USD",
+          "E3": 1000000,
+          "E4": 500000,
+          "E5": 1000000,
+          "E6": 1000000,
+          "E7": 1000000,
+          "F2": "Construction",
+          "F3": "Joisted masonry",
+          "F4": "Noncombustible",
+          "F5": "Noncombustible",
+          "F6": "Noncombustible",
+          "F7": "Noncombustible",
+          "G2": "Sprinklered",
+          "G3": "Yes",
+          "G4": "Yes",
+          "G5": "Yes",
+          "G6": "Yes",
+          "G7": "Yes"
+        }
+      },
+      {
+        "source_id": "r1-a2-Locations!A3:G3",
+        "kind": "row",
+        "parent": "r1-a2",
+        "values": {
+          "site": "01",
+          "building": "A",
+          "address": "10 Alder Way, Dayton OH",
+          "building_usd": 3000000,
+          "contents_usd": 1000000,
+          "construction": "Joisted masonry",
+          "sprinklered": "Yes",
+          "source": "Locations!A3:G3"
+        }
+      },
+      {
+        "source_id": "r1-a2-Locations!A4:G4",
+        "kind": "row",
+        "parent": "r1-a2",
+        "values": {
+          "site": "01",
+          "building": "B",
+          "address": "10 Alder Way, Dayton OH",
+          "building_usd": 1500000,
+          "contents_usd": 500000,
+          "construction": "Noncombustible",
+          "sprinklered": "Yes",
+          "source": "Locations!A4:G4"
+        }
+      },
+      {
+        "source_id": "r1-a2-Locations!A5:G5",
+        "kind": "row",
+        "parent": "r1-a2",
+        "values": {
+          "site": "02",
+          "building": "A",
+          "address": "22 Moss St, Lima OH",
+          "building_usd": 2500000,
+          "contents_usd": 1000000,
+          "construction": "Noncombustible",
+          "sprinklered": "Yes",
+          "source": "Locations!A5:G5"
+        }
+      },
+      {
+        "source_id": "r1-a2-Locations!A6:G6",
+        "kind": "row",
+        "parent": "r1-a2",
+        "values": {
+          "site": "03",
+          "building": "A",
+          "address": "8 Bay Way, Toledo OH",
+          "building_usd": 4000000,
+          "contents_usd": 1000000,
+          "construction": "Noncombustible",
+          "sprinklered": "Yes",
+          "source": "Locations!A6:G6"
+        }
+      },
+      {
+        "source_id": "r1-a2-Locations!A7:G7",
+        "kind": "row",
+        "parent": "r1-a2",
+        "values": {
+          "site": "04",
+          "building": "A",
+          "address": "14 Summit Ln, Akron OH",
+          "building_usd": 3000000,
+          "contents_usd": 1000000,
+          "construction": "Noncombustible",
+          "sprinklered": "Yes",
+          "source": "Locations!A7:G7"
+        }
+      },
+      {
+        "source_id": "r1-a3-p1",
+        "kind": "page",
+        "filename": "loss-history.pdf",
+        "text": "Stonepath Indemnity SYNTHETIC EXHIBIT\nLoss history by coverage\nElmstead Office Furnishings LLC   /   RWB-841\n01     REPORT SCOPE\nIssue date 07 Dec 2026\nValuation date 01 Dec 2026\nCoverage period 01 Dec 2021 through 01 Dec 2026\nBasis Gross loss only. Expenses and recoveries excluded.\n02     PROPERTY\nClaim P-0038 Dayton water damage, 12 Mar 2024 / Closed\nPaid / outstanding $42,000 / $0\nIncurred $42,000\nOther claims None reported during the stated period\n03     GENERAL LIABILITY\nClaim G-0097 Toledo visitor injury, 08 Aug 2026 / Open\nPaid / outstanding $8,000 / $32,000\nIncurred $40,000\nOther claims None reported during the stated period\nFictional businesses and records    /    USD    /    No coverage bound 1 of 1"
+      }
+    ]
+  },
+  "checks": {
+    "guide": "v4",
+    "rules": {
+      "A1": "Underwriters may quote through $10M TIV and senior underwriters through $50M inclusive. Above $50M goes to the Chief Underwriting Officer.",
+      "A2": "Refer every confirmed appetite exception and every listed mandatory trigger, regardless of total insured value.",
+      "C1": "Request five years of claims history issued within the last 90 days.",
+      "V1": "Use the approved guide effective at review. Preserve prior findings with their original versions. Recheck pending work if the guide or evidence changes.",
+      "H1": "Only an assigned person may decide. Record their identity, time, scope, evidence, guide, recommendation and independent reason. Record a qualified named recipient for a referral.",
+      "R1": "Refer to a senior underwriter or the Chief Underwriting Officer (CUO). Above $50M and escalations from a senior go to the CUO. Verify any exception waiver, decline grant or CUO quote authority separately.",
+      "D1": "For each coverage check continuous history through the report end date, inclusive. Use the report receipt date for issue age. Seek review if the period ends over 90 days before receipt. Keep valuation separate.",
+      "D2": "Use the confirmed schedule. Sum buildings and contents in USD once per building, including stock once. Reconcile every requested site. A trusted subtotal can exceed a limit but cannot establish clearance.",
+      "F1": "Check unreadable pages and damaged attachments by coverage. Preserve original files and review any replacement. Unknown losses remain unknown. A person reviews open claims.",
+      "B1": "Keep packages together. Separate actions need both a broker request and carrier permission. Track clarification and the response to the original broker request separately.",
+      "S1": "Accept Ohio and Indiana risk locations. Flag any confirmed site in another state. The broker address is irrelevant.",
+      "S2": "Accept distributors of office furniture or restaurant equipment. Refer other confirmed primary businesses. Check mixed activities by building.",
+      "P1": "Accept warehouses, depots, distribution centers and finished goods storage. Refer other confirmed uses, including upholstered furniture manufacturing. Keep all requested sites in scope.",
+      "P2": "Accept sprinklered masonry, joisted masonry or noncombustible buildings. Refer confirmed other construction or confirmed absence of sprinklers. Seek missing details.",
+      "G1": "Refer installation performed or subcontracted by the applicant. Direct customer contracts clear this trigger. Clarify who hires an outside installer if sources disagree or are vague.",
+      "G2": "Refer limits over $1M per occurrence, $2M general aggregate or $2M products and completed operations aggregate. Check each limit independently."
+    },
+    "review_day": "2026-12-14",
+    "application": "r1-a1-p1",
+    "limits_usd": {
+      "occurrence": 1000000,
+      "general_aggregate": 2000000,
+      "products_completed": 2000000
+    },
+    "requested_cities": [
+      "Dayton",
+      "Lima",
+      "Toledo",
+      "Akron",
+      "Canton"
+    ],
+    "schedules": {
+      "r1-a2": {
+        "rows": [
+          {
+            "site": "01",
+            "building": "A",
+            "address": "10 Alder Way, Dayton OH",
+            "building_usd": 3000000,
+            "contents_usd": 1000000,
+            "construction": "Joisted masonry",
+            "sprinklered": "Yes",
+            "source": "r1-a2-Locations!A3:G3"
+          },
+          {
+            "site": "01",
+            "building": "B",
+            "address": "10 Alder Way, Dayton OH",
+            "building_usd": 1500000,
+            "contents_usd": 500000,
+            "construction": "Noncombustible",
+            "sprinklered": "Yes",
+            "source": "r1-a2-Locations!A4:G4"
+          },
+          {
+            "site": "02",
+            "building": "A",
+            "address": "22 Moss St, Lima OH",
+            "building_usd": 2500000,
+            "contents_usd": 1000000,
+            "construction": "Noncombustible",
+            "sprinklered": "Yes",
+            "source": "r1-a2-Locations!A5:G5"
+          },
+          {
+            "site": "03",
+            "building": "A",
+            "address": "8 Bay Way, Toledo OH",
+            "building_usd": 4000000,
+            "contents_usd": 1000000,
+            "construction": "Noncombustible",
+            "sprinklered": "Yes",
+            "source": "r1-a2-Locations!A6:G6"
+          },
+          {
+            "site": "04",
+            "building": "A",
+            "address": "14 Summit Ln, Akron OH",
+            "building_usd": 3000000,
+            "contents_usd": 1000000,
+            "construction": "Noncombustible",
+            "sprinklered": "Yes",
+            "source": "r1-a2-Locations!A7:G7"
+          }
+        ],
+        "sites": 4,
+        "buildings": 5,
+        "subtotal_usd": "18500000",
+        "missing_values": [],
+        "city_differences": [
+          "Canton"
+        ],
+        "if_subtotal_confirmed": "at_least_senior"
+      }
+    },
+    "reports": {
+      "r1-a3": {
+        "issued": "2026-12-07",
+        "valued": "2026-12-01",
+        "periods": [
+          [
+            "2021-12-01",
+            "2026-12-01"
+          ]
+        ],
+        "status": "period_covered",
+        "lines": [
+          "property",
+          "gl"
+        ]
+      }
+    },
+    "claims": [
+      {
+        "scope": "property",
+        "source": "r1-a3-p1",
+        "claim": "P-0038",
+        "status": "Closed",
+        "paid": 42000,
+        "outstanding": 0,
+        "incurred": 42000,
+        "check": "reconciled"
+      },
+      {
+        "scope": "gl",
+        "source": "r1-a3-p1",
+        "claim": "G-0097",
+        "status": "Open",
+        "paid": 8000,
+        "outstanding": 32000,
+        "incurred": 40000,
+        "check": "reconciled"
+      }
+    ],
+    "active_schedule_candidate": "r1-a2",
+    "active_report_candidate": "r1-a3",
+    "issues": [
+      {
+        "rule": "S2",
+        "scope": "both",
+        "source": "r1-a1-p1",
+        "reason": "Confirm primary business",
+        "kind": "verify",
+        "id": "issue-1"
+      },
+      {
+        "rule": "P1",
+        "scope": "property",
+        "source": "r1-a2-Locations!A3:G3",
+        "reason": "Confirm building use",
+        "kind": "verify",
+        "id": "issue-2"
+      },
+      {
+        "rule": "P1",
+        "scope": "property",
+        "source": "r1-a2-Locations!A4:G4",
+        "reason": "Confirm building use",
+        "kind": "verify",
+        "id": "issue-3"
+      },
+      {
+        "rule": "P1",
+        "scope": "property",
+        "source": "r1-a2-Locations!A5:G5",
+        "reason": "Confirm building use",
+        "kind": "verify",
+        "id": "issue-4"
+      },
+      {
+        "rule": "P1",
+        "scope": "property",
+        "source": "r1-a2-Locations!A6:G6",
+        "reason": "Confirm building use",
+        "kind": "verify",
+        "id": "issue-5"
+      },
+      {
+        "rule": "P1",
+        "scope": "property",
+        "source": "r1-a2-Locations!A7:G7",
+        "reason": "Confirm building use",
+        "kind": "verify",
+        "id": "issue-6"
+      },
+      {
+        "rule": "G1",
+        "scope": "gl",
+        "source": "r1-a1-p1 + correspondence",
+        "reason": "Confirm installation responsibility",
+        "kind": "verify",
+        "id": "issue-7"
+      },
+      {
+        "rule": "H1",
+        "scope": "both",
+        "source": "r1-a1",
+        "reason": "Confirm applicant, scope and term",
+        "kind": "verify",
+        "id": "issue-8"
+      },
+      {
+        "rule": "D2",
+        "scope": "both",
+        "source": "r1-a2",
+        "reason": "Reconcile requested locations Canton",
+        "kind": "verify",
+        "id": "issue-9"
+      },
+      {
+        "rule": "D2",
+        "scope": "property",
+        "source": "r1-a2",
+        "reason": "Confirm all requested buildings against the active schedule",
+        "kind": "verify",
+        "id": "issue-10"
+      },
+      {
+        "rule": "D2",
+        "scope": "property",
+        "source": "r1-a2",
+        "reason": "Check subtotal against active source rows",
+        "kind": "verify",
+        "id": "issue-11"
+      },
+      {
+        "rule": "F1",
+        "scope": "property",
+        "source": "r1-a3",
+        "reason": "Verify claims and review any open losses",
+        "kind": "verify",
+        "id": "issue-12"
+      },
+      {
+        "rule": "F1",
+        "scope": "gl",
+        "source": "r1-a3",
+        "reason": "Verify claims and review any open losses",
+        "kind": "verify",
+        "id": "issue-13"
+      },
+      {
+        "id": "issue-14",
+        "rule": "F1",
+        "scope": "gl",
+        "source": "r1-a3-p1",
+        "kind": "verify",
+        "reason": "Review G-0097 (Open, reconciled)"
+      }
+    ],
+    "authority": {
+      "verified_amount_band": "unresolved",
+      "complete_inventory": false,
+      "limits_usd": {
+        "underwriter": 10000000,
+        "senior": 50000000
+      },
+      "assigned_role": "underwriter",
+      "referral_grounds": [],
+      "decision": "human_only"
+    },
+    "scope": null,
+    "split_authorized": false
+  }
+}

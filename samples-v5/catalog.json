@@ -1,0 +1,93 @@
+{
+  "RWB-841": {
+    "topic": "Missing warehouse",
+    "summary": "Elmstead acquired the Canton warehouse after Finance exported the schedule. Lee wants five warehouses covered by Wednesday noon. Dayton has two buildings, which can make the count look complete.",
+    "path": "Compare locations by address. Ask for the updated schedule and installer contract details, then decide whether a partial reply resolves either question.",
+    "replies": {
+      "01": "Replacement schedule only",
+      "alternative": "Schedule and installer confirmation",
+      "unclear": "Unconfirmed update",
+      "02": "Installer confirmation"
+    }
+  },
+  "NCP-215": {
+    "topic": "Standard quote",
+    "summary": "Cedar’s purchasing committee meets tomorrow to compare deductibles. The November count already includes seasonal stock and equipment in the $3.2 million contents figure.",
+    "path": "Check the $10 million total without adding stock twice. Verify claims and follow Morgan’s decision through to the broker notice.",
+    "replies": {}
+  },
+  "BAS-402": {
+    "topic": "Conflicting installer details",
+    "summary": "A school district wants to know who stands behind the installation. Theo says Brookfield hired the installer, but the application says customers do. The signed order is missing.",
+    "path": "Ask who signed and paid for the work. Compare the correction with the application before sharing the combined request with Morgan.",
+    "replies": {
+      "installer": "Correction to installer arrangement"
+    }
+  },
+  "NCP-207": {
+    "topic": "Two coverage decisions",
+    "summary": "Summit moved its staging operation to Troy in October. The loss statement predates the move. Mina needs property terms this week and an indication of interest in liability.",
+    "path": "Request a current report. Verify permission to handle each line separately and track what the broker still needs after the first decision.",
+    "replies": {
+      "refresh": "Updated claims history"
+    }
+  },
+  "ME-112": {
+    "topic": "Damaged claims report",
+    "summary": "Farrow owns its warehouse. A new showroom landlord wants a $2 million liability limit. The client believes a claim closed, but the carrier report is damaged.",
+    "path": "Ask for a readable loss report and clarify who contracts for installation. Compare the carrier’s record with the client’s account before handoff.",
+    "replies": {
+      "resend": "Readable loss report"
+    }
+  },
+  "RWB-925": {
+    "topic": "Chief review",
+    "summary": "Harbor’s carrier cut capacity. Its lender wants both warehouses on one package by Thursday. The December appraisal totals $51 million with stock included.",
+    "path": "Check each site without double-counting stock. Follow Morgan’s referral to Jamie and see who owns the lender’s response.",
+    "replies": {}
+  },
+  "NCP-204": {
+    "topic": "Two locations",
+    "summary": "Apex dispatches orders from Dublin and handles returns at Hilliard. Inventory moves between the two. The board shortlists carriers the morning after the response is due.",
+    "path": "Check where the stock stays overnight, reconcile both locations and confirm who can review the combined request.",
+    "replies": {}
+  },
+  "RWB-906": {
+    "topic": "Missing claims history",
+    "summary": "Meridian is leaving a group program. The controller remembers a burst pipe in 2023 but doesn’t know whether the deductible absorbed the loss. No carrier history arrived.",
+    "path": "Request the missing loss runs. Compare the carrier’s record with the controller’s account and check for gaps in the five-year history.",
+    "replies": {
+      "carrier": "Carrier loss runs"
+    }
+  },
+  "BAS-390": {
+    "topic": "Manufacturing exposure",
+    "summary": "Northlake brought production back in-house in July. The prior policy describes a distributor, yet the workshop now shares a building with finished stock.",
+    "path": "Check how the workshop is separated and protected. Use the plant manager’s follow-up to assess property and liability separately.",
+    "replies": {
+      "layout": "Workshop layout and fire protection"
+    }
+  },
+  "ME-110": {
+    "topic": "Unreadable evidence",
+    "summary": "Lakeview stores upholstered seating and uses a third party for fitting. Kim recalls no losses this year. A scanned report page and missing protection survey leave gaps.",
+    "path": "Request a readable report and warehouse details. Compare the reported claim with Kim’s recollection before reviewing each line.",
+    "replies": {
+      "clear": "Legible report and warehouse details"
+    }
+  },
+  "ME-115": {
+    "topic": "Workshop use",
+    "summary": "Oriole stopped making chairs at its depot, but the two-site schedule hasn’t changed. The current insurer’s records start in February 2022.",
+    "path": "Confirm what still happens at each site and request earlier carrier history. Check whether the broker wants separate handling if the workshop raises a concern.",
+    "replies": {
+      "sites": "Earlier history and site confirmation"
+    }
+  },
+  "BAS-417": {
+    "topic": "Subcontractor liability",
+    "summary": "An office park wants furniture and fitting on one invoice. Beacon signs the crew’s contract, and the crew’s certificate expires before coverage would start.",
+    "path": "Trace who hires the installer and check the certificate dates. Follow the referral for the combined package.",
+    "replies": {}
+  }
+}

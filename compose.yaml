@@ -1,0 +1,46 @@
+name: tarnfield-check
+x-app: &app
+  build: .
+  image: tarnfield:assessment
+  depends_on:
+    db:
+      condition: service_healthy
+  environment: &common
+    DATABASE_URL: postgresql://desk:${DB_PASSWORD:?set DB_PASSWORD}@db:5432/assessment
+    TARNFIELD_RUNS: "0"
+    TARNFIELD_REHEARSAL: "1"
+    TARNFIELD_OFFLINE: "1"
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: desk
+      POSTGRES_DB: assessment
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U desk -d assessment"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - postgres:/var/lib/postgresql/data
+  web:
+    <<: *app
+    environment:
+      <<: *common
+      PUBLIC_HOST: localhost
+      TARNFIELD_SECRET: ${TARNFIELD_SECRET:?provide a random session secret}
+      TARNFIELD_INVITE: ${TARNFIELD_INVITE:?provide a random invite}
+  worker:
+    <<: *app
+    command: ["python","-m","src.worker"]
+  proxy:
+    image: caddy:2-alpine
+    depends_on: [web]
+    ports:
+      - "127.0.0.1:9443:9443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+volumes:
+  postgres:

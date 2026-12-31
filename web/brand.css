@@ -1,0 +1,19 @@
+/* Source colours and stop positions: https://brave.com/static-assets/images/brave-logo-sans-text.svg */
+:root {
+  --ember: #ff5500;
+  --flame: #ff2000;
+  --brand-mark: linear-gradient(90deg, var(--ember) 41%, var(--flame) 58.2%);
+  --action-fill: var(--brand-mark);
+  --on-ember: #ffffff;
+  --rust: #a6380c;
+  --ember-wash: #ff550011;
+  --ember-ring: #ff550033;
+  --ember-elevation:
+    inset 0 1px 0 #ffffff36, 0 1px 2px #5e190018, 0 4px 12px #ff55001a;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --action-fill: #bb3000;
+  }
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+export TARNFIELD_REHEARSAL=1 TARNFIELD_OFFLINE=1
+export PORT="${PORT:-8742}"
+exec ./scripts/start

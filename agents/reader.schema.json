@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "type":"array",
+      "items":{
+        "type":"object","additionalProperties":false,
+        "properties":{
+          "source_id":{"type":"string"},
+          "state":{"type":"string","enum":["read","partial","unreadable","unmatched"]},
+          "issue":{"type":"string"}
+        },
+        "required":["source_id","state","issue"]
+      }
+    },
+    "observations": {
+      "type":"array",
+      "items":{
+        "type":"object","additionalProperties":false,
+        "properties":{
+          "id":{"type":"string"},
+          "subject":{"type":"string"},
+          "field":{"type":"string"},
+          "scope":{"type":"string","enum":["request","property","gl","both"]},
+          "value":{"type":"string"},
+          "unit":{"type":"string"},
+          "as_of":{"type":"string"},
+          "state":{"type":"string","enum":["stated","inferred","missing","ambiguous","conflicting","unreadable"]},
+          "source_refs":{"type":"array","items":{"type":"string"}}
+        },
+        "required":["id","subject","field","scope","value","unit","as_of","state","source_refs"]
+      }
+    },
+    "questions": {
+      "type":"array",
+      "items":{
+        "type":"object","additionalProperties":false,
+        "properties":{
+          "topic":{"type":"string"},
+          "observation_ids":{"type":"array","items":{"type":"string"}},
+          "prior_question_id":{"type":"string"},
+          "evidence_of_answer":{"type":"string","enum":["complete","partial","none","unclear"]}
+        },
+        "required":["topic","observation_ids","prior_question_id","evidence_of_answer"]
+      }
+    }
+  },
+  "required":["sources","observations","questions"]
+}

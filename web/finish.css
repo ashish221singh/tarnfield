@@ -1,0 +1,1255 @@
+/* Tarnfield desk. A neutral canvas, two surface elevations, one brand tone. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url("assets/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --editorial: Newsreader, Georgia, serif;
+  font-family: "DM Sans", -apple-system, sans-serif;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  letter-spacing: -0.008em;
+  --rail: 220px;
+  --ink: #222321;
+  --secondary: #60625f;
+  --quiet-ink: #535653;
+  --rule: #2226221a;
+  --wash: #1d231d0a;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --small-radius: 8px;
+  --round: 14px;
+  --press: 0 1px 2px #181a1810, inset 0 1px #ffffff20;
+  --float: 0 1px 3px #181a1806, 0 8px 28px #181a1806;
+  --glide: cubic-bezier(0.19, 0.8, 0.21, 1);
+}
+#sidebar,
+.reference {
+  box-shadow:
+    0 0 0 1px #1618170c,
+    var(--float);
+}
+.brand > svg,
+.stamp {
+  display: block;
+  background: var(--brand-mark);
+  border-radius: 7px;
+  color: white;
+  width: 23px;
+  height: 23px;
+  padding: 4.5px;
+  flex: none;
+  box-shadow:
+    0 1px 2px #63230d20,
+    inset 0 0 0 1px #932c0928,
+    inset 0 1px #ffffff3b;
+}
+.brand {
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 0 var(--s2) 7px;
+}
+#sidebar nav button,
+.profile,
+.search input {
+  font-size: 13.5px;
+}
+#sidebar nav button {
+  gap: 9px;
+  min-height: 35px;
+  padding: 6px 9px;
+  border-radius: var(--small-radius);
+}
+#sidebar nav button small,
+nav h3,
+.profile small,
+kbd {
+  font-size: 12px;
+}
+#sidebar nav button.active {
+  background: var(--ember-wash);
+}
+#sidebar nav svg,
+.search svg,
+#sidebar button.icon svg,
+header svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+#sidebar .search {
+  min-height: 35px;
+  padding-inline: 9px;
+  gap: var(--s2);
+  box-shadow: var(--press);
+  border-radius: var(--small-radius);
+}
+#sidebar .search input {
+  min-width: 0;
+}
+.profile {
+  padding: var(--s3) 5px;
+  gap: var(--s2);
+}
+.profile .avatar,
+.senderIcon {
+  font-weight: 570;
+  font-size: 11px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #edece8;
+  color: #4d4d46;
+}
+#sidebar .profile strong {
+  font-weight: 560;
+}
+.inFile header {
+  height: 60px;
+  min-height: 60px;
+  padding-inline: clamp(18px, 2.25vw, 40px);
+}
+.inFile .trail {
+  gap: 9px;
+  font-size: 12.5px;
+  color: var(--secondary);
+}
+.trail i {
+  font-style: normal;
+  color: #9b9c98;
+}
+.trail .queueLink,
+.panelBack,
+.railResource,
+.mailPreview strong,
+.draftTitle,
+.mailActions,
+.eventHeading,
+.panelIntro h2,
+.chatAnswer .trace small {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.trail .queueLink,
+.panelBack,
+.railResource {
+  font-weight: 500;
+  padding: 6px var(--s2);
+  margin-left: -8px;
+  border-radius: 8px;
+  color: #383a37;
+  text-decoration: none;
+}
+.trail .queueLink:hover,
+.panelBack:hover,
+.railResource:hover,
+.chatOrigin .analysisStatus:hover,
+.turnTools button:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+.trail .queueLink svg,
+.railResource svg,
+.panelBack svg,
+.mailPreview strong svg,
+.draftTitle svg {
+  width: 16px;
+  height: 16px;
+  color: var(--quiet-ink);
+}
+.topLinks {
+  gap: 10px;
+}
+.deskNav .icon {
+  height: 32px;
+  width: 32px;
+  border-radius: 8px;
+}
+:where(button, a, summary):focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 2px;
+}
+:where(button, a, summary):focus:not(:focus-visible) {
+  outline: none;
+}
+.wrap h1,
+.chatHeading h1 {
+  font-family: var(--editorial);
+  font-weight: 470;
+  letter-spacing: -0.028em;
+  line-height: 1.14;
+  font-size: clamp(30px, 2.65vw, 40px);
+  padding-top: .12em;
+}
+.chatDesk .reading {
+  line-height: 1.6;
+  font-size: 14.5px;
+  padding-top: clamp(18px, 3.3vh, 42px);
+}
+.chatDesk .byline {
+  margin-top: 7px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+.voice {
+  gap: 9px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.voice span {
+  color: var(--secondary);
+  font-weight: 430;
+  font-size: 12px;
+}
+.voice strong {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.voice .stamp {
+  width: 21px;
+  height: 21px;
+  padding: var(--s1);
+  border-radius: 6px;
+}
+.chatDesk .chatOrigin {
+  margin: var(--s8) 0 12px;
+  justify-content: flex-start;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+.chatOrigin .analysisStatus {
+  gap: 5px;
+  padding: 3px 7px;
+  color: var(--secondary);
+  font-size: 12px;
+  border-radius: 6px;
+  background: #20242008;
+}
+.chatOrigin .analysisStatus svg {
+  width: 13px;
+  height: 13px;
+}
+.chatDesk .chatLead {
+  font-size: 15px;
+  line-height: 1.62;
+  max-width: 72ch;
+  color: #323431;
+}
+.chatDesk .metrics {
+  border: 1px solid #0000000d;
+  margin: var(--s5) 0 var(--s6);
+  gap: 0;
+  border-radius: var(--round);
+  background: #ffffffb5;
+  box-shadow: 0 1px 2px #00000003;
+  padding: 0;
+}
+.chatDesk .metrics button {
+  padding: 14px var(--s4);
+  position: relative;
+  border-radius: 12px;
+  min-width: 0;
+}
+.chatDesk .metrics button + button:before {
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 1px;
+  background: var(--rule);
+}
+.chatDesk .metrics strong {
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  font-weight: 560;
+  color: var(--ink);
+}
+.chatDesk .metrics small {
+  font-size: 12px;
+  color: var(--secondary);
+}
+.chatDesk .reading .startBrief > h2,
+.panelIntro h2 {
+  font-size: 16px;
+  letter-spacing: -0.027em;
+  line-height: 1.4;
+  font-weight: 590;
+}
+.chatDesk .chatChecks {
+  margin: var(--s3) 0 var(--s5);
+}
+.chatDesk .chatChecks .finding:before {
+  content: none;
+}
+.chatDesk .chatChecks .finding {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  padding: 0;
+  margin: 0 0 var(--s4);
+}
+.chatDesk .finding > svg {
+  margin-top: 3px;
+  color: var(--rust);
+  width: 17px;
+  height: 17px;
+}
+.chatDesk .finding h3 {
+  line-height: 1.55;
+  font-size: 14.5px;
+  letter-spacing: -0.012em;
+  font-weight: 570;
+}
+.chatDesk .finding p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #51544f;
+  margin: 3px 0 5px;
+}
+.chatDesk .finding .source,
+.chatDesk .chatAnswer .source,
+.mailFiles .source,
+.activity .source,
+.checkList .source {
+  border: 1px solid #262c270d;
+  color: #47544e;
+  background: #1b2b2009;
+  padding: var(--s1) var(--s2);
+  margin: var(--s1) 5px 0 0;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+.chatDesk .source:hover {
+  background: #20292310;
+  color: #212721;
+}
+.quickWork :is(.primary, .soft),
+.chatSteps :is(.primary, .soft),
+.taskFooter button,
+.mailActions button,
+.mailDraft button,
+.analysisRun .soft {
+  min-height: 36px;
+  padding: var(--s2) 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.quickWork :is(.primary, .soft),
+.chatSteps :is(.primary, .soft),
+.analysisRun .soft,
+.mailActions .soft {
+  box-shadow: var(--press);
+}
+.chatDesk .promptGroup .promptPill {
+  padding: 6px var(--s3);
+  font-size: 12.5px;
+  background: #ffffff99;
+  color: #424642;
+}
+.chatDesk .promptGroup .promptPill:hover {
+  background: white;
+  box-shadow: var(--press);
+}
+.chatDesk .composer {
+  box-shadow:
+    0 2px 6px #16171605,
+    0 7px 30px #15181308,
+    inset 0 1px white;
+}
+.chatDesk .composer:focus-within {
+  border-color: #ff550061;
+  outline: 3px solid var(--ember-wash);
+  box-shadow:
+    0 2px 4px #16171607,
+    0 8px 32px #1518130d;
+}
+.chatDesk .chatAnswer {
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.chatAnswer .turnTools {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  margin-top: 10px;
+}
+.chatDesk .turnTools :is(.quiet, .icon) {
+  padding: 6px var(--s2);
+  min-height: 30px;
+  height: auto;
+  font-size: 12px;
+  color: var(--secondary);
+  gap: 6px;
+  border-radius: 8px;
+}
+.chatDesk .turnTools .icon {
+  width: 30px;
+  padding: 6px;
+}
+.turnTools button svg {
+  width: 15px;
+  height: 15px;
+}
+.mailDraft {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: var(--round);
+  box-shadow: var(--float);
+}
+.draftTitle {
+  margin-bottom: 5px;
+}
+.draftTitle small {
+  margin-left: auto;
+  background: #f2f2ef;
+  border-radius: 7px;
+  padding: 2px 7px;
+}
+.mailDraft .soft {
+  margin-top: 14px;
+}
+.chatAnswer .trace {
+  margin-block: var(--s3) var(--s1);
+}
+.chatAnswer .trace small {
+  padding-left: 2px;
+}
+.trace small svg {
+  width: 14px;
+  height: 14px;
+  color: #386752;
+}
+.chatDesk .liveStage {
+  gap: var(--s3);
+  width: 100%;
+  font-size: 13px;
+  justify-content: space-between;
+  color: #555752;
+}
+.liveStage small {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.chatAnswer .stepRail .checked {
+  background: var(--ember);
+}
+.chatAnswer .stepRail .active {
+  background: var(--ember-ring);
+}
+.chatAnswer .stepRail .active:after {
+  background: var(--ember);
+}
+/* Source, mail and audit viewers share one frame. */
+.dockHead {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  padding: 0 var(--s3);
+  min-height: 50px;
+  gap: 6px;
+}
+.dockHead button:not(.icon) {
+  font-size: 13px;
+  justify-self: center;
+  height: 50px;
+  min-width: 48px;
+}
+.dockHead button[aria-pressed="true"]:after {
+  background: var(--ember);
+  border-radius: 2px;
+  height: 2px;
+}
+.dockScroll .panelBack {
+  font-size: 12.5px;
+  padding: var(--s1) 7px;
+  margin: -3px 0 16px -7px;
+  gap: var(--s1);
+  color: var(--secondary);
+}
+.dockScroll .dockGroup {
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+}
+.dockScroll .dockGroup:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.dockScroll .dockGroup h3 {
+  font-size: 14px;
+  letter-spacing: -0.016em;
+  margin-bottom: 10px;
+}
+.dockScroll .mailPreview {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--s2);
+  background: transparent;
+}
+.dockScroll .mailPreview strong {
+  display: flex;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.dockScroll .mailPreview small {
+  font-size: 11.5px;
+  margin: 0;
+}
+.dockScroll .mailPreview p {
+  margin: 0;
+  grid-column: 1/-1;
+  color: #494d49;
+  font-size: 13px;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.dockScroll .mailPreview:hover {
+  background: var(--wash);
+}
+.dockScroll .resourceLinks {
+  margin-top: var(--s4);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: var(--s1);
+}
+.railResource {
+  font-size: 13px;
+  line-height: 1.5;
+  gap: 10px;
+}
+.railResource small,
+.panelIntro h2 span {
+  background: var(--wash);
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  color: var(--secondary);
+  font-weight: 500;
+}
+.railResource small {
+  margin-left: auto;
+}
+.dockScroll .siteGroup meter {
+  width: 68px;
+  height: 6px;
+  border: 0;
+  background: none;
+  display: block;
+  margin: 2px 0 0 auto;
+  border-radius: 5px;
+}
+.siteGroup meter::-webkit-meter-bar {
+  background: #e4e8e5;
+  border: 0;
+}
+.siteGroup meter::-webkit-meter-optimum-value {
+  background: #638778;
+  border-radius: 5px;
+}
+.siteGroup meter::-moz-meter-bar {
+  background: #638778;
+  border-radius: 5px;
+}
+.panelIntro {
+  margin: 0 0 var(--s5);
+}
+.panelIntro small {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-top: var(--s1);
+  color: var(--secondary);
+}
+.dockScroll .correspondence,
+.dockScroll .activity {
+  font-size: 13px;
+}
+.mailList {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: var(--round);
+  box-shadow: var(--press);
+  overflow: hidden;
+}
+.dockScroll .correspondence .mailItem {
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  white-space: normal;
+}
+.dockScroll .correspondence .mailItem + .mailItem {
+  border-top: 1px solid var(--rule);
+}
+.dockScroll .correspondence .mailItem.cited {
+  outline: none;
+  background: #fffcf9;
+  box-shadow: inset 2px 0 var(--ember);
+}
+.mailItem details {
+  padding: 0;
+  margin: 0;
+}
+.dockScroll .mailItem summary {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto 14px;
+  column-gap: 9px;
+  align-items: center;
+  padding: 14px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 0;
+  line-height: 1.45;
+  font-weight: 400;
+}
+.mailItem summary::-webkit-details-marker {
+  display: none;
+}
+.mailItem summary:focus-visible {
+  outline-offset: -3px;
+}
+.mailItem summary svg {
+  width: 14px;
+  height: 14px;
+  color: var(--secondary);
+}
+.mailItem [open] summary svg {
+  transform: rotate(180deg);
+}
+.mailItem small,
+.senderIcon {
+  display: block;
+  font-size: 11.5px;
+}
+.senderIcon {
+  display: grid;
+  place-items: center;
+  background: #e5ede9;
+  color: #39584b;
+}
+.outbound .senderIcon {
+  background: #f9e9df;
+  color: #923c17;
+}
+.mailTime {
+  text-align: right;
+  font-size: 11.5px;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+.snippet {
+  grid-column: 2/-1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--secondary);
+  margin-top: 6px;
+  font-size: 12px;
+}
+.mailItem [open] .snippet {
+  display: none;
+}
+.dockScroll .correspondence .mailItem p {
+  white-space: pre-line;
+  font-size: 13.5px;
+  line-height: 1.65;
+  margin: 0 var(--s4) var(--s4);
+  color: #333733;
+}
+.signature {
+  margin: 0 var(--s4) var(--s4);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--quiet-ink);
+}
+.mailFiles {
+  padding: var(--s3) 0 var(--s4);
+  margin: 0 var(--s4);
+  border-top: 1px solid var(--rule);
+}
+.mailFiles small {
+  margin-bottom: var(--s1);
+}
+.mailActions {
+  gap: var(--s2);
+  flex-wrap: wrap;
+  margin-top: var(--s4);
+}
+.mailActions .quiet {
+  font-size: 12px;
+  padding: 7px;
+  color: var(--quiet-ink);
+}
+.simulationNote {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.55;
+  padding-top: var(--s3);
+  color: var(--secondary);
+}
+.dayLabel {
+  font-weight: 550;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin: var(--s5) 0 var(--s4);
+  color: var(--secondary);
+}
+.dayLabel:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+.activity .event {
+  position: relative;
+  padding: 0 0 var(--s6);
+  margin: 0;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: var(--s3);
+  border: none;
+}
+.activity .event:before,
+.activity .event:after {
+  content: none;
+}
+.activity .event:has(+ .event):before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  top: 34px;
+  bottom: 4px;
+  left: 15px;
+  background: var(--rule);
+}
+.eventIcon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #595e59;
+  background: #eeefed;
+}
+.dayLabel + .event .eventIcon {
+  background: var(--ember-wash);
+  color: var(--rust);
+}
+.event .eventIcon.complete {
+  background: #e5ede9;
+  color: #386550;
+}
+.eventIcon svg {
+  width: 15px;
+  height: 15px;
+}
+.eventHeading {
+  justify-content: space-between;
+  align-items: baseline;
+}
+.activity .eventHeading h3 {
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 0;
+}
+.eventHeading small {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.activity .event small {
+  font-size: 11.5px;
+}
+.dockScroll .activity .event p,
+.dockScroll .checkList p,
+.dockScroll .analysisRun p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 5px 0;
+  color: #4a4e49;
+}
+.activity .simulationNote {
+  border-top: 1px solid var(--rule);
+}
+.checkList > div {
+  border-top: 1px solid var(--rule);
+  padding-block: 14px;
+}
+.checkList strong {
+  font-size: 13.5px;
+}
+.analysisRun {
+  border: 1px solid var(--rule);
+  border-radius: var(--round);
+  padding: var(--s4);
+  margin: var(--s2) 0;
+  background: white;
+  box-shadow: var(--press);
+}
+.analysisRun .voice {
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.analysisRun .soft {
+  margin-top: 10px;
+}
+.analysisRun .mini {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .inFile header {
+    min-height: 52px;
+    height: 52px;
+    padding-inline: 12px;
+  }
+  .inFile .trail i {
+    display: none;
+  }
+  .inFile .trail {
+    gap: 2px;
+  }
+  .chatHeading h1 {
+    font-size: 25px;
+  }
+  .chatDesk .chatOrigin {
+    margin-top: var(--s5);
+  }
+  .chatDesk .metrics button {
+    padding: var(--s3) var(--s2);
+  }
+  .chatDesk .metrics small {
+    font-size: 11px;
+  }
+  .chatDesk .metrics strong {
+    font-size: 14px;
+  }
+  .quickWork :is(.primary, .soft) {
+    padding: var(--s2) 10px;
+    font-size: 12.5px;
+  }
+  .chatDesk .chatLead {
+    font-size: 14.5px;
+  }
+  .chatDesk .reading {
+    padding-top: 14px;
+  }
+  .dockHead {
+    padding: 0 var(--s2);
+  }
+}
+@media (max-width: 370px) {
+  .dockScroll .mailItem summary {
+    padding: var(--s3) 10px;
+    column-gap: 6px;
+  }
+  .chatDesk .metrics strong {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .working .stamp,
+  .loadingFile .stamp {
+    animation: breatheStamp 1.9s ease-in-out infinite;
+  }
+  .liveStage > span {
+    background: linear-gradient(
+      105deg,
+      #565855 35%,
+      var(--rust) 48%,
+      #565855 60%
+    );
+    background-size: 250% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: readSweep 2.25s linear infinite;
+  }
+  .mailItem summary svg {
+    transition: transform 0.38s var(--glide);
+  }
+  .mailItem [open] > *:not(summary),
+  .activity .event,
+  .dockScroll > .paper,
+  .dockScroll > .intelligence,
+  .analysisRun details[open] > .mini {
+    animation: unfold 0.46s var(--glide) backwards;
+  }
+  .activity .event:nth-child(4) {
+    animation-delay: 0.07s;
+  }
+  .activity .event:nth-child(5) {
+    animation-delay: 0.14s;
+  }
+  .railResource,
+  .mailPreview,
+  .turnTools button,
+  .analysisStatus,
+  .panelBack,
+  .queueLink {
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+  }
+  @keyframes readSweep {
+    from {
+      background-position: 100%;
+    }
+    to {
+      background-position: 0;
+    }
+  }
+  @keyframes breatheStamp {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.09);
+      box-shadow:
+        0 0 0 5px var(--ember-wash),
+        0 2px 8px #ff550024;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .liveStage > span {
+    color: CanvasText;
+  }
+}
+.fileWait {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px var(--s4);
+  background: white;
+  box-shadow: var(--float);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  z-index: 12;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#notice .loadingFile {
+  color: var(--secondary);
+  font-weight: 500;
+}
+.chatDesk .result > strong {
+  font-size: 16px;
+  font-weight: 590;
+  letter-spacing: -0.015em;
+}
+.chatDesk .chatAnswer .clauses,
+.reportDates,
+.allocation {
+  margin: 14px 0;
+  padding: 14px var(--s4);
+  border: 1px solid var(--rule);
+  background: #ffffffb8;
+  border-radius: 12px;
+}
+.chatDesk .chatAnswer .clauses {
+  padding: 0 var(--s3);
+  background: transparent;
+  border: 0;
+  border-left: 2px solid #d7dbd8;
+  border-radius: 0;
+}
+.result .clauses summary {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  list-style: none;
+  width: fit-content;
+}
+.result .clauses summary::-webkit-details-marker {
+  display: none;
+}
+.result .clauses summary:after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg) translateY(-2px);
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  margin: 0 var(--s1);
+}
+.result .clauses[open] summary:after {
+  transform: rotate(225deg) translate(-1px, -2px);
+}
+.result .clauses summary svg {
+  width: 15px;
+  height: 15px;
+}
+.result .clauses summary,
+.locationsList summary {
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 510;
+  color: #484e49;
+}
+.result .locationsList {
+  margin: var(--s3) 0;
+}
+.reportDates {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 10px;
+}
+.chatDesk .reportDates > div {
+  display: block;
+  padding: 0;
+}
+.chatDesk .reportDates dt {
+  font-size: 12px;
+  color: var(--secondary);
+}
+.chatDesk .reportDates dd,
+.allocation b {
+  display: block;
+  font-weight: 560;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  margin: 2px 0 0;
+}
+.allocation figcaption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--secondary);
+  gap: var(--s2);
+}
+.allocation b {
+  color: var(--ink);
+}
+.allocation span:last-child,
+.allocation span:last-child b {
+  text-align: right;
+}
+.allocation svg {
+  display: block;
+  margin-top: var(--s3);
+  border-radius: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .allocation rect + rect {
+    animation: weightIn 0.85s var(--glide) backwards;
+  }
+  @keyframes weightIn {
+    from {
+      transform: scaleX(0.01);
+    }
+  }
+}
+@media (max-width: 510px) {
+  .reportDates,
+  .allocation {
+    padding: var(--s3);
+  }
+  .chatDesk .reportDates dd,
+  .allocation b {
+    font-size: 12.5px;
+  }
+  .chatDesk .reportDates dt {
+    font-size: 11.5px;
+  }
+  .chatDesk .promptGroup {
+    mask-image: linear-gradient(to right, black calc(100% - 18px), transparent);
+    padding-right: 18px;
+  }
+  .chatDesk .reading {
+    padding-bottom: 30px;
+  }
+}
+@media (min-width: 960px) and (max-height: 840px) {
+  .chatDesk .reading {
+    padding-top: 14px;
+  }
+  .chatDesk .chatOrigin {
+    margin-top: 18px;
+  }
+  .chatDesk .metrics {
+    margin: 14px 0 18px;
+  }
+  .chatDesk .metrics button {
+    padding: 11px 14px;
+  }
+  .chatDesk .chatChecks .finding {
+    margin-bottom: 11px;
+  }
+  .chatDesk .chatChecks {
+    margin: 9px 0 14px;
+  }
+  .chatDesk .basis summary {
+    padding-block: var(--s1);
+  }
+  .chatDesk .finding p {
+    margin: 2px 0;
+  }
+}
+/* A multi-finding brief needs space for the next action above the composer. */
+@media (min-width: 960px) and (min-height: 841px) and (max-height: 970px) {
+  .chatDesk:where(:has(.finding + .finding)) .reading {
+    padding-top: 14px;
+  }
+  .chatDesk:where(:has(.finding + .finding)) .chatOrigin {
+    margin-top: 18px;
+  }
+  .chatDesk:where(:has(.finding + .finding)) .metrics {
+    margin: 14px 0 18px;
+  }
+  .chatDesk:where(:has(.finding + .finding)) .metrics button {
+    padding: 11px 14px;
+  }
+  .chatDesk:where(:has(.finding + .finding)) .chatChecks .finding {
+    margin-bottom: 11px;
+  }
+  .chatDesk:where(:has(.finding + .finding)) .chatChecks {
+    margin: 9px 0 14px;
+  }
+  .chatDesk:where(:has(.finding + .finding)) .basis summary {
+    padding-block: var(--s1);
+  }
+  .chatDesk:where(:has(.finding + .finding)) .finding p {
+    margin: 2px 0;
+  }
+}
+.chatAnswer .stepRail,
+.chatAnswer .liveStage {
+  max-width: 350px;
+}
+.authorityBands {
+  margin: 14px 0;
+}
+.authorityBands figcaption {
+  font-size: 12px;
+  color: var(--secondary);
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+.authorityBands ol {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  gap: 5px;
+}
+.authorityBands li {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 10px var(--s3);
+  background: #1c201d07;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.authorityBands li span {
+  color: var(--secondary);
+  font-size: 12px;
+}
+.authorityBands li[aria-current] {
+  background: var(--ember-wash);
+  box-shadow: inset 0 0 0 1px var(--ember-ring);
+  color: #92360d;
+}
+.authorityBands li[aria-current] span {
+  color: #804024;
+}
+@media (max-width: 515px) {
+  .authorityBands li {
+    padding: var(--s2);
+  }
+  .authorityBands li span {
+    line-height: 1.4;
+  }
+  .inFile .trail .queueLink svg {
+    display: none;
+  }
+  .chatDesk .dockHead {
+    min-height: 50px;
+    height: 50px;
+  }
+  .chatDesk .dockHead button[aria-pressed="true"]:after {
+    bottom: 0;
+  }
+  .chatDesk .quickWork .primary,
+  .chatDesk .quickWork .soft {
+    min-height: 40px;
+  }
+}
+.working .chatAnswer {
+  padding-block: 2px;
+}
+.chatDesk .mailItem summary {
+  transition: background 0.18s;
+}
+.chatDesk .finding .source svg,
+.chatDesk .mailFiles .source svg {
+  flex: none;
+}
+
+/* Navigation accents use the shared brand palette. */
+#sidebar nav button.active svg {
+  color: var(--rust);
+}
+.tabs button.active:after {
+  background: var(--ember);
+}
+.chatDesk .promptGroup .promptPill:hover,
+.chatDesk .analysisStatus:hover,
+.chatDesk .source:hover {
+  border-color: var(--ember-ring);
+  background: #fff5ef;
+  color: var(--rust);
+}
+.chatDesk .chatAnswer .source:hover {
+  color: var(--rust);
+  background: #fff5ef;
+}
+@media (forced-colors: active) {
+  .brand > svg,
+  .stamp {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .tabs button.active:after,
+  .dockHead button[aria-pressed="true"]:after {
+    background: Highlight;
+  }
+}

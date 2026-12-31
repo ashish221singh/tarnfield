@@ -1,0 +1,589 @@
+/* Keep the current task readable alongside a source, down to a phone drawer. */
+.chatDesk .reading .taskForm {
+  --form-space: 24px;
+  --field-gap: 18px;
+  --task-rule: #e5e6e3;
+  --task-muted: #5b615d;
+  --task-tint: #f6f7f6;
+  --verified: #235b49;
+  scroll-margin-block: 24px;
+  margin: 26px 0 12px;
+  padding: clamp(16px, 3.5cqi, 28px);
+  overflow-wrap: anywhere;
+}
+.chatDesk .reading .taskForm h2 {
+  font-size: 27px;
+  line-height: 1.2;
+}
+.chatDesk .taskForm .taskSection {
+  scroll-margin-top: 16px;
+}
+.chatDesk .taskForm .taskLead {
+  font-variant-numeric: tabular-nums;
+}
+.chatDesk .reading .taskForm .field {
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 540;
+}
+.taskForm :is(textarea, .check, .picker, .taskFooter) {
+  scroll-margin-block: 24px;
+}
+.chatDesk .taskForm .field textarea {
+  field-sizing: content;
+  min-height: 100px;
+  max-height: max(160px, 32dvh);
+  resize: vertical;
+}
+.chatDesk .taskForm textarea::placeholder {
+  color: #737672;
+  opacity: 1;
+}
+.chatDesk .taskForm .picker {
+  padding: 10px 12px;
+  min-height: 42px;
+  line-height: 1.45;
+}
+.chatDesk .taskForm .taskFooter {
+  border-color: var(--task-rule);
+  padding-top: 18px;
+  margin-top: 20px;
+}
+.chatDesk .taskForm .taskFooter .primary {
+  min-width: 120px;
+}
+.chatDesk:has(.taskForm) .composeArea .toLatest.icon {
+  display: none;
+}
+.chatDesk:has(.taskForm) .dialogue .composeArea .composer {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 9px 11px 9px 14px;
+  gap: 8px;
+  border-radius: 20px;
+}
+.chatDesk:has(.taskForm) .composeArea::before {
+  height: 10px;
+}
+.chatDesk:has(.taskForm) .composer #compose {
+  min-height: 26px;
+  font-size: 15px;
+}
+.chatDesk:has(.taskForm) .composeArea .sendQ {
+  width: 34px;
+  height: 34px;
+}
+.reviewLinks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 20px;
+}
+.reviewLinks button {
+  color: #494f4a;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 13px;
+  font-weight: 530;
+  line-height: 1.45;
+}
+.reviewLinks button:hover {
+  color: var(--rust);
+}
+.reviewLinks span {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #efefed;
+  color: #545854;
+  font-size: 12px;
+  font-weight: 570;
+}
+.reviewLinks button:hover span {
+  background: var(--ember-wash);
+  color: var(--rust);
+}
+.reviewLinks [data-done="true"] span {
+  background: #dfefe8;
+  color: var(--verified);
+}
+.reviewLinks svg {
+  width: 14px;
+  height: 14px;
+}
+.chatDesk .reading .reviewSheet .taskSection {
+  border-color: var(--task-rule);
+  margin-top: 26px;
+  padding-top: 26px;
+}
+.chatDesk .reading .reviewSheet .taskSection:first-of-type {
+  margin-top: 16px;
+}
+.chatDesk .reading .reviewSheet .checkTitle {
+  margin: 0 0 16px;
+  gap: 10px;
+}
+.chatDesk .reading .reviewSheet .checkTitle h3 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.4;
+  font-weight: 590;
+}
+.reviewSheet .taskSection > .field:has(.picker) {
+  margin-bottom: 14px;
+}
+.taskForm .periodFacts,
+.buildingList,
+.lossList,
+.reviewContext {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.buildingList,
+.lossList {
+  border: 1px solid var(--task-rule);
+  border-radius: 12px;
+  overflow: clip;
+}
+.buildingLabels,
+.buildingRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1fr) minmax(
+      0,
+      1.6fr
+    );
+  gap: 10px;
+  align-items: center;
+  padding: 14px;
+}
+.buildingLabels span:is(:nth-child(2), :nth-child(3)),
+.siteAmount {
+  text-align: right;
+}
+.buildingLabels span:last-child,
+.buildingRow .field {
+  margin-left: 6px;
+}
+.buildingRow .siteName strong,
+.claimRow strong {
+  font-weight: 540;
+  color: var(--ink);
+}
+.buildingRow .field > span:first-child,
+.siteAmount small {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.buildingRow .siteName small,
+.claimRow small,
+.periodFacts dt {
+  display: block;
+  color: var(--task-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 2px 0 0;
+}
+.chatDesk .taskForm .buildingRow .picker {
+  min-height: 38px;
+  font-size: 13px;
+  padding: 8px 10px;
+  gap: 4px;
+  border-radius: 8px;
+}
+.buildingRow,
+.claimRow + .claimRow,
+.totalLine {
+  border-top: 1px solid var(--task-rule);
+}
+.totalLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  padding: 13px 14px;
+  color: var(--task-muted);
+}
+.totalLine strong {
+  font-size: 16px;
+  color: var(--ink);
+  margin-left: 6px;
+  font-weight: 610;
+}
+.periodFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 38px;
+}
+@container task (width >= 590px) {
+  .taskForm .periodFacts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--field-gap);
+  }
+}
+.taskForm .applicationFacts {
+  margin-bottom: 20px;
+}
+.periodFacts dd {
+  margin: 3px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.lossList {
+  margin-top: 16px;
+}
+.claimRow {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+}
+.claimRow > :last-child {
+  text-align: right;
+}
+.buildingLabels,
+.claimLabels {
+  padding-block: 9px;
+  background: var(--task-tint);
+  font-weight: 510;
+  color: var(--task-muted);
+  font-size: 12px;
+}
+.lossStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.lossStatus:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #84918a;
+}
+.lossStatus.unresolved:before {
+  background: var(--ember);
+}
+.chatDesk .reading .taskForm .check:not(.draftTopics .check) {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 480;
+  font-size: 13.5px;
+  background: var(--task-tint);
+  border: 1px solid transparent;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-top: 14px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.chatDesk .taskForm .attestation small {
+  margin-left: auto;
+  color: var(--task-muted);
+  font-weight: 430;
+  align-self: center;
+  font-size: 12px;
+}
+.chatDesk .reading .taskForm .check:hover {
+  border-color: #dedfdb;
+}
+.chatDesk .reading .taskForm .check:has(:checked):not(.draftTopics .check) {
+  background: #f0f7f3;
+  color: var(--verified);
+  border-color: #deede4;
+}
+.chatDesk .reading .taskForm .check input {
+  flex: none;
+}
+.chatDesk .reading .taskForm .taskCaution,
+.chatDesk .reading .taskForm .checkHint,
+.chatDesk .reading .taskForm .handoffState {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--task-muted);
+  margin: 12px 0 0;
+}
+.chatDesk .reading .taskForm .taskCaution {
+  padding: 10px 14px;
+  background: var(--ember-wash);
+  color: #833508;
+  border-radius: 9px;
+}
+.chatDesk .taskForm .draftTopics[open] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 10px;
+}
+.chatDesk .taskForm .draftTopics :is(p, summary) {
+  grid-column: 1/-1;
+}
+.chatDesk .reading .taskForm .draftTopics .check {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--task-rule);
+  border-radius: 9px;
+  cursor: pointer;
+  gap: 10px;
+  display: flex;
+}
+.chatDesk .reading .taskForm .draftTopics .check:has(:checked) {
+  background: var(--ember-wash);
+  border-color: #ff55002b;
+}
+@container task (width < 590px) {
+  .buildingLabels {
+    display: none;
+  }
+  .buildingRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 14px;
+    padding: 16px;
+  }
+  .buildingLabels + .buildingRow {
+    border-top: 0;
+  }
+  .buildingRow .siteName,
+  .buildingRow .field {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .buildingRow .siteName strong {
+    font-size: 14px;
+  }
+  .siteAmount {
+    text-align: left;
+  }
+  .siteAmount small,
+  .buildingRow .field:before {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    display: block;
+    font-size: 12px;
+    color: var(--task-muted);
+    font-weight: 420;
+  }
+  .buildingRow .field:before {
+    content: "Building use";
+  }
+  .chatDesk .taskForm .taskGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .chatDesk .taskForm .checkTitle h3 {
+    width: 100%;
+  }
+  .reviewLinks button {
+    font-size: 12px;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .chatDesk .taskForm .draftTopics[open] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chatDesk .taskForm .attestation:has(small) {
+    display: grid !important;
+    grid-template-columns: auto 1fr;
+    row-gap: 2px !important;
+  }
+  .chatDesk .taskForm .attestation small {
+    grid-column: 2;
+    margin: 0;
+  }
+}
+@container task (width < 350px) {
+  .claimRow {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    padding: 11px;
+  }
+  .claimRow > strong:last-child {
+    grid-column: 1/-1;
+    text-align: left;
+  }
+  .claimRow > strong:last-child:before {
+    content: "Incurred ";
+    font-weight: 420;
+    color: var(--task-muted);
+  }
+  .claimLabels span:last-child {
+    display: none;
+  }
+  .buildingRow {
+    padding: 12px;
+    gap: 10px;
+  }
+  .totalLine {
+    padding: 12px;
+  }
+  .reviewLinks button {
+    font-size: 11px;
+  }
+  .chatDesk .reading .taskForm h2 {
+    font-size: 23px;
+  }
+  .chatDesk .taskForm .taskFooter button {
+    min-width: 0;
+  }
+}
+.chatDesk .reading .savedAction {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 540;
+  color: #245f48;
+  line-height: 1.5;
+  margin: 20px 0 0;
+}
+.savedAction svg {
+  width: 18px;
+  height: 18px;
+  background: #e2f1e9;
+  flex: none;
+  border-radius: 50%;
+  padding: 2px;
+}
+.chatDesk .reading .savedAction + .chatOrigin {
+  margin-top: 18px;
+}
+.chatDesk .reading .taskForm .reviewContext {
+  border-radius: 12px;
+  background: var(--task-tint);
+  padding: 16px 18px;
+  margin: 16px 0 0;
+}
+.chatDesk .reading .taskForm .reviewContext small,
+.decisionRecord small {
+  font-size: 12.5px;
+  color: var(--task-muted, #5b615d);
+  font-weight: 520;
+  display: block;
+  margin-bottom: 6px;
+}
+.chatDesk .reading .taskForm .reviewContext p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.chatDesk .taskForm .reviewContext .sourceGroup,
+.chatDesk .taskForm .reviewContext > button.source,
+.chatDesk .taskForm #answerSource button.source {
+  margin-top: 12px;
+}
+.chatDesk .reading .taskForm .reviewContext button.source {
+  background: white;
+}
+.chatDesk .reading .taskForm .contextValue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: 1px solid var(--task-rule);
+  margin-top: 14px;
+  padding-top: 12px;
+  color: var(--task-muted);
+}
+.contextValue strong {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 590;
+}
+.decisionRecord .auditEnd {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.decisionRecord .auditEnd small {
+  margin: 0;
+  flex: 1 1 180px;
+}
+.decisionRecord .auditEnd .primary {
+  min-height: 40px;
+}
+.chatDesk .taskForm .taskError:empty {
+  display: none;
+}
+.chatDesk .taskForm .taskError:not(:empty) {
+  scroll-margin-bottom: 20px;
+}
+.chatDesk .taskForm .field:has([aria-invalid="true"]) textarea {
+  border-color: #a6380c;
+}
+.chatDesk .reading .taskForm .check:has([aria-invalid="true"]) {
+  border-color: #af5127;
+}
+.chatDesk .taskForm .errorHint {
+  color: var(--rust);
+  font-size: 13px;
+  line-height: 1.45;
+  padding-top: 6px;
+}
+.chatDesk .reading .taskForm .claimRow strong {
+  font-size: 14px;
+}
+.chatDesk .reading .taskForm .buildingRow .field {
+  margin-left: 6px;
+}
+@container task (width < 590px) {
+  .chatDesk .reading .taskForm .buildingRow .field {
+    margin: 0;
+  }
+}
+
+/* The reviewer’s own account stays beside the links used for handoff. */
+.evidenceStrip .handoffNote {
+  margin: 2px 0 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.modalbody .decisionRecord { overflow-wrap: anywhere; }
+.modalbody .decisionRecord section { padding-block: 22px; }
+.modalbody .decisionRecord .auditFile { color: var(--secondary); font-size: 13px; }
+.modalbody .decisionRecord .auditDecision h3 { font-size: 21px; margin-bottom: 5px; }
+.decisionRecord small { display: block; line-height: 1.5; }
+.decisionRecord small + p, .decisionRecord .policyId { margin-top: 12px; }
+.decisionRecord .sourceGroup { display: flex; flex-wrap: wrap; gap: 6px; }
+.auditFacts { display: grid; grid-template-columns: auto auto auto; margin: 16px 0; gap: 14px; }
+.auditFacts dt { color: var(--secondary); font-size: 12px; }
+.auditFacts dd { margin: 5px 0 0; font-weight: 580; text-transform: capitalize; font-variant-numeric: tabular-nums; }
+.auditChanges > summary {
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  width: fit-content; margin-top: 16px; padding-block: 4px;
+  color: var(--rust); font-size: 13px; font-weight: 560;
+}
+.auditChanges[open] > summary svg { transform: rotate(180deg); }
+.auditFinding { margin-top: 16px; padding-left: 14px; border-left: 2px solid var(--ember-ring); }
+.auditFinding strong { font-size: 13px; font-weight: 600; }
+.auditFinding strong + p, .auditFinding small { margin-top: 6px; }
+@media (max-width: 520px) {
+  .auditFacts { grid-template-columns: 1fr; }
+  .auditFacts div { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .auditFacts dd { margin: 0; text-align: right; }
+}

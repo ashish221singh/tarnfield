@@ -1,0 +1,13 @@
+{
+  "type":"object","additionalProperties":false,
+  "required":["status","explanation","citations"],
+  "properties":{
+    "status":{"type":"string","enum":["supported","insufficient"]},
+    "explanation":{"type":"string"},
+    "citations":{"type":"array","items":{
+      "type":"object","additionalProperties":false,
+      "required":["id","quote"],
+      "properties":{"id":{"type":"string"},"quote":{"type":"string"}}
+    }}
+  }
+}

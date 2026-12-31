@@ -1,0 +1,100 @@
+.chatDesk .reading .startBrief .chatOrigin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: space-between;
+  align-items: center;
+}
+.agentFinding {
+  margin-block: 16px 20px;
+}
+.agentFinding p,
+.findingDetail p,
+.noAdvice {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 70ch;
+  margin: 8px 0 12px;
+}
+.findingDetail {
+  margin: 12px 0 18px;
+  font-size: 13px;
+  color: #50504c;
+}
+.findingDetail summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: 550;
+}
+.findingDetail summary::-webkit-details-marker {
+  display: none;
+}
+.findingDetail summary svg {
+  width: 14px;
+  height: 14px;
+}
+.findingDetail[open] summary svg {
+  transform: rotate(180deg);
+}
+.findingDetail strong {
+  display: block;
+  margin-top: 18px;
+  color: var(--ink);
+}
+.previousAdvice {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+#walkthrough footer {
+  flex-wrap: wrap;
+  column-gap: 8px;
+}
+.evidenceBreak {
+  margin: 26px 0 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: #62645e;
+  font-weight: 520;
+  font-size: 13px;
+}
+.agentFinding,
+.findingDetail {
+  overflow-wrap: anywhere;
+}
+.agentFinding h3 {
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 570;
+  margin: 0;
+}
+.chatDesk .agentFinding .briefTitle {
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.chatDesk .chatOrigin .voice {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.partialFindings section {
+  margin-top: 16px;
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+  max-width: 70ch;
+}
+.partialFindings section strong {
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.manualChecks {
+  margin: 10px 0 12px;
+  padding-left: 18px;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.manualChecks li::marker {
+  color: #975019;
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+./scripts/db start
+echo "Tarnfield · http://127.0.0.1:${PORT:-8741}"
+exec .venv/bin/python -m src.app

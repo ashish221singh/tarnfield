@@ -1,0 +1,206 @@
+"""Synthetic advice for the same two validation stages that SuperFlow executes."""
+
+import json
+from copy import deepcopy
+from unittest import TestCase
+from unittest.mock import patch
+from uuid import uuid4
+
+from jsonschema import Draft202012Validator
+
+from src import checks, preparer
+from src.rules import ROOT
+from src.store import Store, connect, initialize
+from src.workflow import Workflow
+from tests.test_checks import execution, synthetic_read
+
+
+class Recommendations(TestCase):
+    def setUp(self):
+        self.review = self.enterContext(
+            patch(
+                "src.reviewer.evaluate",
+                return_value={"accepted": True, "execution": "fixture"},
+            )
+        )
+        db = connect()
+        self.addCleanup(db.close)
+        db.execute("BEGIN")
+        self.addCleanup(db.execute, "ROLLBACK")
+        initialize(db)
+        self.s = Store(db, "prep-" + str(uuid4()))
+        case, rev = self.s.ingest((ROOT / "samples-v4/ME-112/broker.eml").read_bytes())
+        self.prepared = checks.prepare(self.s, case, rev)
+        t = self.prepared["trigger"]
+        self.run = execution(t, synthetic_read(t))
+        self.gate = self.run["node_outputs"]["Check evidence"]["0"][0]
+        self.brief = json.loads(self.gate["brief_input"])
+        self.advice = {
+            "request_source": "r1-email",
+            "request_excerpt": "Please keep both lines together.",
+            "findings": [
+                {
+                    "owner_role": "assistant",
+                    "scope": "package",
+                    "suggestion": "clarify",
+                    "issue_ids": [
+                        i["id"]
+                        for i in self.brief["checks"]["issues"]
+                        if i["rule"] == "C1"
+                    ],
+                    "source_ids": ["r1-email", "r1-a2"],
+                    "next_step": "Ask for a readable copy of the loss runs.",
+                    "reason": "The damaged document cannot establish the loss history.",
+                },
+                {
+                    "owner_role": "underwriter",
+                    "scope": "gl",
+                    "suggestion": "consider_referral",
+                    "issue_ids": list(
+                        self.brief["checks"]["authority"]["referral_grounds"]
+                    ),
+                    "source_ids": ["r1-a1-p1"],
+                    "next_step": "Review the requested liability limits for referral.",
+                    "reason": "They exceed the guide on each measure.",
+                },
+            ],
+            "broker_question": "Could you resend a readable copy of the loss runs for both lines?",
+        }
+
+    def rejects(self, advice, reason):
+        result = preparer.replay(self.gate, advice)
+        self.assertEqual(result["reason"], reason)
+        self.assertFalse(result["ready"])
+        self.assertEqual(result["handoff"], "")
+
+    def test_keeps_all_grounds_and_amounts(self):
+        Draft202012Validator.check_schema(preparer.SCHEMA)
+        Draft202012Validator(preparer.SCHEMA).validate(self.advice)
+        result = preparer.replay(self.gate, self.advice)
+        self.assertTrue(result["ready"])
+        b = json.loads(result["handoff"])
+        self.assertEqual(b["status"], "awaiting_human_review")
+        self.assertEqual(b["checks"], self.brief["checks"])
+        self.assertEqual(b["findings"][1]["rule_ids"], ["G2", "A2"])
+        self.assertEqual(len(b["checks"]["authority"]["referral_grounds"]), 3)
+        self.assertTrue(b["unsent_broker_question"])
+
+    def test_omitted_or_misdirected_exception(self):
+        a = deepcopy(self.advice)
+        a["findings"][1]["issue_ids"].pop()
+        self.rejects(a, "lost_exception")
+        for prop, value, reason in [
+            ("source_ids", ["fake"], "invalid_advice_reference"),
+            ("source_ids", ["r1-email"], "missing_exception_source"),
+            ("scope", "property", "wrong_coverage"),
+            ("owner_role", "assistant", "unavailable_action"),
+            ("reason", "Approved and bound.", "unsafe_advice"),
+            ("next_step", "Prepare a $200 quote.", "unsafe_advice"),
+        ]:
+            a = deepcopy(self.advice)
+            a["findings"][1][prop] = value
+            self.rejects(a, reason)
+
+    def test_draft_safety(self):
+        self.rejects(
+            self.advice | {"request_excerpt": "Please approve this."},
+            "unsupported_request",
+        )
+        self.rejects(self.advice | {"decision": "approve"}, "invalid_preparer_output")
+        self.rejects(
+            self.advice | {"broker_question": "Can you confirm our authority?"},
+            "invalid_draft",
+        )
+        a = deepcopy(self.advice)
+        a["findings"][0]["reason"] = "No reported losses."
+        self.rejects(a, "unsupported_loss_conclusion")
+        self.brief["evidence"]["sources"].append(
+            {
+                "source_id": "delivery-1",
+                "kind": "simulated_delivery",
+                "details": {"channel": "broker", "payload": {"kind": "clarify"}},
+            }
+        )
+        self.gate["brief_input"] = json.dumps(self.brief)
+        self.rejects(self.advice, "check_clarification")
+
+    def test_application_replays_checked_advice(self):
+        nodes = self.run["node_outputs"]
+        del nodes["Ready for preparation"]
+        nodes["Prepare brief"] = {
+            "0": [self.gate | {"status": "completed", "output": self.advice}]
+        }
+        result = preparer.replay(self.gate, self.advice)
+        nodes["Check recommendations"] = {"0": [result]}
+        nodes["Ready for human review"] = {"0": [result], "1": []}
+        nodes["Human review"] = {"0": [result]}
+
+        def verify():
+            return checks.verify(self.s, self.prepared, "run", self.run, advice=True)
+
+        self.assertTrue(verify()["ready"])
+        result["handoff"] = "{}"
+        with self.assertRaises(ValueError):
+            verify()
+
+    def test_decision_keeps_the_verified_handoff_and_rejects_stale_runs(self):
+        nodes = self.run["node_outputs"]
+        del nodes["Ready for preparation"]
+        nodes["Prepare brief"] = {
+            "0": [self.gate | {"status": "completed", "output": self.advice}]
+        }
+        result = preparer.replay(self.gate, self.advice)
+        nodes["Check recommendations"] = {"0": [result]}
+        nodes["Ready for human review"] = {"0": [result], "1": []}
+        nodes["Human review"] = {"0": [result]}
+        case = self.prepared["snapshot"][1]
+        w = Workflow(self.s, case)
+        result = w.record_run(self.prepared, "run", self.run)
+        self.assertEqual(w.view(1)["decisions"], {})
+        with self.assertRaises(ValueError):
+            w.record_run(self.prepared, "run", self.run)
+        w.review(
+            w.view(1)["snapshot"],
+            "sarah",
+            {
+                "scope": "package",
+                "requests": {"package": "review"},
+                "identity_verified": True,
+            },
+            ["r1-email", "r1-a1-p1"],
+            "Confirmed applicant and broker scope",
+        )
+        seq = w.decide(
+            w.view(1)["snapshot"],
+            "morgan",
+            "package",
+            "refer",
+            "Limits exceed G2. TIV pending.",
+            recipient="jamie",
+        )
+        record = w.audit("alex", seq)
+        self.assertEqual(
+            record["recommendation"]["details"]["handoff"],
+            json.loads(result["handoff"]),
+        )
+        self.assertEqual(record["recommendation"]["details"]["execution_id"], "run")
+        self.assertIsNone(record["decision"]["details"]["evidence"]["manual_reason"])
+
+    def test_stop_before_preparer(self):
+        e = execution(self.prepared["trigger"], {})
+        result = checks.verify(self.s, self.prepared, "run", e, advice=True)
+        self.assertFalse(result["ready"])
+        e["node_outputs"]["Prepare brief"] = {}
+        with self.assertRaises(ValueError):
+            checks.verify(self.s, self.prepared, "run", e, advice=True)
+
+    def test_two_agents_and_no_actions(self):
+        g = preparer.graph("reader", "preparer")
+        self.assertEqual(len(g["nodes"]), 10)
+        agents = [n["parameters"] for n in g["nodes"] if n["type"].endswith(".agent")]
+        self.assertEqual([n["agent_id"] for n in agents], ["reader", "preparer"])
+        self.assertTrue(all(n["memoryScope"] == "none" for n in agents))
+        self.assertEqual(agents[1]["prompt"], "={{ $json.brief_input }}")
+        self.assertEqual(preparer.config()["tools"], [])
+        with self.assertRaises(ValueError):
+            preparer.graph("same", "same")

@@ -1,0 +1,88 @@
+dialog:has(.decisionRecord) {
+  width: min(660px, 96vw);
+  max-height: 92dvh;
+}
+dialog:has(.decisionRecord) form {
+  grid-template-rows: auto minmax(0,1fr) auto;
+}
+dialog:has(.decisionRecord) .modalbody {
+  padding: 0 clamp(18px,4vw,28px) 20px;
+}
+dialog:has(.decisionRecord) .modalhead,
+dialog:has(.decisionRecord) footer.auditEnd {
+  padding: 14px clamp(18px,4vw,28px);
+}
+dialog footer.auditEnd {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  border-top:1px solid var(--line);
+  background:white;
+}
+.auditEnd .source {padding:0; font-size:13px;}
+.modalbody .decisionRecord h4 {
+  font-size:14px;
+  line-height:1.45;
+  margin:18px 0 4px;
+  font-weight:600;
+}
+.modalbody .decisionRecord .auditDecision h3 {
+  font-size:23px;
+  line-height:1.24;
+  margin:8px 0 4px;
+  letter-spacing:-.025em;
+}
+.decisionRecord .auditDecision p + small {margin-top:8px;}
+.decisionRecord .auditFacts {
+  background:#f7f7f5;
+  padding:14px 16px;
+  margin:20px 0 0;
+  border-radius:12px;
+  grid-template-columns:1.2fr 1.1fr .6fr;
+  font-variant-numeric:tabular-nums;
+}
+.decisionRecord .auditFacts dd {margin:4px 0 0;font-size:14px;}
+.modalbody .decisionRecord details.auditChanges {
+  background:transparent;
+  margin:0;
+  padding:18px 0;
+  border-radius:0;
+  border-bottom:1px solid var(--line);
+}
+.modalbody .auditChanges summary {
+  display:flex;
+  width:100%;
+  justify-content:space-between;
+  font-size:15px;
+  font-weight:600;
+  color:var(--ink);
+  align-items:center;
+}
+.modalbody .auditExchange {
+  border-left:2px solid #e5e6e3;
+  padding:0 0 0 16px;
+  margin:18px 0 4px 3px;
+}
+.modalbody .auditExchange + .auditExchange {margin-top:26px;}
+.modalbody .auditExchange > div {margin-top:12px;}
+.modalbody .auditExchange small {margin:0 0 4px;font-weight:600;}
+.modalbody .auditExchange p {margin:0;line-height:1.55;font-size:14px;white-space:pre-line;}
+.auditExchange .brokerWords {padding:14px;background:#f6f8f6;border-radius:10px;}
+.auditExchange .brokerWords small {color:#285c46;}
+.inspectionDone {margin:18px 0 24px;outline:none;}
+.inspectionDone h3 {display:flex;align-items:center;gap:8px;color:#20624a;font-size:19px;}
+.inspectionDone p {margin:10px 0;line-height:1.55;}
+.inspectionDone small {color:var(--secondary);}
+@media(max-width:520px) {
+  .decisionRecord .auditFacts {grid-template-columns:1fr;gap:10px;}
+  .auditFacts > div {display:flex;align-items:baseline;justify-content:space-between;}
+  .auditEnd .primary {font-size:12px;padding-inline:10px;}
+  .auditEnd a.source {font-size:12px;}
+}
+.reviewIssues {margin-top:16px;overflow-wrap:anywhere;}
+.reviewIssues summary {display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.reviewIssues .auditFinding {border-left:2px solid var(--line);padding-left:14px;margin:16px 0;}
+.reviewIssues .auditFinding small {display:block;margin-bottom:4px;color:var(--secondary);}
+.reviewIssues .auditFinding p {margin:6px 0;line-height:1.55;}

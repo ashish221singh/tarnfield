@@ -1,0 +1,365 @@
+/* Keep the guide in the left rail. Compact layouts use a user-opened popover. */
+#guideToggle,
+.guideBar span,
+#walkthrough .guideAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+#guideToggle {
+  font-size: 12px;
+  padding: 6px 11px;
+  color: #484842;
+  border-radius: 99px;
+  border: 1px solid #2325201a;
+  background: #ffffffd4;
+}
+#guideToggle i,
+.guideBar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ember);
+  box-shadow: 0 0 0 3px var(--ember-wash);
+}
+#guideToggle.suggested,
+#guideToggle[aria-expanded="true"] {
+  background: #fff5ef;
+  color: var(--rust);
+  border-color: var(--ember-ring);
+}
+#guideToggle span {
+  padding-left: 7px;
+  border-left: 1px solid var(--ember-ring);
+  font-weight: 600;
+}
+#walkthrough {
+  position: fixed;
+  z-index: 5;
+  top: 58px;
+  right: 14px;
+  width: min(280px, calc(100vw - 28px));
+  max-height: calc(100dvh - 80px);
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 15px;
+  color: var(--ink);
+  border-radius: 16px;
+  background: linear-gradient(155deg, #fff8f3, white 46%);
+  border: 1px solid #eeded4;
+  box-shadow:
+    0 10px 32px #4921090a,
+    0 2px 5px #34190908;
+  line-height: 1.5;
+}
+#guideToggle[hidden],
+#walkthrough[hidden],
+body:has(#shell.show) #walkthrough {
+  display: none;
+}
+.guideBar,
+#walkthrough footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.guideBar span {
+  font-weight: 560;
+  color: var(--rust);
+  font-size: 12px;
+}
+.guideBar .icon {
+  margin: -6px -6px -6px 0;
+  width: 30px;
+  height: 30px;
+}
+.guideBar .icon svg {
+  width: 15px;
+  height: 15px;
+}
+.guideTrack {
+  display: flex;
+  gap: 4px;
+  margin: 12px 0;
+}
+.guideTrack i {
+  height: 3px;
+  border-radius: 3px;
+  background: #eae8e6;
+  flex: 1;
+}
+.guideTrack .passed {
+  background: var(--ember);
+}
+.guidePhase {
+  color: var(--secondary);
+  font-size: 12px;
+}
+#walkthrough h2 {
+  font: 500 21px/1.12 var(--editorial);
+  letter-spacing: -0.022em;
+  margin: 12px 0 7px;
+  text-wrap: balance;
+}
+#walkthrough p,
+.guideNext {
+  font-size: 13px;
+  line-height: 1.52;
+  color: #52534f;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.guideNext {
+  border-left: 2px solid var(--ember-ring);
+  padding-left: 10px;
+  margin-top: 13px;
+}
+.guideNext small {
+  font-size: 11.5px;
+  color: var(--secondary);
+}
+.guideNext strong {
+  display: block;
+  color: var(--ink);
+}
+#walkthrough .guideAction {
+  font-size: 12.5px;
+  min-height: 36px;
+  justify-content: center;
+  width: 100%;
+  padding: 8px;
+  margin-top: 14px;
+  white-space: normal;
+  text-align: center;
+}
+#walkthrough .guideAction svg {
+  width: 15px;
+}
+#walkthrough footer {
+  border-top: 1px solid var(--line);
+  margin: 12px 0 -7px;
+  padding: 7px 0 0;
+}
+.guideLink {
+  font-size: 12px;
+  padding: 6px 0;
+  color: #52534f;
+}
+.guideLink:hover {
+  text-decoration: underline;
+}
+#walkthrough button[data-do="locate"] {
+  color: var(--rust);
+  font-weight: 590;
+  margin-top: 6px;
+  font-size: 13px;
+}
+#sidebar .profile {
+  min-height: 66px;
+  padding: 10px 5px;
+  width: 100%;
+  flex: none;
+  cursor: pointer;
+  position: relative;
+}
+#sidebar .profileName {
+  min-width: 0;
+  line-height: 1.4;
+}
+#sidebar .profile strong {
+  display: block;
+  font-weight: 580;
+}
+#sidebar .profile small {
+  margin-top: 2px;
+  line-height: 1.3;
+}
+#sidebar .profile svg {
+  width: 16px;
+  height: 16px;
+}
+#sidebar .profile::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  border-radius: 10px;
+  pointer-events: none;
+}
+#sidebar .profile:hover::before,
+body:has(#rolePicker:popover-open) .profile::before {
+  background: var(--wash);
+}
+#rolePicker {
+  position: fixed;
+  inset: auto;
+  width: min(262px, calc(100vw - 20px));
+  max-height: calc(100dvh - 96px);
+  overflow: auto;
+  margin: 0;
+  padding: 7px;
+  border-radius: 16px;
+  border: 1px solid #dededb;
+  background: white;
+  box-shadow:
+    0 14px 44px #241c1114,
+    0 2px 6px #241c110b;
+  color: var(--ink);
+}
+.pickerTitle {
+  font-size: 12px;
+  color: var(--secondary);
+  padding: 7px 10px 10px;
+  font-weight: 520;
+}
+#rolePicker .person {
+  padding: 10px;
+  font-size: 14px;
+  gap: 10px;
+  line-height: 1.38;
+}
+#rolePicker .person small {
+  font-size: 12px;
+  color: var(--secondary);
+  margin-top: 1px;
+}
+#rolePicker .person .avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+  background: #f2f1ee;
+}
+#rolePicker .person[aria-pressed="true"] {
+  background: var(--ember-wash);
+}
+#rolePicker .person[aria-pressed="true"] :is(.avatar, svg) {
+  color: var(--rust);
+}
+#rolePicker .person[aria-pressed="true"] .avatar {
+  background: #ffe4d3;
+}
+#rolePicker .person:focus-visible {
+  outline-color: var(--rust);
+  outline-offset: 0;
+}
+@media (min-width: 901px) {
+  .hide .profileName {
+    display: none;
+  }
+  #sidebar nav {
+    min-height: 0;
+  }
+}
+@media (min-width: 901px) and (min-height: 640px) {
+  body:has(#shell:not(.hide)) #walkthrough {
+    top: auto;
+    right: auto;
+    bottom: 90px;
+    left: 19px;
+    width: calc(var(--rail) - 18px);
+    max-height: min(48dvh, calc(100dvh - 342px));
+  }
+  body:has(#walkthrough:not([hidden])) #shell:not(.hide) #sidebar .profile {
+    margin-top: calc(var(--guide-height, 0px) + 24px);
+  }
+}
+/* A collapsed suggestion stays reachable without covering a task or the composer. */
+#guideToggle:not([hidden]) {
+  flex: none;
+  align-self: center;
+  max-width: calc(100% - 28px);
+  margin: 0 0 10px;
+  min-height: 34px;
+}
+#guideToggle i {
+  flex: none;
+}
+#guideToggle span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (min-width: 901px) and (min-height: 640px) {
+  #shell:not(.hide) #guideToggle:not([hidden]) {
+    position: fixed;
+    left: 20px;
+    bottom: 90px;
+    margin: 0;
+    width: calc(var(--rail) - 20px);
+    justify-content: center;
+  }
+  #shell:not(.hide):has(#guideToggle:not([hidden])) #sidebar .profile {
+    margin-top: 52px;
+  }
+}
+@media (max-width: 900px) {
+  body:has(.queue) #walkthrough {
+    top: auto;
+    bottom: 54px;
+  }
+}
+@media (max-width: 500px) {
+  .trail:has(.queueLink) span,
+  .trail:has(.queueLink) i {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (max-height: 770px) {
+  #walkthrough {
+    padding: 12px 13px;
+  }
+  #walkthrough .guideTrack {
+    margin: 9px 0;
+  }
+  #walkthrough h2 {
+    font-size: 19px;
+    margin: 8px 0 5px;
+  }
+  #walkthrough p {
+    font-size: 12.5px;
+    line-height: 1.46;
+  }
+  .guideNext {
+    margin-top: 8px;
+  }
+  #walkthrough footer {
+    margin-top: 6px;
+    padding-top: 4px;
+  }
+}
+body:has(#rolePicker:popover-open) #walkthrough {
+  visibility: hidden;
+}
+
+@media (max-width: 1130px) {
+  body:has(.reference:not([hidden])) #walkthrough,
+  body:has(.reference:not([hidden])) #guideToggle {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #walkthrough,
+  #rolePicker:popover-open {
+    animation: guideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #guideToggle.suggested i {
+    animation: cue 1.5s ease-out 2;
+  }
+  @keyframes guideIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes cue {
+    from {
+      box-shadow: 0 0 0 2px var(--ember-ring);
+    }
+    to {
+      box-shadow: 0 0 0 8px transparent;
+    }
+  }
+}

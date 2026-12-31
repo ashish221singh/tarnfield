@@ -1,0 +1,19 @@
+#!/bin/sh
+# Private, local-only rehearsal. Never transfers local application credentials.
+set -eu
+cd "$(dirname "$0")/.."
+umask 077
+mkdir -p .local
+if [ ! -f .local/compose.env ];then
+  python3 - <<'PY'
+import secrets
+with open(".local/compose.env", "x") as f:
+    for key in ("DB_PASSWORD","TARNFIELD_SECRET","TARNFIELD_INVITE"):
+        print(key+"="+secrets.token_hex(32),file=f)
+PY
+fi
+if [ "${1:-}" = link ];then
+  sed -n 's|^TARNFIELD_INVITE=|https://localhost:9443/#invite=|p' .local/compose.env
+  exit 0
+fi
+exec docker compose --env-file .local/compose.env "$@"

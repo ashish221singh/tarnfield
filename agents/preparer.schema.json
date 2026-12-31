@@ -1,0 +1,85 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "request_source": {
+      "type": "string"
+    },
+    "request_excerpt": {
+      "type": "string"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "owner_role": {
+            "type": "string",
+            "enum": [
+              "assistant",
+              "underwriter"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "request",
+              "property",
+              "gl",
+              "package"
+            ]
+          },
+          "suggestion": {
+            "type": "string",
+            "enum": [
+              "verify_evidence",
+              "clarify",
+              "seek_guidance",
+              "track_reply",
+              "review_response",
+              "withhold",
+              "consider_referral"
+            ]
+          },
+          "issue_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_step": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner_role",
+          "scope",
+          "suggestion",
+          "issue_ids",
+          "source_ids",
+          "next_step",
+          "reason"
+        ]
+      }
+    },
+    "broker_question": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_source",
+    "request_excerpt",
+    "findings",
+    "broker_question"
+  ]
+}

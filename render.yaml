@@ -1,0 +1,30 @@
+# Free assessment rehearsal. No worker or Studio credentials.
+services:
+  - type: web
+    name: tarnfield-desk
+    runtime: docker
+    plan: free
+    region: oregon
+    autoDeployTrigger: "off"
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tarnfield-assessment
+          property: connectionString
+      - key: TARNFIELD_SECRET
+        generateValue: true
+      - key: TARNFIELD_INVITE
+        generateValue: true
+      - key: TARNFIELD_REHEARSAL
+        value: "1"
+      - key: TARNFIELD_OFFLINE
+        value: "1"
+      - key: TARNFIELD_RUNS
+        value: "0"
+databases:
+  - name: tarnfield-assessment
+    plan: free
+    region: oregon
+    postgresMajorVersion: "17"
+    ipAllowList: []
