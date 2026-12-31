@@ -286,6 +286,20 @@ class IntakeJobs(TestCase):
         checked["independent_review"] = {"reviews": [{"verdict": "unsafe"}]}
         self.assertEqual(copilot.source_excerpts(packet, output, checked), [])
 
+    def test_rejected_handoff_shows_only_cited_current_task(self):
+        step = "Your next step: Review the building values."
+        packet = {
+            "sources": [{"id": "work", "passages": {"@1": step, "@2": "Private note"}}]
+        }
+        draft = {
+            "explanation": "You are done after handoff.",
+            "citations": [{"id": "work", "quote": k} for k in ("@1", "@2")],
+        }
+        self.assertEqual(
+            copilot.source_excerpts(packet, draft, {"supported": False}),
+            [{"id": "work", "quote": step}],
+        )
+
     def test_promised_report_is_not_completed_delivery(self):
         text = "A report will be forwarded."
         t = {

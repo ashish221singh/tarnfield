@@ -213,9 +213,15 @@ def source_excerpts(packet, output, checked):
     draft = json.loads(output) if isinstance(output, str) else output
     result = []
     for c in draft["citations"]:
-        if not re.fullmatch(r"r\d+-(?:email|a\d+-p\d+)", c["id"]):
+        line = sources.get(c["id"], {}).get(c["quote"], "").strip()
+        if c["id"] == "work":
+            # Return only current structured status, never arbitrary work notes.
+            if not line.startswith(
+                ("Current assignment:", "Current stage:", "Your next step:")
+            ):
+                continue
+        elif not re.fullmatch(r"r\d+-(?:email|a\d+-p\d+)", c["id"]):
             continue
-        line = sources[c["id"]].get(c["quote"], "").strip()
         if line and len(line) <= 240:
             result.append({"id": c["id"], "quote": line})
     return result
@@ -534,15 +540,33 @@ def _pending_requests(file):
         yield f"{status} · {topic.replace('_', ' ')} · already asked {file['contact']} · {parts[topics.index(topic) + 1]}"
 
 
+def _assignment(file, actor):
+    """Only attest to the present assignment, never predict closure after a step."""
+    if actor == "alex":
+        audit = file.get("inspectionStatus") or {}
+        if audit.get("done"):
+            return "Inspection complete for all recorded decisions."
+        if audit.get("pending"):
+            return "Decision inspection pending."
+    if actor in file["todo"]:
+        return "Action required now. " + file["todo"][actor] + "."
+    if actor in file["waiting"]:
+        return "Waiting. " + file["waiting"][actor] + "."
+    return "No action assigned to you right now."
+
+
 def _work(file, actor):
     from .desk import PEOPLE
 
     v = file["state"]
     queue = "Completed" if file["complete"] else "Active"
     location = "Shared submissions → " + queue
-    if actor in file["todo"]:
+    audit = file.get("inspectionStatus") if actor == "alex" else None
+    if audit and audit["done"]:
+        location += " and My work → Completed"
+    elif actor in file["todo"]:
         location += " and My work → " + (
-            "Decision records" if actor == "alex" else "Needs action"
+            "To inspect" if actor == "alex" else "Needs action"
         )
     elif actor in file["waiting"]:
         location += " and My work → Waiting"
@@ -577,6 +601,7 @@ def _work(file, actor):
         "Your next step": (file["todo"].get(actor) or "No action assigned to you.")
         if file.get("sourceReview")
         else _next_step(file, actor),
+        "Current assignment": _assignment(file, actor),
         "Outstanding workflow steps": file.get("workflow", {}),
         "Tasks now": {_name(a): task for a, task in file["todo"].items()},
         "Waiting": {_name(a): task for a, task in file["waiting"].items()},
@@ -872,7 +897,10 @@ def packet(snap, file, actor, question, prior, *, store=None):
             "Answer from this reviewer’s perspective. Where is the file means queue "
             "and stage unless a document is named. What to do asks for guidance. "
             "Cite work for both. Previous turns may be nonconsecutive, latest last. "
-            "For handoffs identify who acts next and whether this reviewer is done. "
+            "For next steps cite Current assignment and Your next step in work. "
+            "Give only the current action unless asked for more. A proposed handoff "
+            "does not establish completion or future ownership. Only describe completion "
+            "of a specific step when a current record explicitly confirms it. "
             "Omit unrequested IDs and revisions. End numeric amounts with a period."
         ),
         "question": question,

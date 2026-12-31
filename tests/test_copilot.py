@@ -412,7 +412,10 @@ class CopilotTests(TestCase):
             )["turns"][0]
             self.assertTrue(second["response"]["supported"])
             self.assertEqual(packets[-1]["previous"], [{"question": q, "answer": ""}])
+            self.assertNotIn("whether this reviewer is done", packets[0]["task"])
+            self.assertIn("does not establish completion", packets[0]["task"])
             work = next(s["text"] for s in packets[0]["sources"] if s["id"] == "work")
+            self.assertIn("Current assignment: Action required now.", work)
             for label in (
                 "My work → Needs action",
                 "Case details & history",
@@ -437,6 +440,9 @@ class CopilotTests(TestCase):
             self.assertIn("Earlier status", packets[-1]["previous"][-1]["context"])
             self.assertNotIn("private-id", json.dumps(packets[-1]))
             self.assertIn("My work → Waiting", packets[-1]["sources"][0]["text"])
+            self.assertIn(
+                "Current assignment: Waiting.", packets[-1]["sources"][0]["text"]
+            )
             other = "/api/files/NCP-204"
             self.post(
                 other + "/copilot",
@@ -513,6 +519,10 @@ class CopilotTests(TestCase):
         packet = run.call_args.args[0]
         sources = {s["id"]: s["text"] for s in packet["sources"]}
         self.assertIn("Inspect the decision record", sources["work"])
+        self.assertIn(
+            "Current assignment: Decision inspection pending.", sources["work"]
+        )
+        self.assertIn("My work → To inspect", sources["work"])
         self.assertIn("Shared submissions → Completed", sources["work"])
         self.assertIn("quote by Riley Cooper", sources["work"])
         review_id = reviewed["state"]["review"]["sequence"]
