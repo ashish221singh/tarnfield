@@ -96,6 +96,10 @@ class Reliability(TestCase):
                     state="stated",
                 )
             )
+        notes[1]["as_of"] = next(
+            line.removeprefix("Issue date ")
+            for line in page["text"].splitlines() if line.startswith("Issue date ")
+        )
         reader["observations"].extend(notes)
         self.assertEqual(checks.replay(self.trigger, reader), self.gate)
         for index, overrides in [
@@ -104,6 +108,7 @@ class Reliability(TestCase):
             (1, {"value": "Claims None reported during the stated period"}),
             (1, {"value": footer + " and no losses"}),
             (1, {"scope": "both"}),
+            (1, {"as_of": "01 Jan 1900"}),
         ]:
             with self.subTest(overrides=overrides):
                 bad = deepcopy(reader)
@@ -139,6 +144,22 @@ class Reliability(TestCase):
                 bad = deepcopy(self.advice)
                 bad["findings"][0]["source_ids"] = ids
                 self.assertFalse(preparer.replay(self.gate, bad)["ready"])
+
+    def test_claim_identifier_is_bound_to_reconciled_scope_and_status(self):
+        for statement, expected in [
+            ("The report shows claim G-0097 still open.", True),
+            ("The report shows claim G-0097 closed.", False),
+            ("The report shows claim G-0999 open.", False),
+            ("The report shows claim P-0038 closed.", False),
+            ("The report shows claim G-0097 open with 700 due.", False),
+            ("The period runs through the report end date.", True),
+            ("The insured runs a metal workshop.", False),
+        ]:
+            with self.subTest(statement=statement):
+                advice = deepcopy(self.advice)
+                advice["findings"][1]["reason"] += ". " + statement
+                result = preparer.replay(self.gate, advice)
+                self.assertEqual(result["ready"], expected, result["reason"])
 
     def test_existing_citation_cannot_support_reversed_claim_status(self):
         for statement in ("The claim is closed.", "There are no open losses."):
@@ -302,6 +323,10 @@ class Reliability(TestCase):
                 False,
             ),
             ("Sprinklered No", "The building is sprinklered.", False),
+            ("Include seven warehouses.", "The broker requests 7 warehouses.", True),
+            ("Include seven warehouses.", "There are 7 sites.", False),
+            ("Include seven warehouses.", "The amount is $7.", False),
+            ("Include seven warehouses.", "Include 8 warehouses.", False),
             ("Application received.", "I have issued terms.", False),
             ("The claim is open.", "The claim is open. Please check the report.", True),
         ]:

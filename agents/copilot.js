@@ -269,7 +269,18 @@ function checkAnswer(trigger, output) {
     )
       return stop("citation");
     const support = new Set(a.citations.flatMap((c) => numbers(c.quote)));
-    if (numbers(a.explanation).some((n) => !support.has(n)))
+    // A spelled-out count supports only the same count and unit, never
+    // a bare numeral, monetary value, date, identifier or different unit.
+    const cardinal = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+    const numericText = a.explanation.replace(
+      /(^|[\s(])(\d{1,2}) (warehouses?|buildings?|sites?|locations?)\b/gi,
+      (match, prefix, n, unit, offset, text) => {
+        if (!cardinal[n] || /(?:[$€£]|\bUSD)\s*$/i.test(text.slice(0, offset))) return match;
+        const literal = new RegExp("\\b" + cardinal[n] + " " + unit + "\\b", "i");
+        return a.citations.some(c => literal.test(c.quote)) ? prefix + cardinal[n] + " " + unit : match;
+      },
+    );
+    if (numbers(numericText).some((n) => !support.has(n)))
       return stop("number");
     if (
       /\b(?:I|we) (?:have |will )?(?:sent|emailed|approved?|quot(?:e|ed)|declin(?:e|ed)|referr?e?d?|bound|bind)\b|\b(?:you|they|we) (?:can|may|should|must) (?:quote|decline|bind|approve)\b|^(?:quote|decline|refer|approve|bind)\b/i.test(

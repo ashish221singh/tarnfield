@@ -182,6 +182,7 @@ def execute(packet, timeout=120, report=lambda stage: None):
             studio.check_capacity(result)
             checked = answer(packet, verify(trigger, rid, result))
             if checked["reason"] in {
+                "number",
                 "protection",
                 "unsupported_meaning",
                 "unsupported_activity",

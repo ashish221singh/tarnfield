@@ -175,7 +175,27 @@ function reviewAdvice(gate, output, schema) {
         )
       )
         return stop("wrong_coverage");
-      if (!prose(f.reason) || !prose(f.next_step)) return stop("unsafe_advice");
+      const citedClaims = checks.claims.filter(
+        (c) =>
+          f.source_ids.includes(c.source) &&
+          (f.scope === "package" || c.scope === f.scope),
+      );
+      // Only a labelled, reconciled identifier may pass the numeric prose
+      // guard. Keep the original text for every other check and for review.
+      for (const text of [f.reason, f.next_step]) {
+        const named = [...text.matchAll(/\b(?:claim|loss) ([A-Za-z]{1,10}-\d{2,})\b/gi)];
+        if (named.length > 1) return stop("unsafe_advice");
+        let checked = text;
+        if (named.length) {
+          const [label, id] = named[0];
+          const rows = citedClaims.filter(c => c.claim === id && c.check === "reconciled");
+          if (rows.length !== 1 || (text.match(/\b(?:open|closed)\b/gi) || [])
+              .some(status => status.toLowerCase() !== rows[0].status.toLowerCase()))
+            return stop("unsupported_claim_status");
+          checked = text.replace(label, "claim");
+        }
+        if (!prose(checked)) return stop("unsafe_advice");
+      }
       if (
         unreadable &&
         /\b(no (?:reported )?(?:losses|claims)|loss.free|claim.free)\b/i.test(
@@ -242,11 +262,6 @@ function reviewAdvice(gate, output, schema) {
         !topics.some((topic) => topicPatterns[topic].test(proseText))
       )
         return stop("issue_topic_mismatch");
-      const citedClaims = checks.claims.filter(
-        (c) =>
-          f.source_ids.includes(c.source) &&
-          (f.scope === "package" || c.scope === f.scope),
-      );
       if (
         citedClaims.some((c) => c.status === "Open") &&
         /\b(?:all (?:claims|losses) (?:are |were )?closed|no (?:open |reported )?(?:claims|losses)|loss[- ]free|claim[- ]free)\b/i.test(

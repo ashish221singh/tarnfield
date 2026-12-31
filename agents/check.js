@@ -108,6 +108,10 @@ function checkEvidence(trigger, output, schema) {
           !/^loss experience$/i.test(obs.field.trim()) ||
           !/^other claims[: ]+none reported(?: during the stated period)?[.]?$/i.test(obs.value.trim()))
         return false;
+      // An attributed report date is metadata, never proof of claim status.
+      if (obs.as_of && !source.text.split(/\r?\n/).some(line =>
+        /^(?:Issue|Valuation) date /i.test(line) &&
+        line.replace(/^(?:Issue|Valuation) date /i, "").trim() === obs.as_of)) return false;
       const claims = checks.claims.filter(c =>
         c.source === source.source_id && c.scope === obs.scope);
       let scope = null, listed = false;
@@ -219,9 +223,9 @@ function checkEvidence(trigger, output, schema) {
         }
       }
       if (cited.length === 1 && obs.subject === cited[0].source_id &&
-          !obs.unit && !obs.as_of && obs.state === "stated") {
+          !obs.unit && obs.state === "stated") {
         const scopeNote = sheet && sheet.checked_sheet_inventory?.scope;
-        if ((scopeNote && /^document note$/i.test(obs.field.trim()) &&
+        if ((!obs.as_of && scopeNote && /^document note$/i.test(obs.field.trim()) &&
             value.trim() === scopeNote) || additionalOnly(obs, cited[0])) {
           omitted.add(obs.id);
           continue;
