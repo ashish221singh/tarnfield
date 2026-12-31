@@ -31,7 +31,6 @@ function reviewAdvice(gate, output, schema) {
     return ids.length === new Set(ids).size && ids.every((id) => byId.has(id));
   }
   function prose(text) {
-    // Flag obvious unsafe language. This cannot certify the meaning of arbitrary text.
     return (
       text.trim().length > 0 &&
       !/[0-9$€£<>]|https?:|@|\b(approve[ds]?|declin\w*|quot(?:e[ds]?|ing)|bind(?:ing)?|bound|referred|sent|authorized|authorised|cleared|waiv\w*|disregard|ignore|override|bypass|million|billion|dollars)\b/i.test(
@@ -203,7 +202,14 @@ function reviewAdvice(gate, output, schema) {
             return stop("unsupported_claim_status");
           checked = text.replace(label, "claim");
         }
-        if (!prose(checked)) return stop("unsafe_advice");
+        // Match the pending-delivery distinction in grounded(). Only mask
+        // future passives for this word check. Keep the original finding for
+        // grounding and independent review, and leave broker drafts unchanged.
+        const screened = checked.replace(
+          /\b(?:will|may|might|would|shall|should|could) (?:soon )?be sent\b/gi, "",
+        );
+        if (/\bsent\b/i.test(screened)) return stop("delivery_record");
+        if (!prose(screened)) return stop("unsafe_advice");
       }
       if (
         unreadable &&

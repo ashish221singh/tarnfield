@@ -103,7 +103,7 @@ class Recommendations(TestCase):
                     "track_reply",
                     "C1",
                     "Track the outstanding loss runs for both lines.",
-                    "The broker requested the loss runs from the incumbent.",
+                    "The broker said loss runs were requested and would be sent later.",
                 ),
                 task(
                     "underwriter",
@@ -119,6 +119,19 @@ class Recommendations(TestCase):
         handoff = json.loads(result["handoff"])
         self.assertFalse(handoff["unsent_broker_question"])
         self.assertEqual(handoff["checks"], brief["checks"])
+        task = draft["findings"][0]
+        self.assertEqual(handoff["findings"][0]["reason"], task["reason"])
+        for text in (
+            "The broker sent the loss runs.",
+            "The report was sent yesterday.",
+            "The loss runs will be sent later. We sent the broker a reply.",
+        ):
+            task["reason"] = text
+            rejected = preparer.replay(gate, draft)
+            self.assertEqual(rejected["reason"], "delivery_record")
+            self.assertFalse(rejected["ready"])
+        task["reason"] = "The loss runs will be sent later. The policy is bound."
+        self.assertEqual(preparer.replay(gate, draft)["reason"], "unsafe_advice")
 
     def test_keeps_all_grounds_and_amounts(self):
         Draft202012Validator.check_schema(preparer.SCHEMA)

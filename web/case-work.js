@@ -224,8 +224,10 @@ function reviewReason(reason) {
     return "The extracted claim summary conflicts with a listed claim. Check each coverage in the loss report. Only document checks are shown.";
   if (reason === "advice_too_long")
     return "A proposed finding exceeded the review limit. Check the cited evidence before proceeding.";
+  if (reason === "delivery_record")
+    return "I couldn’t verify a delivery in the mail history. Check the thread before treating a message or attachment as received.";
   if (reason === "unsafe_advice")
-    return "A proposed finding didn’t pass the wording or length checks. The document checks remain available.";
+    return "I withheld the agent’s draft because it didn’t pass the wording checks. You can still review the original documents.";
   if (reason === "unsupported_excerpt")
     return "A quoted passage didn’t match the submitted text. Compare the original documents with the broker’s request.";
   if (reason === "row_fact_mismatch")
@@ -252,7 +254,7 @@ function reviewReason(reason) {
     return "The second evidence check didn’t finish. I’ve held the recommendation for review.";
   if (reason === "unverified_observation")
     return "The term or installation details didn’t match the source wording. Check the application against the broker’s email.";
-  if (["unsupported_meaning", "unsupported_activity", "installation_origin", "protection", "delivery_record"].includes(reason))
+  if (["unsupported_meaning", "unsupported_activity", "installation_origin", "protection"].includes(reason))
     return "I held back a recommendation because the cited records didn’t support it. Review the source details below.";
   if (reason === "execution_failed")
     return "The agent run stopped early. You can still review the original documents.";
