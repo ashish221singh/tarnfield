@@ -98,7 +98,8 @@ class Reliability(TestCase):
             )
         notes[1]["as_of"] = next(
             line.removeprefix("Issue date ")
-            for line in page["text"].splitlines() if line.startswith("Issue date ")
+            for line in page["text"].splitlines()
+            if line.startswith("Issue date ")
         )
         reader["observations"].extend(notes)
         self.assertEqual(checks.replay(self.trigger, reader), self.gate)
@@ -153,6 +154,8 @@ class Reliability(TestCase):
             ("The report shows claim P-0038 closed.", False),
             ("The report shows claim G-0097 open with 700 due.", False),
             ("The period runs through the report end date.", True),
+            ("The loss run gives a reporting period.", True),
+            ("The loss run says the insured runs a metal workshop.", False),
             ("The insured runs a metal workshop.", False),
         ]:
             with self.subTest(statement=statement):
@@ -160,6 +163,37 @@ class Reliability(TestCase):
                 advice["findings"][1]["reason"] += ". " + statement
                 result = preparer.replay(self.gate, advice)
                 self.assertEqual(result["ready"], expected, result["reason"])
+
+    def test_supplement_cannot_establish_claim_balances(self):
+        reader = deepcopy(self.reader)
+        carrier = next(o for o in reader["observations"] if "P-0038" in o["value"])
+        carrier.update(
+            subject="P-0038",
+            scope="property",
+            value=carrier["value"].removeprefix("Property claim "),
+        )
+        packet = json.loads(self.trigger["reader_input"])
+        page = next(s for s in packet["sources"] if s["source_id"] == "r1-a1-p1")
+        page["text"] += "\nRepairs after P-0038."
+        trigger = dict(self.trigger, reader_input=json.dumps(packet))
+        expected = checks.replay(trigger, reader)
+        self.assertTrue(expected["can_prepare"], expected["reason"])
+        extra = dict(
+            carrier,
+            subject=page["source_id"],
+            source_refs=[page["source_id"]],
+            id="duplicate",
+        )
+        reader["observations"].append(extra)
+        self.assertEqual(checks.replay(trigger, reader), expected)
+        extra["value"] = carrier["value"].replace("42000", "90000")
+        self.assertFalse(checks.replay(trigger, reader)["can_prepare"])
+        extra["value"] = carrier["value"]
+        reader["questions"][0]["observation_ids"].append(extra["id"])
+        self.assertEqual(checks.replay(trigger, reader)["reason"], "invalid_question")
+        reader["questions"][0]["observation_ids"].pop()
+        reader["observations"].remove(carrier)
+        self.assertFalse(checks.replay(trigger, reader)["can_prepare"])
 
     def test_existing_citation_cannot_support_reversed_claim_status(self):
         for statement in ("The claim is closed.", "There are no open losses."):

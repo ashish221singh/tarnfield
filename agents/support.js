@@ -84,7 +84,9 @@ function grounded(text, passages) {
     }
     const activity =
       /\b(?:operates?|runs?|manages?|owns?|manufactures?|distributes?|sells?|specializes? in|business (?:is|activity is)|occupancy is|used as)\s+(?:an? |the )?(.+)/.exec(
-        clause.replace(/\b(period|term|coverage|policy) runs? (?=through|from|until|to\b)/g, "$1 "),
+        clause
+          .replace(/\b(period|term|coverage|policy) runs? (?=(?:through|from|until|to)\b)/g, "$1 ")
+          .replace(/\bloss runs?\b/g, "loss report"),
       );
     if (activity && !literal && !inquiry) {
       const object = activity[1]

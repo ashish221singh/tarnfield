@@ -148,7 +148,7 @@ function checkEvidence(trigger, output, schema) {
         obs.state !== "missing"
       )
         return stop("unreadable_claim");
-      cited.forEach((s) => covered.add(s.source_id));
+
       if (checks.mode === "source_review") {
         // Only literal excerpts are admissible for an unfamiliar document.
         const clean = (s) => s.trim().replace(/\s+/g, " ");
@@ -327,7 +327,25 @@ function checkEvidence(trigger, output, schema) {
         /^claim$/i.test(obs.field.trim()) &&
         /\b(open|closed|paid|incurred)\b/i.test(value)
       ) {
-        return stop("unknown_claim");
+        // A supplement may mention an incident without establishing its
+        // balances. Discard a duplicate attribution only if a separate,
+        // identical carrier row must independently pass every check above.
+        const page = cited[0];
+        const matches = checks.claims.filter(c => c.check === "reconciled" &&
+          c.scope === scope && c.source !== page.source_id &&
+          value.startsWith(c.claim + " / ") &&
+          page.text?.split(/[^a-zA-Z0-9_-]+/).includes(c.claim));
+        if (matches.length !== 1 || cited.length !== 1 || page.kind !== "page" ||
+            obs.subject !== page.source_id || obs.state !== "stated" || obs.as_of ||
+            /\b(open|closed|paid|outstanding|incurred)\b/i.test(page.text) ||
+            !reader.observations.some(other =>
+              other.source_refs.length === 1 && other.source_refs[0] === matches[0].source &&
+              other.field === "claim" && other.subject === matches[0].claim &&
+              other.scope === obs.scope && other.state === obs.state &&
+              other.unit === obs.unit && other.value === value))
+          return stop("unknown_claim");
+        omitted.add(obs.id);
+        continue;
       }
       if (rowRefs.length) {
         if (cited.length !== 1 || rows.has(rowRefs[0].source_id))
@@ -388,6 +406,9 @@ function checkEvidence(trigger, output, schema) {
         if (nums.some((n) => !allowed.includes(n)))
           return stop("unsupported_amount");
       }
+    }
+    for (const obs of reader.observations) {
+      if (!omitted.has(obs.id)) obs.source_refs.forEach(id => covered.add(id));
     }
     for (const s of packet.sources) {
       if (s.kind === "row" && !rows.has(s.source_id))
