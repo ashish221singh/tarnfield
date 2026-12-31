@@ -262,7 +262,23 @@ function reviewReason(reason) {
     return "A suggestion went beyond the evidence available for this layout. Review the original email and files directly.";
   if (reason === "wrong_coverage")
     return "The analysis linked a finding to the wrong coverage. Check the affected line in the application.";
-  return "No verified recommendation is available. These checks come from the documents and underwriting guide.";
+  if (reason === "unsupported_request")
+    return "The draft didn’t quote the original request exactly. Check the broker’s wording and deadline before replying.";
+  if (["invalid_draft", "unrelated_draft", "check_clarification", "invalid_question"].includes(reason))
+    return "The proposed question didn’t pass verification. Compare the outstanding items with the latest broker email before sending.";
+  if (["inventory_mismatch", "row_amount_mismatch", "row_address_mismatch", "missing_row", "ambiguous_amount"].includes(reason))
+    return "The schedule check didn’t reconcile. Compare each site, building and amount against the attached schedule.";
+  if (["unsupported_amount", "unsupported_currency"].includes(reason))
+    return "An amount or currency couldn’t be verified. Check the figures in the original documents.";
+  if (["issue_source_mismatch", "issue_topic_mismatch", "invalid_advice_reference", "invalid_reference", "missing_exception_source"].includes(reason))
+    return "A finding didn’t match its cited evidence. Check the original sources before relying on the document checks below.";
+  if (["lost_exception", "unknown_clause", "unavailable_action", "missing_reviewer"].includes(reason))
+    return "The draft didn’t meet the underwriting guide’s review requirements. Check the exceptions and who can act.";
+  if (["missing_source_read", "check_source_access", "manifest_mismatch", "unreadable_claim", "missing_application", "missing_correspondence"].includes(reason))
+    return "The analysis couldn’t account for every required source. Check the email and attachments for missing or unreadable evidence.";
+  if (["invalid_input", "invalid_reader", "invalid_preparer_output", "malformed_advice", "evidence_required", "missing_checks"].includes(reason))
+    return "The agent returned an incomplete review. Verify the documents before acting on the checks below.";
+  return "The agent’s recommendation couldn’t be verified. Review the original documents before using the checks below.";
 }
 function reportSummary(id) {
   const report = record.checks.reports[id.replace(/-p\d+$/, "")];

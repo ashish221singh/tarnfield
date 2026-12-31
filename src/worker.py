@@ -41,6 +41,34 @@ def run(number):
         log.error("job=%s error=%s", number, type(exc).__name__)
 
 
+def log_recent_usage(db):
+    """Aggregate local cost drivers and gate outcomes. Never log case content."""
+    for row in db.execute(
+        """SELECT kind, count(DISTINCT job) AS jobs, count(*) AS attempts
+        FROM execution_usage JOIN intake_jobs ON job=id
+        WHERE started >= now() - interval '1 hour' GROUP BY kind"""
+    ):
+        log.info(
+            "studio_hour kind=%s jobs=%s attempts=%s",
+            row["kind"],
+            row["jobs"],
+            row["attempts"],
+        )
+    for row in db.execute(
+        """SELECT to_char(created AT TIME ZONE 'UTC','HH24:MI') AS minute,
+            CASE WHEN details->>'reason' ~ '^[a-z_]{1,50}$'
+                THEN details->>'reason' ELSE 'unknown' END AS outcome, count(*) AS total
+        FROM events WHERE created >= now() - interval '1 hour'
+        AND kind='agent_report' GROUP BY 1,2 ORDER BY 1 DESC LIMIT 60"""
+    ):
+        log.info(
+            "studio_gate utc=%s reason=%s count=%s",
+            row["minute"],
+            row["outcome"],
+            row["total"],
+        )
+
+
 def main():
     if os.getenv("TARNFIELD_HOSTED") != "1":
         raise RuntimeError("Use the hosted database only")
@@ -58,6 +86,8 @@ def main():
     current = {}
     with connect() as db, ThreadPoolExecutor(max_workers=2) as pool:
         initialize(db)
+        if RUNS:
+            log_recent_usage(db)
         while not stopping.is_set():
             db.execute(
                 """INSERT INTO worker_health(live) VALUES(%s)
