@@ -310,6 +310,51 @@ class Reliability(TestCase):
         file["state"]["questions"].clear()
         self.assertEqual(list(copilot._pending_requests(file)), [])
 
+    def test_outbound_requests_are_history_and_cannot_prove_claims(self):
+        packet = json.loads(self.trigger["reader_input"])
+        text = "Please send the property and general liability claims report."
+        delivery = {
+            "source_id": "sent",
+            "kind": "simulated_delivery",
+            "details": {
+                "channel": "broker",
+                "operation_id": "prior",
+                "payload": {"kind": "clarify", "topics": ["history"], "text": text},
+            },
+        }
+        packet["sources"].append(delivery)
+        trigger = self.trigger | {"reader_input": json.dumps(packet)}
+        reader = deepcopy(self.reader)
+        reader["sources"].append({"source_id": "sent", "state": "read", "issue": ""})
+        reader["questions"][0]["prior_question_id"] = "prior"
+        baseline = checks.replay(trigger, reader)
+        self.assertTrue(baseline["can_prepare"], baseline["reason"])
+        self.assertIn(
+            delivery, json.loads(baseline["brief_input"])["evidence"]["sources"]
+        )
+        excerpt = {
+            "id": "sent-note",
+            "source_refs": ["sent"],
+            "subject": "sent",
+            "field": "source excerpt",
+            "scope": "request",
+            "state": "stated",
+            "value": text,
+            "unit": "",
+            "as_of": "",
+        }
+        reader["observations"].append(excerpt)
+        self.assertEqual(checks.replay(trigger, reader), baseline)
+        excerpt["value"] = "All claims closed."
+        self.assertEqual(checks.replay(trigger, reader), baseline)
+        excerpt["source_refs"].append("r1-email")
+        self.assertEqual(
+            checks.replay(trigger, reader)["reason"], "unsupported_correspondence"
+        )
+        excerpt["source_refs"].pop()
+        reader["questions"][0]["observation_ids"] = ["sent-note"]
+        self.assertEqual(checks.replay(trigger, reader)["reason"], "invalid_question")
+
     def test_separate_follow_ups(self):
         brief = json.loads(self.gate["brief_input"])
         for topic, allowed in [

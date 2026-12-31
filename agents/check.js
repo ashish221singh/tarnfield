@@ -167,6 +167,14 @@ function checkEvidence(trigger, output, schema) {
         Object.assign(obs,{subject:source.source_id,field:"source excerpt",unit:"",as_of:"",scope:"request",state:"stated"});
         continue;
       }
+      // Outbound messages are already in the packet for question tracking.
+      // A request for claims records is never carrier evidence. Discard its
+      // duplicate observation and reject attempts to mix it with evidence.
+      if (cited.some(s => s.kind === "simulated_delivery")) {
+        if (cited.length !== 1) return stop("unsupported_correspondence");
+        omitted.add(obs.id);
+        continue;
+      }
       // A sheet alias may identify exactly one row. Still validate every
       // address, amount, column and building below against the original row.
       if (obs.field==="building" && cited.length===1 && cited[0].kind==="sheet" &&
