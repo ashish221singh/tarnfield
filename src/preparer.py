@@ -64,7 +64,7 @@ def graph(reader_id, preparer_id):
         parameters={
             "agent_id": preparer_id,
             "memoryScope": "none",
-            "prompt": "={{ $json.brief_input }}",
+            "prompt": "={{ $json.preparer_input }}",
         },
     )
     edge["Can prepare brief"]["main"][0][0]["node"] = "Prepare brief"

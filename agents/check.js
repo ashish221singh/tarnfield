@@ -489,8 +489,27 @@ function checkEvidence(trigger, output, schema) {
       )
     )
       brief.allowed_suggestions.push("consider_referral");
+    // Keep the full gate for replay, recommendations and audit. Send the
+    // model only one copy of each original page. An exact duplicate text
+    // is represented by a pointer to its own source, never to a prior case.
+    const fields = ["id","source_refs","field","subject","scope","state","value","unit","as_of"];
+    const email = packet.sources.find(s => s.kind === "email");
+    const request_passages = requestPassages(email?.text || "");
+    const modelReader = {
+      questions: reader.questions,
+      sources: reader.sources,
+      fields,
+      rows: reader.observations.map(obs => fields.map(key => {
+        if (key === "value" && obs.source_refs.length === 1 && obs.value.length > 100) {
+          const src = sources.get(obs.source_refs[0]);
+          if (src.text?.trim() === obs.value) return {full_text_of:src.source_id};
+        }
+        return obs[key];
+      })),
+    };
     return {
       can_prepare: true,
+      preparer_input: JSON.stringify({...brief, request_passages, unverified_reader:modelReader}),
       reason: "checked_for_preparation",
       brief_input: JSON.stringify(brief),
       run_ref: trigger.run_ref,

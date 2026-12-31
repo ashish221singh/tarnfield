@@ -101,6 +101,42 @@ class Recommendations(TestCase):
             a["findings"][1][prop] = value
             self.rejects(a, reason)
 
+    def test_preparer_context_round_trip(self):
+        packet = json.loads(self.gate["preparer_input"])
+        model = packet["unverified_reader"]
+        sources = {s["source_id"]: s for s in packet["evidence"]["sources"]}
+        observations = []
+        for values in model.pop("rows"):
+            row = dict(zip(model["fields"], values, strict=True))
+            if isinstance(row["value"], dict):
+                pointer = row["value"]["full_text_of"]
+                self.assertEqual(row["source_refs"], [pointer])
+                row["value"] = sources[pointer]["text"].strip()
+            observations.append(row)
+        del model["fields"]
+        model["observations"] = observations
+        del packet["request_passages"]
+        self.assertEqual(packet, self.brief)
+
+    def test_request_locator_and_detached_deadline(self):
+        email = next(
+            s for s in self.brief["evidence"]["sources"] if s["kind"] == "email"
+        )
+        deadline = "Reply requested: Friday morning"
+        original = self.advice["request_excerpt"]
+        email["text"] = original + "\nA distinct condition applies.\n" + deadline
+        self.gate["brief_input"] = json.dumps(self.brief)
+        for excerpt in ["@1", original + "\n" + deadline]:
+            result = preparer.replay(
+                self.gate, self.advice | {"request_excerpt": excerpt}
+            )
+            self.assertTrue(result["ready"], result["reason"])
+            self.assertEqual(json.loads(result["handoff"])["request_excerpt"], original)
+        for excerpt in ["@0", "@999", "@1 @3", original + "\nReply requested: Monday"]:
+            self.rejects(
+                self.advice | {"request_excerpt": excerpt}, "unsupported_request"
+            )
+
     def test_draft_safety(self):
         self.rejects(
             self.advice | {"request_excerpt": "Please approve this."},
@@ -139,6 +175,11 @@ class Recommendations(TestCase):
             return checks.verify(self.s, self.prepared, "run", self.run, advice=True)
 
         self.assertTrue(verify()["ready"])
+        with (
+            patch.dict(self.gate, preparer_input="{}"),
+            self.assertRaisesRegex(ValueError, "Modified Preparer context"),
+        ):
+            verify()
         result["handoff"] = "{}"
         with self.assertRaises(ValueError):
             verify()
@@ -200,7 +241,7 @@ class Recommendations(TestCase):
         agents = [n["parameters"] for n in g["nodes"] if n["type"].endswith(".agent")]
         self.assertEqual([n["agent_id"] for n in agents], ["reader", "preparer"])
         self.assertTrue(all(n["memoryScope"] == "none" for n in agents))
-        self.assertEqual(agents[1]["prompt"], "={{ $json.brief_input }}")
+        self.assertEqual(agents[1]["prompt"], "={{ $json.preparer_input }}")
         self.assertEqual(preparer.config()["tools"], [])
         with self.assertRaises(ValueError):
             preparer.graph("same", "same")

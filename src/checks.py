@@ -321,6 +321,12 @@ def verify(
     if expected["can_prepare"]:
         brief = json.loads(expected["brief_input"])
         validate(brief["unverified_reader"], brief["evidence"])
+        # Studio can reorder object keys in a recorded run. Compare the
+        # entire model projection with strict JSON types and row ordering.
+        if json.dumps(
+            json.loads(result.get("preparer_input", "null")), sort_keys=True
+        ) != json.dumps(json.loads(expected["preparer_input"]), sort_keys=True):
+            raise ValueError("Modified Preparer context")
         if json.dumps(json.loads(result["brief_input"]), sort_keys=True) != json.dumps(
             brief, sort_keys=True
         ):

@@ -180,3 +180,17 @@ function grounded(text, passages) {
   }
   return "";
 }
+
+// Request locators are local to the original message. Only complete, short
+// passages are addressable. Never splice a later amendment into the quote.
+function requestPassages(text) {
+  const choices = {};
+  for (const line of text.split(/\r?\n/)) {
+    const clean = line.trim().replace(/\s+/g, " ");
+    for (const part of clean.length <= 260 ? [clean] : clean.split(/(?<=[.?!])\s+/)) {
+      if (part.length >= 8 && part.length <= 260)
+        choices["@" + (Object.keys(choices).length + 1)] = part;
+    }
+  }
+  return choices;
+}

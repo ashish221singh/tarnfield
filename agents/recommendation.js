@@ -56,12 +56,21 @@ function reviewAdvice(gate, output, schema) {
     const issues = new Map(checks.issues.map((i) => [i.id, i]));
     const original = evidence.sources.find((s) => s.kind === "email");
     const norm = (s) => s.trim().replace(/\s+/g, " ");
+    // A separate verbatim deadline is already displayed by the desk.
+    // Keep only the contiguous request. Never join distant passages as one.
+    let request = norm(draft.request_excerpt);
+    if (original && /^@[1-9]\d*$/.test(request))
+      request = requestPassages(original.text)[request] || "";
+    const parts = draft.request_excerpt.trim().split(/\r?\n/);
+    if (original && parts.length === 2 && /^Reply requested: .+/.test(parts[1]) &&
+        original.text.split(/\r?\n/).includes(parts[1]) &&
+        /[.?!]$/.test(parts[0].trim())) request = norm(parts[0]);
     if (
       !original ||
       original.source_id !== draft.request_source ||
-      norm(draft.request_excerpt).length < 8 ||
+      request.length < 8 ||
       draft.request_excerpt.length > 260 ||
-      !norm(original.text).includes(norm(draft.request_excerpt))
+      !norm(original.text).includes(request)
     )
       return stop("unsupported_request");
     const roles = new Set(),
@@ -335,7 +344,7 @@ function reviewAdvice(gate, output, schema) {
     const handoff = {
       status: "awaiting_human_review",
       request_source: draft.request_source,
-      request_excerpt: norm(draft.request_excerpt),
+      request_excerpt: request,
       findings,
       unsent_broker_question: q,
       revision: evidence.revision,
