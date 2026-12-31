@@ -173,6 +173,27 @@ class Correction(TestCase):
         self.verify.assert_called_once()
         self.gen.assert_called_once()
 
+    def test_recheck_cannot_convert_verification_into_a_hold(self):
+        self.verify.side_effect = None
+        self.verify.return_value = {
+            "accepted": False,
+            "execution": "second",
+            "reviews": [
+                {
+                    "key": "finding-1",
+                    "verdict": "unsafe",
+                    "explanation": "A proposed hold requires a human decision.",
+                }
+            ],
+        }
+        result, report = self.run_case()
+        self.assertEqual(result, self.original)
+        self.assertFalse(report["accepted"])
+        self.assertEqual(report["correction"]["status"], "withheld")
+        self.assertEqual(report["correction"]["recheck"], self.verify.return_value)
+        self.gen.assert_called_once()
+        self.verify.assert_called_once()
+
     def test_fail_closed(self):
         self.assertFalse(self.run_case(status="unsafe")[1]["accepted"])
         self.gen.assert_not_called()

@@ -56,6 +56,15 @@ function currentAdvice(ctx) {
 }
 function reviewSummary(report) {
   if (report?.reason === "credits_exhausted") return noAgentCredits;
+  const review = report?.independent_review;
+  const round = review?.correction;
+  if (round?.status === "review_unavailable")
+    return "The correction check didn’t finish. The recommendation is withheld pending human review.";
+  if (round?.status === "invalid_correction")
+    return "The correction failed validation. Use the original documents to check the outstanding items.";
+  const latest = round?.recheck?.reviews || review?.reviews || [];
+  if (latest.some(r => r.verdict === "unsafe"))
+    return "The evidence reviewer blocked a proposed action. No decision was made by the agent. Check the original documents before proceeding.";
   const supported = report?.supported_findings?.length;
   if (!supported) return reviewReason(report?.reason);
   const total = report.independent_review.reviews.filter(r => r.key.startsWith("finding-")).length;

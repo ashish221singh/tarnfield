@@ -73,6 +73,53 @@ class Recommendations(TestCase):
         self.assertFalse(result["ready"])
         self.assertEqual(result["handoff"], "")
 
+    def test_promised_loss_runs_allow_tracking_and_conditional_review(self):
+        case, rev = self.s.ingest((ROOT / "samples-v5/RWB-906/broker.eml").read_bytes())
+        trigger = checks.prepare(self.s, case, rev)["trigger"]
+        gate = checks.replay(trigger, synthetic_read(trigger))
+        brief = json.loads(gate["brief_input"])
+        issues = brief["checks"]["issues"]
+
+        def task(role, suggestion, rule, step, reason):
+            ids = [i["id"] for i in issues if i["rule"] == rule]
+            self.assertTrue(ids)
+            return {
+                "owner_role": role,
+                "scope": "package",
+                "suggestion": suggestion,
+                "issue_ids": ids,
+                "source_ids": ["r1-email"],
+                "next_step": step,
+                "reason": reason,
+            }
+
+        draft = {
+            "request_source": "r1-email",
+            "request_excerpt": "Could we have an indication for both lines by Thursday morning Eastern?",
+            "broker_question": "",
+            "findings": [
+                task(
+                    "assistant",
+                    "track_reply",
+                    "C1",
+                    "Track the outstanding loss runs for both lines.",
+                    "The broker requested the loss runs from the incumbent.",
+                ),
+                task(
+                    "underwriter",
+                    "verify_evidence",
+                    "F1",
+                    "Compare the reported incident with the claims history when it arrives.",
+                    "The controller recalls a burst pipe but cannot confirm its final cost.",
+                ),
+            ],
+        }
+        result = preparer.replay(gate, draft)
+        self.assertTrue(result["ready"], result["reason"])
+        handoff = json.loads(result["handoff"])
+        self.assertFalse(handoff["unsent_broker_question"])
+        self.assertEqual(handoff["checks"], brief["checks"])
+
     def test_keeps_all_grounds_and_amounts(self):
         Draft202012Validator.check_schema(preparer.SCHEMA)
         Draft202012Validator(preparer.SCHEMA).validate(self.advice)

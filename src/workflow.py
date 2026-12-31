@@ -55,6 +55,10 @@ def clarification_copy(snap):
             questions["history"] = (
                 f"The attachment {h['damaged']} arrived damaged. Could you send a replacement covering five years of property and general liability claims, issued within the last 90 days?"
             )
+        elif not h["history"]:
+            questions["history"] = (
+                "When available, could you forward the carrier’s report covering five years of property and general liability claims, issued within the last 90 days?"
+            )
         elif h["history"] == "stale_issue":
             questions["history"] = (
                 "The claims report is outside our 90-day window. Could you send a new report covering five years of property and general liability claims?"

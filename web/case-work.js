@@ -179,8 +179,8 @@ function intakeObservation(ctx, topic) {
         );
       if (!report)
         return observation(
-          "Claims history is missing",
-          "Ask for five years of claims history for both lines, issued within the last 90 days.",
+          "Claims history isn’t on file",
+          "The guide requires five years of claims history for both lines, issued within the last 90 days.",
           [email],
         );
       return observation(

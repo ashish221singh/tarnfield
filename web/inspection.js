@@ -111,11 +111,14 @@ function reviewIssues(report) {
   }
   const initial=reasons(round?.original_reviews || review.reviews,"Initial check");
   if(!initial && !round)return "";
-  const status=round ? (round.status==="accepted" ? "Corrected and verified" : "Correction needs human review") : "Why a finding needs review";
+  const blocked = round?.recheck?.reviews?.some(r => r.verdict === "unsafe");
+  const status = round?.status === "accepted" ? "Corrected and verified"
+    : blocked ? "Why the action was blocked" : "Why the recommendation needs review";
   const result={
     accepted:"The reviewer accepted the revised wording.",
-    withheld:"The revised wording still lacks support. Check the original sources before deciding.",
-    review_unavailable:"The correction and recheck could not be completed. Check the original sources.",
+    withheld:blocked ? "" : "The revised wording still lacks support. Check the original sources before deciding.",
+    review_unavailable:"Check the original sources before deciding.",
+    credits_exhausted:"The correction process stopped before verification finished.",
     invalid_correction:round?.reason ? reviewReason(round.reason) : "The proposed change failed validation. Review the original evidence.",
   }[round?.status];
   return `<details class="reviewIssues"><summary>${status}${icon("ChevronDown")}</summary>

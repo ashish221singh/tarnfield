@@ -301,22 +301,27 @@ function conversationHistory(ctx) {
 function openingReview(ctx, outcome, advice, flags, actions) {
   const { r, t, topics } = ctx;
   const current = currentAdvice(ctx) && reportFor(ctx);
-  const lead =
-    current && roleFindings(ctx).find((f) => f.suggestion === "clarify");
-  const title = topics.length
-    ? (topics.length === 1
-        ? "One question for "
-        : topics.length + " questions for ") + firstName()
-    : lead
-      ? "Check with " + firstName() + " before handoff"
-      : outcome.title;
+  const tasks = current ? roleFindings(ctx) : [];
+  const clarify = tasks.some(f => f.suggestion === "clarify");
+  const tracking = !clarify && tasks.find(f => f.suggestion === "track_reply");
+  const manual = currentAdvice(ctx) && !current;
   const message = brokerText(r.messages[0]).trim();
-  const headline = topics.length === 1
-    ? data.questions[topics[0]]
-    : topics.length
-    ? "Before handoff, confirm " + new Intl.ListFormat("en").format(
-        topics.map(k => label(k).toLowerCase())) + " with " + r.contact + "."
-    : requestSummary(r);
+  let title = outcome.title;
+  let headline = requestSummary(r);
+  if (topics.length && manual) {
+    title = "Document checks";
+  } else if (topics.length === 1 && tracking) {
+    title = "Follow up with " + firstName();
+    headline = tracking.next_step;
+  } else if (topics.length > 1) {
+    title = topics.length + " questions for " + firstName();
+    headline = "Before handoff, confirm " + new Intl.ListFormat("en").format(
+      topics.map(k => label(k).toLowerCase())) + " with " + r.contact + ".";
+  } else if (topics.length) {
+    title = "One question for " + firstName();
+  } else if (clarify) {
+    title = "Check with " + firstName() + " before handoff";
+  }
   const due = r.due
     ? "Reply requested " +
       r.due +
