@@ -103,6 +103,15 @@ class Reliability(TestCase):
         )
         reader["observations"].extend(notes)
         self.assertEqual(checks.replay(self.trigger, reader), self.gate)
+        empty = deepcopy(reader)
+        pointer = empty["observations"][-2]
+        pointer.update(value="", scope="request", state="ambiguous")
+        self.assertEqual(checks.replay(self.trigger, empty), self.gate)
+        pointer["value"] = "Schedule accepted"
+        self.assertFalse(checks.replay(self.trigger, empty)["can_prepare"])
+        pointer["value"] = ""
+        empty["questions"][0]["observation_ids"].append(pointer["id"])
+        self.assertEqual(checks.replay(self.trigger, empty)["reason"], "invalid_question")
         for index, overrides in [
             (0, {"value": "Replacement accepted"}),
             (0, {"field": "broker statement"}),

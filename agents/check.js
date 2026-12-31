@@ -211,6 +211,14 @@ function checkEvidence(trigger, output, schema) {
       if (/€|£|\b(EUR|GBP|CAD|INR|AUD)\b/i.test(value + " " + obs.unit))
         return stop("unsupported_currency");
       const sheet = cited.find((s) => s.kind === "sheet");
+      // An empty sheet pointer carries no facts. Omit only that pointer.
+      // Every actual schedule row is still mandatory and checked below.
+      if (sheet && cited.length === 1 && obs.subject === sheet.source_id &&
+          obs.field === "document note" && obs.state === "ambiguous" &&
+          obs.scope === "request" && !value && !obs.unit && !obs.as_of) {
+        omitted.add(obs.id);
+        continue;
+      }
       if (sheet && !rowRefs.length && cited.length === 1) {
         const totals = checks.schedules[sheet.source_id];
         for (const pair of [
